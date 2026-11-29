@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlton 5 公里油價測試站 · Fuel Price Prototype</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --ink:#15181d; --muted:#5d6470; --line:#e3e6ec;
+  --accent:#0f766e; --accent-2:#0b5c56; --warn:#b45309; --cheap:#2e7d5b; --mid:#b7791f; --pricey:#c0392b;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1360px;margin:0 auto;padding:22px 20px 40px}
+header.top{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#0f766e,#115e59);display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;letter-spacing:-.5px}
+h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.2px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);white-space:nowrap}
+.badge.warn{background:#fff7ed;border-color:#fed7aa;color:#9a3412;font-weight:600}
+.badge.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46;font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat .k{font-size:12px;color:var(--muted);letter-spacing:.02em}
+.stat .v{font-size:24px;font-weight:700;letter-spacing:-.5px;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:13px;font-weight:500;color:var(--muted);margin-left:3px}
+.stat .s{font-size:12px;color:var(--muted);margin-top:2px}
+
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:11px;padding:3px;box-shadow:var(--shadow)}
+.seg button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--muted);padding:7px 13px;border-radius:8px;cursor:pointer;transition:.15s}
+.seg button.is-on{background:var(--accent);color:#fff}
+.seg button:hover:not(.is-on){background:#f1f3f6;color:var(--ink)}
+select,input[type=search]{font:inherit;font-size:13px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+input[type=search]{min-width:180px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;user-select:none}
+.chip.is-on{background:#e6f4f1;border-color:#9ed4cc;color:#0b5c56;font-weight:600}
+
+.main{display:grid;grid-template-columns:1fr 420px;gap:16px;align-items:start}
+@media (max-width:1080px){.main{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+#map{height:min(72vh,720px);width:100%}
+@media (max-width:1080px){#map{height:52vh}}
+.list-hd{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line)}
+.list-hd b{font-size:14px}
+.list-hd span{font-size:12px;color:var(--muted)}
+.list{max-height:min(72vh,720px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:1080px){.list{max-height:none}}
+.row{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid #f0f2f5;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:inherit}
+.row:hover{background:#fafbfc}
+.row.is-active{background:#f0f7f6}
+.rank{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;background:#eef1f5;color:var(--muted);font-variant-numeric:tabular-nums}
+.rank.t1{background:#e7f6ee;color:#1d6b4a}.rank.t2{background:#effaf3;color:#276749}.rank.t3{background:#f7fbf8;color:#2f6f4f}
+.nm{font-weight:600;font-size:14px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.ad{font-size:12px;color:var(--muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:30ch}
+.pr{text-align:right}
+.pr b{font-size:16px;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.pr small{display:block;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dl{font-size:11px;font-weight:600}
+.cheap{color:var(--cheap)}.pricey{color:var(--pricey)}.mid{color:var(--mid)}
+
+.foot{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:800px){.foot{grid-template-columns:1fr}}
+.note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13px;color:#39404a;box-shadow:var(--shadow)}
+.note h3{margin:0 0 6px;font-size:13px;letter-spacing:.02em;color:var(--ink)}
+.note ul{margin:6px 0 0 18px;padding:0}
+.note li{margin:3px 0}
+.note code{background:#f3f5f8;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12px}
+details summary{cursor:pointer;font-weight:600;font-size:13px}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;overflow:auto;font-size:12px;line-height:1.55}
+.leaflet-popup-content{font-size:13px;line-height:1.55;margin:12px 14px}
+.leaflet-popup-content b{font-size:14px}
+.pop-pr{font-size:18px;font-weight:700;letter-spacing:-.3px;margin:4px 0 2px}
+.lgd{position:absolute;right:12px;bottom:12px;z-index:500;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:11px;color:var(--muted);box-shadow:var(--shadow)}
+.lgd .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+@media (max-width:560px){
+  .wrap{padding:16px 14px 32px}
+  h1{font-size:17px}
+  .badges{gap:6px}
+  .seg{width:100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{padding:7px 10px;font-size:12px;flex:0 0 auto}
+  .bar{gap:8px}
+  #sortSel{flex:1 1 100%;width:100%}
+  input[type=search]{flex:1 1 100%;min-width:0;width:100%}
+  .chips{width:100%}
+  .stat .v{font-size:21px}
+  .ad{max-width:24ch}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">⛽</div>
+      <div>
+        <h1>Carlton 5 公里油價測試站</h1>
+        <p class="sub">中心點：160 Victoria St, Carlton VIC 3053 · 半徑 5 km · 共 <b id="cntTop">—</b> 個加油站</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge ok" id="srcStations">站點：OSM 實時抓取</span>
+      <button class="badge" id="btnReload" type="button" style="cursor:pointer">重新抓取</button>
+      <span class="badge warn">油價：示範數據（非即時）</span>
+      <span class="badge" id="updated">—</span>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><div class="k">最低價</div><div class="v" id="sMin">—</div><div class="s" id="sMinName">—</div></div>
+    <div class="stat"><div class="k">中位數</div><div class="v" id="sMed">—</div><div class="s">5 公里內所有油站</div></div>
+    <div class="stat"><div class="k">最高價</div><div class="v" id="sMax">—</div><div class="s" id="sMaxName">—</div></div>
+    <div class="stat"><div class="k">入 50L 可省</div><div class="v" id="sSave">—</div><div class="s">最貴與最平之差</div></div>
+  </section>
+
+  <div class="bar">
+    <div class="seg" id="fuelSeg"></div>
+    <select id="sortSel" aria-label="排序方式">
+      <option value="price">由平到貴</option>
+      <option value="dist">由最近開始</option>
+      <option value="brand">按品牌</option>
+    </select>
+    <input type="search" id="q" placeholder="搜尋品牌或街道…" aria-label="搜尋">
+    <div class="chips" id="brandChips"></div>
+  </div>
+
+  <div class="main">
+    <div class="panel" style="position:relative">
+      <div id="map"></div>
+      <div class="lgd">
+        <span class="sw" style="background:#2e7d5b"></span>最平　
+        <span class="sw" style="background:#b7791f"></span>中間　
+        <span class="sw" style="background:#c0392b"></span>最貴
+      </div>
+    </div>
+    <div class="panel">
+      <div class="list-hd"><b>附近油站</b><span id="listMeta">—</span></div>
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="note">
+      <h3>資料來源與限制（重要）</h3>
+      <ul>
+        <li><b>站點位置</b>：OpenStreetMap Overpass API 實時查詢（<code>amenity=fuel</code>，半徑 5 km）。若查詢失敗，自動改用頁面內嵌快照（2026-11-30 取得，51 站）。</li>
+        <li><b>油價</b>：<b>模擬數據</b>，用站號雜湊產生，只用來示範介面與排序邏輯，<b>不可用於實際加油決策</b>。</li>
+        <li><b>為何沒有即時價</b>：維州官方唯一免費來源是 Service Victoria 的 Servo Saver Open Data API，需先申請 Consumer ID，且資料<b>延遲約 24 小時</b>；NSW FuelCheck 與 WA FuelWatch 雖接近即時，但只覆蓋該州。</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>接上真實油價的方法</h3>
+      <details>
+        <summary>顯示整合範例（後端代理建議）</summary>
+        <pre>// 1) 不要在前端放 API key；由你自己的後端代理
+// 2) 後端呼叫 Servo Saver（需 Consumer ID），整理成統一格式
+// GET /api/prices?lat=-37.8063&lng=144.9619&r=10
+
+async function loadRealPrices(){
+  const r = await fetch('/api/prices?...');
+  // [{ id, brand, address, lat, lng, prices:{U91:179.9,...} }]
+  return r.json();
+}
+// 把下方 DEMO_PRICES 換成這個函式即可</pre>
+      </details>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--muted)">另一條路：NSW 的 FuelCheck API 可直接取即時價，可用來驗證前端邏輯，但地址要換成悉尼範圍。</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ===================== 設定 ===================== */
+const CENTER = [-37.8063165, 144.9619112];   // 160 Victoria St, Carlton
+const RADIUS_M = 5000;
+const FUELS = [
+  {k:'U91', label:'91 無鉛', base:179.9},
+  {k:'U95', label:'95 無鉛', base:191.9},
+  {k:'U98', label:'98 無鉛', base:199.9},
+  {k:'DSL', label:'柴油',    base:189.9},
+  {k:'LPG', label:'LPG',     base:99.9}
+];
+const BRAND_BIAS = {'7-Eleven':-4,'United':-5,'Metro Petroleum':-4,'Metro':-4,'Liberty':-3,
+  'Speedway':-6,'Ampol':1,'BP':2,'Shell':1,'Caltex':0,'Independent':0};
+
+/* ===================== 內嵌快照（Overpass 失敗時用） ===================== */
+const SNAPSHOT = [{"n": "7-Eleven", "a": "27-31 Melville Road, Brunswick West", "lat": -37.76589, "lon": 144.94329}, {"n": "7-Eleven", "a": "244 Nicholson Street", "lat": -37.79773, "lon": 144.97531}, {"n": "Metro Petroleum", "a": "291-301 Nicholson Street, Carlton", "lat": -37.79325, "lon": 144.97538}, {"n": "Liberty", "a": "235 Flemington Road", "lat": -37.79413, "lon": 144.94734}, {"n": "BP", "a": "地址未提供", "lat": -37.7699, "lon": 144.94934}, {"n": "Ecco Service Centre", "a": "地址未提供", "lat": -37.83504, "lon": 144.94644}, {"n": "7-Eleven", "a": "地址未提供", "lat": -37.80016, "lon": 144.955}, {"n": "BP", "a": "274-280 Swan Street", "lat": -37.82611, "lon": 145.0002}, {"n": "BP", "a": "322 City Road", "lat": -37.82756, "lon": 144.95764}, {"n": "United", "a": "2 West Gate Freeway", "lat": -37.8309, "lon": 144.91891}, {"n": "United", "a": "地址未提供", "lat": -37.82922, "lon": 144.91902}, {"n": "Metro Petroleum", "a": "318 Wellington Street", "lat": -37.79739, "lon": 144.98788}, {"n": "7-Eleven", "a": "地址未提供", "lat": -37.77321, "lon": 144.92732}, {"n": "BP", "a": "257 St Georges Road", "lat": -37.78218, "lon": 144.98457}, {"n": "BP", "a": "117 Elgin Street", "lat": -37.79773, "lon": 144.97075}, {"n": "BP", "a": "地址未提供", "lat": -37.79832, "lon": 144.97991}, {"n": "Shell", "a": "地址未提供", "lat": -37.77782, "lon": 144.92273}, {"n": "7-Eleven", "a": "地址未提供", "lat": -37.78941, "lon": 144.93973}, {"n": "Shell", "a": "地址未提供", "lat": -37.79285, "lon": 144.97873}, {"n": "Independent", "a": "地址未提供", "lat": -37.79842, "lon": 144.98762}, {"n": "United", "a": "380-394 Nicholson Street", "lat": -37.79091, "lon": 144.9764}, {"n": "Ampol", "a": "370-376 Ferrars Street", "lat": -37.84034, "lon": 144.95805}, {"n": "United", "a": "151-169 Kings Way, Southbank", "lat": -37.8287, "lon": 144.96381}, {"n": "Shell", "a": "地址未提供", "lat": -37.79216, "lon": 144.91879}, {"n": "BP", "a": "155 Epsom Road", "lat": -37.78214, "lon": 144.9165}, {"n": "7-Eleven", "a": "地址未提供", "lat": -37.83428, "lon": 144.94945}, {"n": "Shell", "a": "339-411 Punt Road", "lat": -37.8265, "lon": 144.98885}, {"n": "Ampol", "a": "地址未提供", "lat": -37.84541, "lon": 144.98547}, {"n": "Shell", "a": "325 Toorak Road", "lat": -37.83949, "lon": 144.99795}, {"n": "Shell", "a": "11-17 Alexandra Parade, Collingwood", "lat": -37.79442, "lon": 144.98633}, {"n": "BP", "a": "地址未提供", "lat": -37.83122, "lon": 144.99721}, {"n": "Ampol", "a": "147-157 Arden Street", "lat": -37.80062, "lon": 144.94425}, {"n": "Ampol", "a": "256 - 260 Kings Way", "lat": -37.83228, "lon": 144.96607}, {"n": "Shell", "a": "地址未提供", "lat": -37.82948, "lon": 144.91766}, {"n": "Shell", "a": "11 Napier Street", "lat": -37.80567, "lon": 144.9049}, {"n": "Shell", "a": "地址未提供", "lat": -37.8131, "lon": 144.99039}, {"n": "Shell", "a": "406 Lygon Street", "lat": -37.79749, "lon": 144.96791}, {"n": "BP", "a": "地址未提供", "lat": -37.83429, "lon": 144.97021}, {"n": "Caltex", "a": "地址未提供", "lat": -37.77625, "lon": 144.99728}, {"n": "Shell", "a": "地址未提供", "lat": -37.81966, "lon": 145.01258}, {"n": "Ampol", "a": "地址未提供", "lat": -37.80779, "lon": 144.99205}, {"n": "Shell", "a": "266-278 Hoddle Street", "lat": -37.79825, "lon": 144.99368}, {"n": "Metro Petroleum", "a": "地址未提供", "lat": -37.77313, "lon": 144.94958}, {"n": "7-Eleven", "a": "424 Hoddle Street, Clifton Hill", "lat": -37.79126, "lon": 144.99485}, {"n": "BP", "a": "地址未提供", "lat": -37.78376, "lon": 144.93593}, {"n": "7-Eleven", "a": "地址未提供", "lat": -37.78901, "lon": 144.94107}, {"n": "United", "a": "152-160 Dynon Road, West Melbourne", "lat": -37.80286, "lon": 144.92983}, {"n": "Shell", "a": "地址未提供", "lat": -37.83252, "lon": 144.95273}, {"n": "Ampol", "a": "215 Heidelberg Road", "lat": -37.78365, "lon": 145.00928}, {"n": "7-Eleven", "a": "地址未提供", "lat": -37.8137, "lon": 144.99987}, {"n": "Shell", "a": "179-189 Lygon Street", "lat": -37.77226, "lon": 144.97124}];
+
+/* ===================== 工具 ===================== */
+const $ = s => document.querySelector(s);
+const haversine = (a,b,c,d) => {
+  const R=6371000, t=x=>x*Math.PI/180;
+  const dLat=t(c-a), dLon=t(d-b);
+  const h=Math.sin(dLat/2)**2 + Math.cos(t(a))*Math.cos(t(c))*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));
+};
+const hash = s => { let h=2166136261; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)} return (h>>>0); };
+const fmt = v => v==null ? '—' : v.toFixed(1)+'¢';
+
+/* ===================== 模擬油價（示範用） ===================== */
+function demoPrices(st, fuel){
+  const bias = BRAND_BIAS[st.n] ?? -1;
+  const seed = st.id + '|' + fuel.k;                    // 用唯一 id，同名站都有差異
+  const noise = (hash(seed) % 121) / 10 - 6;            // -6.0 ~ +6.0
+  const area = (hash(st.lat.toFixed(3) + ',' + st.lon.toFixed(3)) % 41) / 10 - 2;
+  return Math.round((fuel.base + bias + noise + area) * 10) / 10;
+}
+
+/* ===================== 狀態 ===================== */
+let stations = [], markers = {}, activeFuel = 'U91', activeBrands = new Set(), activeId = null;
+
+function normalize(list){
+  const seen = [];
+  const out = [];
+  list.forEach(raw => {
+    const lat = +raw.lat, lon = +raw.lon;
+    if (!isFinite(lat) || !isFinite(lon)) return;
+    const d = haversine(CENTER[0], CENTER[1], lat, lon);
+    if (d > RADIUS_M) return;
+    if (seen.some(s => haversine(s[0],s[1],lat,lon) < 90)) return;   // 90m 內視為同一站
+    seen.push([lat,lon]);
+    out.push({
+      id: (raw.n||'x') + '|' + lat.toFixed(4) + ',' + lon.toFixed(4),
+      n: raw.n || '獨立油站',
+      a: raw.a && raw.a !== '地址未提供' ? raw.a : '',
+      lat, lon, dist: d
+    });
+  });
+  return out;
+}
+
+/* ===================== 資料載入 ===================== */
+async function loadStations(){
+  const q = `[out:json][timeout:25];
+    (node["amenity"="fuel"](around:${RADIUS_M},${CENTER[0]},${CENTER[1]});
+     way["amenity"="fuel"](around:${RADIUS_M},${CENTER[0]},${CENTER[1]}););
+    out center tags;`;
+  try{
+    const r = await fetch('https://overpass-api.de/api/interpreter', {
+      method:'POST', body:'data='+encodeURIComponent(q),
+      headers:{'Content-Type':'application/x-www-form-urlencoded'}
+    });
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const j = await r.json();
+    const list = j.elements.map(e=>{
+      const t = e.tags||{};
+      const lat = e.lat ?? (e.center||{}).lat, lon = e.lon ?? (e.center||{}).lon;
+      const hn = t['addr:housenumber']||'', st = t['addr:street']||'';
+      const sub = t['addr:suburb']||t['addr:city']||'';
+      const addr = [ [hn,st].filter(Boolean).join(' '), sub ].filter(Boolean).join(', ');
+      return { n: t.brand||t.operator||t.name||'獨立油站', a: addr, lat, lon };
+    });
+    $('#srcStations').textContent = '站點：OSM 實時抓取';
+    $('#srcStations').className = 'badge ok';
+    return list;
+  }catch(e){
+    $('#srcStations').textContent = '站點：內嵌快照（OSM 查詢失敗）';
+    $('#srcStations').className = 'badge';
+    return SNAPSHOT;
+  }
+}
+
+/* ===================== 地圖 ===================== */
+const map = L.map('map', {scrollWheelZoom:true}).setView(CENTER, 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom:19, attribution:'&copy; OpenStreetMap'
+}).addTo(map);
+const radiusCircle = L.circle(CENTER, {radius:RADIUS_M, color:'#0f766e', weight:2, opacity:.85, fillColor:'#0f766e', fillOpacity:.05, dashArray:'8 6'}).addTo(map);
+map.fitBounds(radiusCircle.getBounds(), {padding:[14,14]});
+L.circleMarker(CENTER, {radius:6, color:'#fff', weight:2, fillColor:'#0f766e', fillOpacity:1})
+  .addTo(map).bindPopup('<b>160 Victoria St, Carlton</b><br>查詢中心點 · 半徑 5 km');
+
+/* ===================== 渲染 ===================== */
+function priceColor(v, min, max){
+  if(v==null) return '#9aa1ab';
+  const t = max===min ? .5 : (v-min)/(max-min);
+  return t < .33 ? '#2e7d5b' : (t < .66 ? '#b7791f' : '#c0392b');
+}
+
+function currentRows(){
+  return stations.map(s => ({...s, price: demoPrices(s, FUELS.find(f=>f.k===activeFuel))}));
+}
+
+function render(){
+  let rows = currentRows();
+  const prices = rows.map(r=>r.price);
+  const min = Math.min(...prices), max = Math.max(...prices);
+  const med = [...prices].sort((a,b)=>a-b)[Math.floor(prices.length/2)];
+
+  const cheap = rows.find(r=>r.price===min), pricey = rows.find(r=>r.price===max);
+  $('#sMin').innerHTML = fmt(min) + '<small>/L</small>';
+  $('#sMinName').textContent = cheap ? (cheap.n + (cheap.a ? ' · ' + cheap.a : '')) : '—';
+  $('#sMed').innerHTML = fmt(med) + '<small>/L</small>';
+  $('#sMax').innerHTML = fmt(max) + '<small>/L</small>';
+  $('#sMaxName').textContent = pricey ? (pricey.n + (pricey.a ? ' · ' + pricey.a : '')) : '—';
+  $('#sSave').innerHTML = 'A$' + ((max-min)/100*50).toFixed(2);
+
+  // 品牌
+  const freq = {};
+  stations.forEach(s=>{ freq[s.n]=(freq[s.n]||0)+1 });
+  const brands = Object.keys(freq).sort((a,b)=> freq[b]-freq[a] || a.localeCompare(b));
+  const shown = window.__allBrands ? brands : brands.slice(0,12);
+  const bc = $('#brandChips');
+  bc.innerHTML = '';
+  shown.forEach(b=>{
+    const el = document.createElement('button');
+    el.className = 'chip' + (activeBrands.has(b)?' is-on':'');
+    el.textContent = b; el.type='button';
+    el.onclick = ()=>{ activeBrands.has(b) ? activeBrands.delete(b) : activeBrands.add(b); render(); };
+    bc.appendChild(el);
+  });
+  if(brands.length > 12){
+    const more = document.createElement('button');
+    more.type='button';
+    more.className='chip';
+    more.textContent = window.__allBrands ? '收起品牌' : ('＋' + (brands.length-12) + ' 個品牌');
+    more.onclick = ()=>{ window.__allBrands = !window.__allBrands; render(); };
+    bc.appendChild(more);
+  }
+
+  // 標記
+  Object.values(markers).forEach(m=>map.removeLayer(m)); markers = {};
+  const small = window.innerWidth < 700;
+  rows.forEach(r=>{
+    const col = priceColor(r.price, min, max);
+    const m = L.circleMarker([r.lat,r.lon], {
+      radius: r.price===min ? (small?8:10) : (small?5:7),
+      color:'#fff', weight:1.5, fillColor:col, fillOpacity:.92
+    }).addTo(map);
+    m.bindPopup(`<b>${r.n}</b><br>${r.a}<br><div class="pop-pr" style="color:${col}">${fmt(r.price)}/L</div>
+      <span style="color:#5d6470;font-size:12px">距中心 ${(r.dist/1000).toFixed(2)} km · ${FUELS.find(f=>f.k===activeFuel).label}</span>`);
+    m.on('click', ()=>{ setActive(r.id); });
+    markers[r.id] = m;
+  });
+
+  // 清單
+  const sortBy = $('#sortSel').value, q = $('#q').value.trim().toLowerCase();
+  let view = rows.filter(r=> (activeBrands.size===0 || activeBrands.has(r.n)) &&
+                             (!q || (r.n+' '+r.a).toLowerCase().includes(q)));
+  view.sort((a,b)=> sortBy==='dist' ? a.dist-b.dist
+                 : sortBy==='brand' ? (a.n.localeCompare(b.n) || a.price-b.price)
+                 : (a.price-b.price || a.dist-b.dist));
+  $('#listMeta').textContent = view.length + ' 間 · ' + FUELS.find(f=>f.k===activeFuel).label + (activeBrands.size?' · 已篩選':'');
+  $('#cntTop').textContent = stations.length;
+  const list = $('#list'); list.innerHTML = '';
+  view.forEach((r,i)=>{
+    const b = document.createElement('button');
+    b.className = 'row' + (r.id===activeId?' is-active':'');
+    b.type='button';
+    const delta = r.price - med;
+    const cls = delta < -0.4 ? 'cheap' : (delta > 0.4 ? 'pricey' : 'mid');
+    b.innerHTML = `
+      <span class="rank ${i<3?'t':''}${i<3?i+1:''}">${i+1}</span>
+      <span>
+        <span class="nm"><span class="dot" style="background:${priceColor(r.price,min,max)}"></span>${r.n}</span>
+        <span class="ad">${r.a || '（OSM 未提供門牌）'}</span>
+      </span>
+      <span class="pr">
+        <b>${fmt(r.price)}</b>
+        <small>${(r.dist/1000).toFixed(2)} km · <span class="${cls}">${delta>0?'+':''}${delta.toFixed(1)}¢</span></small>
+      </span>`;
+    b.onclick = ()=>{ setActive(r.id, true); };
+    list.appendChild(b);
+  });
+  $('#updated').textContent = '更新 ' + new Date().toLocaleTimeString('zh-HK',{hour:'2-digit',minute:'2-digit'});
+}
+
+function setActive(id, fly){
+  activeId = id;
+  document.querySelectorAll('.row').forEach(el=>el.classList.remove('is-active'));
+  const m = markers[id];
+  if(m){
+    if(fly) map.flyTo(m.getLatLng(), 15, {duration:.6});
+    m.openPopup();
+  }
+  render();
+}
+
+/* ===================== 初始化 ===================== */
+(function init(){
+  const seg = $('#fuelSeg');
+  FUELS.forEach(f=>{
+    const b = document.createElement('button');
+    b.type='button'; b.textContent = f.label;
+    b.className = f.k===activeFuel ? 'is-on' : '';
+    b.setAttribute('aria-pressed', f.k===activeFuel);
+    b.onclick = ()=>{
+      activeFuel = f.k;
+      [...seg.children].forEach(c=>{c.classList.remove('is-on'); c.setAttribute('aria-pressed','false')});
+      b.classList.add('is-on'); b.setAttribute('aria-pressed','true');
+      render();
+    };
+    seg.appendChild(b);
+  });
+  $('#sortSel').onchange = render;
+  $('#q').oninput = render;
+
+  function refresh(){
+    $('#btnReload').disabled = true;
+    $('#btnReload').textContent = '抓取中…';
+    loadStations().then(list=>{
+      stations = normalize(list);
+      render();
+    }).finally(()=>{
+      $('#btnReload').disabled = false;
+      $('#btnReload').textContent = '重新抓取';
+    });
+  }
+  $('#btnReload').onclick = refresh;
+  refresh();
+})();
+</script>
+</body>
+</html>
