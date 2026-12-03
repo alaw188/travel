@@ -435,8 +435,8 @@
     </div>
 
     <div class="mapbox">
-      <div class="mapbox__hd"><b>🗺️ 亞拉河谷 · 十間酒莊位置</b><span>點標記或下面編號睇地址／品酒費</span></div>
-      <div class="wmap" id="mapYarra" role="application" aria-label="亞拉河谷十間酒莊位置地圖"></div>
+      <div class="mapbox__hd"><b>🗺️ 亞拉河谷 · 十四間酒莊位置</b><span>點標記或下面編號睇地址／品酒費；11–14 為另加、未列於上表</span></div>
+      <div class="wmap" id="mapYarra" role="application" aria-label="亞拉河谷十四間酒莊位置地圖"></div>
       <div class="mapleg" id="legYarra"></div>
       <p class="mapbox__ft"><span class="dash"></span><b>虛線＝路線 A</b>（Coombe → Yering → Chandon → Oakridge）　<span class="dd"></span><b class="lg-b">點劃線＝路線 B</b>（Oakridge 或 Coombe → TarraWarra → Giant Steps → De Bortoli）　<span class="solid"></span><b>實線＝★ 建議走法</b>（Coombe → Yering → TarraWarra → Giant Steps）；三條都只是示意連線，不代表實際道路走線。Coombe、Chandon、Oakridge 都在 <b>Maroondah Highway</b> 一條線上；Giant Steps 最東，在 Healesville 大街。<b>Hanging Rock 在墨爾本以北 67 分鐘，不在此圖範圍</b>，另見下面馬其頓山脈一節。</p>
     </div>
@@ -572,7 +572,7 @@
     </div>
 
     <div class="mapbox">
-      <div class="mapbox__hd"><b>🗺️ 莫寧頓半島 · 六間酒莊位置</b><span>點標記或下面編號睇地址／品酒費</span></div>
+      <div class="mapbox__hd"><b>🗺️ 莫寧頓半島 · 六間酒莊位置</b><span>點標記或下面編號睇地址／品酒費；11–14 為另加、未列於上表</span></div>
       <div class="wmap" id="mapMp" role="application" aria-label="莫寧頓半島六間酒莊位置地圖"></div>
       <div class="mapleg" id="legMp"></div>
       <p class="mapbox__ft"><span class="dash"></span><b>虛線＝路線 C 的停留次序</b>（Pt. Leo → Montalto → Port Phillip）；只是示意連線，不代表實際道路走線。Red Hill 一帶四間互相只 5–10 分鐘車程，Pt. Leo 在西邊 Merricks，離其餘五間約 7–9 分鐘。</p>
@@ -1092,7 +1092,12 @@
       { n: 'Levantine Hill', k: '需查詢', a: '882 Maroondah Hwy, Coldstream', f: '散客價<b>需電話／網上查詢</b>；5 人以上套餐 A$210 含品酒＋三道菜', u: 'https://www.levantinehill.com.au/', c: [-37.68571, 145.47809] },
       { n: 'TarraWarra Estate', k: 'A$20–40', a: '311 Healesville–Yarra Glen Rd, Yarra Glen', f: 'Estate Tasting <b>A$20</b>（5 款）／Premium $40；TarraWarra 美術館', u: 'https://tarrawarra.com.au/', c: [-37.65963, 145.46919] },
       { n: 'De Bortoli', k: 'A$10–25', a: '58 Pinnacle Ln, Dixons Creek', f: 'Discover <b>A$10–15</b>（15 分鐘）／Indulge $25（45 分鐘）；<a href="https://www.debortoli.com.au/visit-us/restaurants/locale-restaurant-yarra-valley" target="_blank" rel="noopener">Locale 餐廳</a>', u: 'https://www.debortoli.com.au/', c: [-37.59813, 145.41085] },
-      { n: 'Giant Steps', k: 'A$12–60', a: '314 Maroondah Hwy, Healesville', f: 'By the Glass <b>A$12</b>／Essential $30／Single Vineyard $40–60', u: 'https://www.giantstepswine.com.au/', c: [-37.65326, 145.51927] }
+      { n: 'Giant Steps', k: 'A$12–60', a: '314 Maroondah Hwy, Healesville', f: 'By the Glass <b>A$12</b>／Essential $30／Single Vineyard $40–60', u: 'https://www.giantstepswine.com.au/', c: [-37.65326, 145.51927] },
+      /* --- 另加 4 間（只在地圖顯示，未列入上表） --- */
+      { n: 'Pimpernel', k: '預約制', a: '6 Hill Rd, Coldstream', f: '家庭式精品莊，dry-grown；<b>週四至日 10:00–17:00</b>（週六日 10–17、週四五至 16:00），只接受預約品酒', u: 'https://www.pimpernelvineyards.com.au/', c: [-37.69159, 145.47619], extra: true },
+      { n: 'Soumah', k: 'A$16', a: '18 Hexham Rd, Gruyere', f: '北意風格（Barbera／Nebbiolo）；<b>每日 10:00–17:00</b>，附 Ai Fiori Trattoria 窯烤薄餅', u: 'https://soumah.com.au/', c: [-37.69280, 145.48970], extra: true },
+      { n: 'Yileena Park', k: '需預約', a: '271 Steels Creek Rd, Yarra Glen', f: '老紅酒專門店（紅酒最少陳 5 年）；<b>週四至日 11:00–17:00</b>，小店建議先電話預約（0424 126 490）', u: 'https://www.yileenapark.com.au/', c: [-37.64670, 145.36814], extra: true },
+      { n: 'Dominique Portet', k: '見官網', a: '870 Maroondah Hwy, Coldstream', f: '法式風格，粉紅酒同 bistro 出名；<b>12/20（日）有開</b>，品酒與餐飲時段以官網為準', u: 'https://www.dominiqueportet.com/', c: [-37.68370, 145.46500], extra: true }
     ]
   };
 
