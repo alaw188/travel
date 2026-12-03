@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12/20 亞拉河谷酒莊一日 · 5 站路線｜Coldstream Hills・Soumah・Chandon・Levantine Hill・TarraWarra</title>
+<meta name="description" content="2026 年 12 月 20 日（星期日）亞拉河谷自駕一日：09:00 由墨爾本出發，Coldstream Hills、Soumah 午餐、Chandon、Levantine Hill、TarraWarra，含品酒費、招牌酒、預約提示與 CherryHill 採果評估。">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+:root{
+  --ink:#22201c; --muted:#6b6355; --line:#e3dccd; --card:#fffdf8; --bg:#f7f3ea;
+  --gold:#ad8956; --ocean:#23606f; --ocean-d:#17434e; --sage:#5f7d6a; --coral:#c0644a;
+  --shadow:0 1px 2px rgba(60,50,30,.06),0 10px 28px rgba(60,50,30,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 22px 56px}
+@media (min-width:1400px){.wrap{max-width:1320px}}
+
+header.hero{background:linear-gradient(135deg,#1f4d57,#2c6a5f 60%,#7d8f52);color:#fff;border-radius:18px;padding:30px 30px 26px;box-shadow:var(--shadow)}
+.hero .kick{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;opacity:.85}
+.hero h1{margin:8px 0 6px;font-size:clamp(1.35rem,3.4vw,2rem);line-height:1.3;font-weight:700}
+.hero p{margin:0;opacity:.92;font-size:.95rem;max-width:74ch}
+.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .chip{font-size:.76rem;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+
+h2{font-size:1.22rem;margin:34px 0 6px;color:var(--ocean-d);display:flex;align-items:center;gap:10px}
+h2 .dot{width:10px;height:10px;border-radius:50%;background:var(--coral);flex:none}
+h3{font-size:1.02rem;margin:0 0 6px}
+p.lead{color:var(--muted);margin:0 0 14px;font-size:.93rem;max-width:88ch}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.verdict{border-left:5px solid var(--coral);padding:18px 20px;margin-top:10px}
+.verdict .big{font-size:1.05rem;font-weight:700;margin:0 0 6px}
+.verdict .big em{font-style:normal;color:var(--coral)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media (max-width:900px){.opts{grid-template-columns:1fr}}
+.opt{border:1px solid var(--line);border-radius:11px;padding:13px 14px;background:#fffaf0}
+.opt b{display:block;font-size:.9rem;margin-bottom:4px}
+.opt span{font-size:.84rem;color:var(--muted);display:block;line-height:1.62}
+.opt .tag{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:999px;margin-bottom:6px;font-weight:700}
+.tag.rec{background:#e7f3ec;color:#22603f;border:1px solid #b8ddc7}
+.tag.mid{background:#fdf3e0;color:#8a5a1c;border:1px solid #f0d9ae}
+.tag.no{background:#f6ecea;color:#8a3b2c;border:1px solid #e6c3bb}
+
+/* map */
+.maprow{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start;margin-top:12px}
+@media (max-width:980px){.maprow{grid-template-columns:1fr}}
+#map{height:430px;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.leg{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px}
+.leg ol{margin:0;padding-left:0;list-style:none}
+.leg li{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px dashed #ece4d4;font-size:.88rem}
+.leg li:last-child{border-bottom:0}
+.leg .num{width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:.74rem;font-weight:700}
+.leg .nm b{display:block;font-size:.9rem}
+.leg .nm span{color:var(--muted);font-size:.78rem}
+.leg .tm{font-variant-numeric:tabular-nums;color:var(--ocean-d);font-weight:600;font-size:.82rem}
+
+/* tables */
+.tw{overflow-x:auto;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line);margin-top:10px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.87rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #efe8d9;vertical-align:top}
+thead th{background:#f1ead9;color:#5c4f36;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#fdf9f1}
+td.c,th.c{text-align:center}
+tbody td:first-child{white-space:nowrap}
+.mono{font-variant-numeric:tabular-nums}
+
+/* timeline */
+.tl{margin-top:12px;border-left:2px solid #d9cdb4;padding-left:0;list-style:none}
+.tl li{position:relative;padding:0 0 16px 22px;margin-left:14px}
+.tl li:before{content:"";position:absolute;left:-8px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 2px #e8dcc4}
+.tl .t{font-weight:700;color:var(--ocean-d);font-variant-numeric:tabular-nums;font-size:.9rem}
+.tl .n{font-size:.92rem}
+.tl .n span{color:var(--muted);font-size:.82rem;display:block;margin-top:1px}
+.tl li.drive:before{background:#cfc3a8}
+
+/* stop cards */
+.stops{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
+@media (max-width:900px){.stops{grid-template-columns:1fr}}
+.stop{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px}
+.stop .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px}
+.stop .hd b{font-size:1rem}
+.stop .hd .hrs{font-size:.76rem;color:var(--muted);white-space:nowrap}
+.stop .sig{background:#f3efe3;border-radius:9px;padding:9px 11px;margin:9px 0;font-size:.86rem}
+.stop .sig b{color:var(--ocean-d)}
+.stop ul{margin:8px 0 0 18px;padding:0;font-size:.86rem;color:#4a4438}
+.stop ul li{margin:3px 0}
+.pill{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:999px;background:#eaf1ef;color:#2b5c55;border:1px solid #c8ddd8;margin-left:6px}
+
+.warn{background:#fdf1ee;border:1px solid #eccfc6;border-left:5px solid var(--coral);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:.87rem}
+.note{background:#f4f1e6;border:1px solid #e6dbc2;border-left:5px solid var(--gold);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:.87rem}
+.warn b,.note b{color:var(--ocean-d)}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;line-height:1.7}
+footer a{color:var(--ocean)}
+.leaflet-popup-content{font-size:.84rem;line-height:1.6;margin:10px 12px}
+.leaflet-popup-content b{font-size:.92rem}
+.pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font:700 12px/1 -apple-system,sans-serif;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+.pin.cbd{background:var(--ocean)}
+.pin.cherry{background:#b3261e;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kick">2026 · 12 · 20（星期日）</div>
+  <h1>亞拉河谷酒莊一日：5 站 + Soumah 午餐</h1>
+  <p>09:00 由墨爾本市中心出發，順時針走 Coldstream → Gruyere → Maroondah Hwy → Yarra Glen，17:30 前回到市區。全程自駕約 149 km／3 小時 30 分。</p>
+  <div class="chips">
+    <span class="chip">Coldstream Hills</span>
+    <span class="chip">Soumah（午餐）</span>
+    <span class="chip">Domaine Chandon</span>
+    <span class="chip">Levantine Hill</span>
+    <span class="chip">TarraWarra</span>
+  </div>
+</header>
+
+<h2><span class="dot"></span>先答：CherryHill 採果值唔值得去？</h2>
+<p class="lead">結論先講：<b>值得去，但唔值得「喺呢日」花 2 小時</b>。原因是位置幾乎零成本（果園就在 Chandon 隔鄰），但時間成本很高。</p>
+
+<div class="card verdict">
+  <p class="big">三個事實：位置順路、但 session 固定 2 小時、週末票要預先搶。</p>
+  <div class="opts">
+    <div class="opt">
+      <span class="tag rec">建議</span>
+      <b>只去 Farm Gate（15–20 分鐘）</b>
+      <span>Coldstream 果園：739 Maroondah Hwy，<b>距離 Chandon 只有約 400 米</b>。Farm gate 商店入場免費，可以買即裝車厘子、車厘子雪糕，不必買採果票。行程只需加 15–20 分鐘。</span>
+    </div>
+    <div class="opt">
+      <span class="tag mid">想摘就要取捨</span>
+      <b>真採果：減 2 間酒莊</b>
+      <span>採果是<b>固定 2 小時場次</b>（園區 17:00 關門、要網上訂位，週末常滿）。要摘就建議 <b>10:30–12:30 採果</b>，之後 Soumah 午餐，再走 Levantine Hill＋TarraWarra——即放棄 Chandon 與 Coldstream Hills。</span>
+    </div>
+    <div class="opt">
+      <span class="tag no">唔建議</span>
+      <b>照加落現有 5 站</b>
+      <span>5 站＋午餐已經 09:00–17:30。硬塞 2 小時採果會變成 19:30 後才回到市區，而且最後兩站（Levantine 17:00 關門、TarraWarra 16:30 最後品酒）一定趕不到。</span>
+    </div>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <b>兩個果園怎樣揀：</b>Coldstream（739 Maroondah Hwy）較新、較大、有兒童遊樂區，<b>就在酒莊路線上</b>，採果 11 月開始；Wandin East（474 Queens Rd）是 1940 年老園、較有農場感，採果 11 月下旬才開始。<b>12/20 兩個園都應在採果期內</b>，但實際開放日隨天氣與果況浮動，出發前一日要上官網確認。<br>
+    <b>費用結構：</b>按人頭收入場票（週末／公眾假期較貴），園內即摘即食已包；<b>帶走的按 kg 另計</b>。確實金額以官網售票頁為準，我唔會喺呢度寫一個未經核實的數字。
+  </div>
+</div>
+
+<h2><span class="dot"></span>路線與時間表</h2>
+<div class="maprow">
+  <div id="map"></div>
+  <div class="leg">
+    <ol>
+      <li><span class="num" style="background:#23606f">A</span><span class="nm"><b>Melbourne CBD</b><span>09:00 出發</span></span><span class="tm">—</span></li>
+      <li><span class="num">1</span><span class="nm"><b>Coldstream Hills</b><span>29 Maddens Ln</span></span><span class="tm">10:30–11:30</span></li>
+      <li><span class="num">2</span><span class="nm"><b>Soumah</b><span>18 Hexham Rd（午餐）</span></span><span class="tm">12:05–13:20</span></li>
+      <li><span class="num">3</span><span class="nm"><b>Domaine Chandon</b><span>727 Maroondah Hwy</span></span><span class="tm">13:30–14:20</span></li>
+      <li><span class="num">4</span><span class="nm"><b>Levantine Hill</b><span>882 Maroondah Hwy, Coldstream</span></span><span class="tm">14:25–15:15</span></li>
+      <li><span class="num">5</span><span class="nm"><b>TarraWarra Estate</b><span>311 Healesville-Yarra Glen Rd</span></span><span class="tm">15:30–16:25</span></li>
+      <li><span class="num" style="background:#b3261e">🍒</span><span class="nm"><b>CherryHill Coldstream</b><span>739 Maroondah Hwy（可選，15–20 分鐘）</span></span><span class="tm">順路</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="tw">
+  <table>
+    <thead><tr><th style="width:104px">時間</th><th>行程</th><th style="width:150px">車程</th><th style="width:110px" class="c">停留</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">09:00</td><td>由市中心出發（M3 → Maroondah Hwy）</td><td class="mono">61.6 km／約 90 min</td><td class="c">—</td></tr>
+      <tr><td class="mono">10:30–11:30</td><td><b>Coldstream Hills</b>　品酒（10:00 開門，10:30 到剛好避開開門人潮）</td><td class="mono">—</td><td class="c">60 min</td></tr>
+      <tr><td class="mono">11:30</td><td>→ Soumah</td><td class="mono">8.8 km／約 32 min（鄉道）</td><td class="c">—</td></tr>
+      <tr><td class="mono">12:05–13:20</td><td><b>Soumah</b>　午餐 + 品酒（廚房 11:30–16:00）</td><td class="mono">—</td><td class="c">75 min</td></tr>
+      <tr><td class="mono">13:28</td><td>→ Chandon</td><td class="mono">3.7 km／8 min</td><td class="c">—</td></tr>
+      <tr><td class="mono">13:30–14:20</td><td><b>Domaine Chandon</b>　導賞品酒（週日 brunch 人潮已過）</td><td class="mono">—</td><td class="c">50 min</td></tr>
+      <tr><td class="mono">14:23</td><td>→ Levantine Hill</td><td class="mono">1.7 km／3 min</td><td class="c">—</td></tr>
+      <tr><td class="mono">14:25–15:15</td><td><b>Levantine Hill</b>　品酒（<b>週二三休</b>；週日 11:00–17:00）</td><td class="mono">—</td><td class="c">50 min</td></tr>
+      <tr><td class="mono">15:27</td><td>→ TarraWarra</td><td class="mono">10.4 km／12 min</td><td class="c">—</td></tr>
+      <tr><td class="mono">15:30–16:25</td><td><b>TarraWarra Estate</b>　品酒（<b>最後品酒 16:30</b>，要預約）</td><td class="mono">—</td><td class="c">55 min</td></tr>
+      <tr><td class="mono">16:25</td><td>回程市中心</td><td class="mono">62.8 km／約 65 min</td><td class="c">—</td></tr>
+      <tr><td class="mono">17:30</td><td>到達市中心</td><td class="mono">—</td><td class="c">—</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="lead" style="margin-top:8px;font-size:.82rem">車程以 OSRM 公路網計算（無交通），實際請以當日 Google Maps 為準；TarraWarra 一帶黃昏車流會多 5–10 分鐘。</p>
+
+<h2><span class="dot"></span>品酒費一覽</h2>
+<div class="tw">
+  <table>
+    <thead><tr><th>地點</th><th>品酒費（每人）</th><th>包咩／可抵消費</th><th class="c" style="width:110px">要預約？</th></tr></thead>
+    <tbody>
+      <tr><td><b>Coldstream Hills</b></td><td class="mono">A$5–15</td><td>按揀選酒款收費，Premium／Reserve 另計</td><td class="c">建議</td></tr>
+      <tr><td><b>Soumah</b>（午餐）</td><td class="mono">A$16</td><td>標準品酒；另有自導式與私人品酒室（另計）。<b>午餐費另計</b></td><td class="c"><b>必須</b></td></tr>
+      <tr><td><b>Domaine Chandon</b></td><td class="mono">A$25</td><td>45 分鐘導賞品酒（最多 12 人）；Lounge Bar 可單杯／單點</td><td class="c">可 walk-in</td></tr>
+      <tr><td><b>Levantine Hill</b></td><td class="mono">A$30 起</td><td>吧檯式品酒 1–6 人、3 款起 <b>A$30</b>；Inner Circle 房間品酒 A$100（最少 24 小時前訂）；餐廳同價位偏高</td><td class="c">建議</td></tr>
+      <tr><td><b>TarraWarra</b></td><td class="mono">A$20／$30</td><td>Estate 5 款 $20、Single Vineyard $30；<b>買一瓶可抵品酒費</b></td><td class="c"><b>需要</b></td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="lead" style="margin-top:8px;font-size:.82rem">每人品酒開支估算：<b>A$96（最平組合）至 A$186（Levantine 揀 Inner Circle A$100）</b>，未計 Soumah 午餐與 CherryHill 採果票。</p>
+
+<h2><span class="dot"></span>每站：招牌酒 · 必試 · 注意</h2>
+<div class="stops">
+
+  <div class="stop">
+    <div class="hd"><b>1　Coldstream Hills</b><span class="hrs">10:00–17:00<span class="pill">Halliday 創立</span></span></div>
+    <div class="sig"><b>招牌：</b>Hazeldene Vineyard Pinot Noir（95 分）<br><b>必試：</b>Reserve Chardonnay、Beenak Vineyard Pinot Noir（91）</div>
+    <ul>
+      <li>1985 年由 <b>James Halliday 本人創立</b>，Pinot／Chardonnay 是雅拉的標杆之一，酒莊平均分 90.5。</li>
+      <li>Cellar door 在 Maddens Lane 高處，<b>落地景觀全山谷最好</b>，坐低慢慢試最舒服。</li>
+      <li><b>不供餐</b>，只有餅乾／小食；10:30 到剛好，11:00 後團客開始多。</li>
+    </ul>
+  </div>
+
+  <div class="stop">
+    <div class="hd"><b>2　Soumah（午餐）</b><span class="hrs">10:00–17:00<span class="pill">廚房至 16:00</span></span></div>
+    <div class="sig"><b>招牌：</b>Crescent Moon Méthode Traditionnelle（<b>96 分</b>，全區最高分之一）<br><b>必試：</b>Savarro（招牌白）、Hexham／Equilibrio 單一園 Pinot Noir</div>
+    <ul>
+      <li>雅拉少見的<b>北意品種</b>：Barbera、Nebbiolo、Marzemino、Brachetto；酒莊曾兩度獲雅拉「年度酒莊」。</li>
+      <li>餐廳 <b>Ai Fiori Trattoria</b>：窯烤薄餅與北意菜，落地窗對 Warramate 山。週日 12:00 後很快滿，<b>一定要訂位</b>。</li>
+      <li>午餐建議：一個薄餅 + 一兩款前菜 share，配 Savarro；預留 75 分鐘，唔好趕。</li>
+    </ul>
+  </div>
+
+  <div class="stop">
+    <div class="hd"><b>3　Domaine Chandon</b><span class="hrs">10:30–16:30<span class="pill">氣酒大廠</span></span></div>
+    <div class="sig"><b>招牌：</b>Vintage Brut／Étoile（年份氣酒）<br><b>必試：</b>Garden Spritz（輕鬆易飲）、Sparkling Rosé</div>
+    <ul>
+      <li>Moët &amp; Chandon 在澳洲的氣酒基地，1986 年起；場地大、座位多，<b>walk-in 最方便</b>。</li>
+      <li>週日 10:30–12:30 是 <b>Sparkling Brunch</b> 高峰，13:30 到反而鬆動——這也是把它排第三站的原因。</li>
+      <li>商業化程度最高的一站；如果時間不足，<b>這站最值得砍</b>（換 CherryHill 採果）。</li>
+    </ul>
+  </div>
+
+  <div class="stop">
+    <div class="hd"><b>4　Levantine Hill</b><span class="hrs">11:00–17:00<span class="pill">週二三休</span></span></div>
+    <div class="sig"><b>招牌：</b>Family Paddocks 系列（每塊地以家人命名）<br><b>必試：</b>Estate Chardonnay、Family Paddocks Pinot Noir；另有含小食的 tasting flight</div>
+    <ul>
+      <li><b>The Real Review 2026「全澳 Top 2 酒莊」</b>（盲飲評選），首席釀酒師 Paul Bridgeman 以極度嚴謹見稱——這是本日「名氣最大」的一站。</li>
+      <li>建築與餐飲規格高（澳洲最著名婚禮場地之一），但<b>價位亦最高</b>：品酒 A$30 起、Inner Circle A$100、週末套餐約 A$150。</li>
+      <li>誠實比較：<b>若只論酒的平均分，Giant Steps（90.5）高於 Levantine（86.7）</b>；揀 Levantine 是換取建築、餐飲體驗與「全澳 Top 2」的名頭。</li>
+    </ul>
+  </div>
+
+  <div class="stop">
+    <div class="hd"><b>5　TarraWarra Estate</b><span class="hrs">11:00–17:00<span class="pill">最後品酒 16:30</span></span></div>
+    <div class="sig"><b>招牌：</b>Estate Chardonnay（90）<br><b>必試：</b>Single Vineyard Pinot Noir、Barbera（89）</div>
+    <ul>
+      <li>1983 年種下第一批 Chardonnay／Pinot Noir，<b>地下酒窖由 Kerstin Thompson 設計</b>，本身就是建築作品。</li>
+      <li>同場有 <b>TarraWarra Museum of Art</b>（澳洲現代藝術重要收藏，另收入場費）——如果喜歡藝術，這站值得多留 30 分鐘。</li>
+      <li><b>最後品酒 16:30</b>，而且要預約；15:30 到是安全線，遲過 16:00 就別勉強排。</li>
+    </ul>
+  </div>
+
+  <div class="stop" style="background:#fff8f6">
+    <div class="hd"><b>＋ CherryHill Coldstream（可選）</b><span class="hrs">09:00–17:00<span class="pill">Farm gate 免費</span></span></div>
+    <div class="sig"><b>建議做法：</b>去 farm gate 買即裝車厘子＋車厘子雪糕（15–20 分鐘）<br><b>唔建議：</b>即場加 2 小時採果場次</div>
+    <ul>
+      <li>739 Maroondah Hwy，<b>同 Chandon（727 號）只隔約 400 米</b>，停車場分開但同一個路口。</li>
+      <li>採果是<b>定時 2 小時場次</b>，週末常售罄，必須網上訂；園內任食已包，<b>帶走按 kg 計</b>。</li>
+      <li>12 月是車厘子旺季，果況最好；但園區 17:00 關門，所以<b>只能插在 Chandon 前後</b>，不能壓到最後。</li>
+    </ul>
+  </div>
+</div>
+
+<h2><span class="dot"></span>四個必守規則</h2>
+<div class="warn">
+  <b>1. 指定司機全程吐酒。</b>4 個品酒點約 18–22 杯，維州全牌 BAC 上限 0.05；即使吐酒，口腔殘留仍可能超標，寧願少飲。RBT 隨機測試在私人地方一樣適用。<br>
+  <b>2. 先訂 Soumah 午餐與 TarraWarra。</b>週日 12:00 後 Soumah 幾乎必滿；TarraWarra 官網寫明 by reservation。Levantine Hill 建議預約（Inner Circle 要 24 小時前訂），Chandon、Coldstream Hills 可以 walk-in。<br>
+  <b>3. 每個停靠點 50–55 分鐘是「一個 seated tasting」的下限。</b>如果想行葡萄園、拍照、買酒，每站要 70 分鐘——那就要砍一站（最可能是 Chandon）。<br>
+  <b>4. 12 月週末氣溫可達 30°C，酒莊多數在戶外或半戶外。</b>帶水、帽、防曬；車上不要放酒（後車廂也熱）。
+</div>
+
+<div class="note">
+  <b>如果只想摘車厘子、唔想趕 5 站：</b>把這天改成「CherryHill 10:30–12:30 採果 → Soumah 午餐 13:00 → Chandon 14:30 → TarraWarra 15:40」，4 站收工，17:30 回到市區，節奏鬆一半。
+</div>
+
+<footer>
+  資料來源：各酒莊官網（Coldstream Hills、Soumah、Chandon、Levantine Hill、TarraWarra）、Halliday Wine Companion（經 The Vinelist 匯總）、CherryHill Orchards 官網與 Visit Victoria。營業時間與票價以官網為準，最後核對：2026-12-04。車程由 OSRM 公路網計算，實際以當日路況為準。
+</footer>
+</div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+(function(){
+  var CBD=[-37.8136,144.9631];
+  var P=[
+    {n:'Coldstream Hills', a:'29 Maddens Ln, Coldstream', c:[-37.72291,145.46861], t:'10:30–11:30', tag:'1'},
+    {n:'Soumah（午餐）', a:'18 Hexham Rd, Gruyere', c:[-37.69280,145.48970], t:'12:05–13:20', tag:'2'},
+    {n:'Domaine Chandon', a:'727 Maroondah Hwy, Coldstream', c:[-37.68120,145.46140], t:'13:30–14:20', tag:'3'},
+    {n:'Levantine Hill', a:'882 Maroondah Hwy, Coldstream', c:[-37.68480,145.47716], t:'14:25–15:15', tag:'4'},
+    {n:'TarraWarra Estate', a:'311 Healesville-Yarra Glen Rd', c:[-37.65963,145.46919], t:'15:30–16:25', tag:'5'}
+  ];
+  var CHERRY={n:'CherryHill Coldstream（可選）', a:'739 Maroondah Hwy, Coldstream', c:[-37.67900,145.46450]};
+
+  var map=L.map('map',{scrollWheelZoom:false});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+
+  function icon(txt,cls){
+    return L.divIcon({className:'',html:'<span class="pin '+(cls||'')+'">'+txt+'</span>',iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-14]});
+  }
+  L.marker(CBD,{icon:icon('A','cbd')}).addTo(map).bindPopup('<b>Melbourne CBD</b><br>09:00 出發');
+
+  var pts=[CBD];
+  P.forEach(function(p){
+    L.marker(p.c,{icon:icon(p.tag)}).addTo(map)
+      .bindPopup('<b>'+p.n+'</b><br>'+p.a+'<br><span style="color:#6b6355">'+p.t+'</span>');
+    pts.push(p.c);
+  });
+  L.marker(CHERRY.c,{icon:icon('🍒','cherry')}).addTo(map)
+    .bindPopup('<b>'+CHERRY.n+'</b><br>'+CHERRY.a+'<br><span style="color:#6b6355">Farm gate 免費；採果需預訂 2 小時場次</span>');
+
+  L.polyline(pts,{color:'#ad8956',weight:3,opacity:.85}).addTo(map);
+  L.polyline([P[4].c,CBD],{color:'#ad8956',weight:3,opacity:.5,dashArray:'7 7'}).addTo(map);
+
+  var g=L.featureGroup([L.marker(CBD),L.marker(P[0].c),L.marker(P[4].c),L.marker(CHERRY.c)]);
+  map.fitBounds(g.getBounds().pad(.18));
+})();
+</script>
+</body>
+</html>
