@@ -19,6 +19,11 @@
   .hero h1{font-size:clamp(1.4rem,4vw,2.1rem);margin-top:5px}
   .hero .sub{margin-top:6px;font-size:.93rem;opacity:.9}
   .wrap{max-width:1280px;margin:0 auto;padding:22px 20px 34px}
+  /* 桌面加寬：大螢幕用盡橫向空間，但正文段落限制行長以免過寬 */
+  @media (min-width:1400px){
+    .wrap{max-width:1460px;padding:26px 28px 40px}
+  }
+  .lead,.sec__lead,.part__sub,.notes{max-width:96ch}
   h2{font-size:1.3rem;color:var(--ocean-dark);margin:26px 0 5px;display:flex;align-items:center;gap:10px}
   h2 .dot{width:11px;height:11px;border-radius:50%;background:var(--coral);flex:none}
   h2:first-of-type{margin-top:0}
@@ -270,6 +275,23 @@
     .leaflet-control-container{display:none}
   }
 
+
+  /* === 桌面加寬（置於最後以覆蓋基礎規則） === */
+  @media (min-width:1400px){
+    .keybox{max-width:1080px}
+    .notes{max-width:96ch}
+  }
+
+  @media (min-width:1400px){
+    table.t-drive{font-size:.85rem}
+    table.t-drive th:last-child,table.t-drive td:last-child{min-width:250px}
+    table.t-drive td,table.t-drive th{padding:9px 10px}
+  }
+  @media (min-width:1700px){
+    .wrap{max-width:1640px}
+    table.t-drive{font-size:.87rem}
+    table.t-drive th:last-child,table.t-drive td:last-child{min-width:270px}
+  }
 </style>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 </head>
