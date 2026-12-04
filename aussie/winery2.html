@@ -73,6 +73,17 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
 .pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font:700 12px/1 -apple-system,sans-serif;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 .pin.cbd{background:var(--ocean)}
 .pin.cherry{background:var(--cherry);font-size:13px}
+
+.spare{background:#f7f7f4;border:1px dashed #b9c0c7;border-radius:14px;padding:16px 18px;margin-top:12px;color:#4a4f56}
+.spare-hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.spare-hd b{font-size:1rem;color:#3b4148}
+.spare-hd span{font-size:.78rem;color:#7c848d}
+.spare-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;margin:12px 0 10px}
+@media (max-width:760px){.spare-grid{grid-template-columns:1fr}}
+.spare-grid .k{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#8b929a}
+.spare-grid .v{display:block;font-size:.86rem;color:#3b4148}
+.spare-why{font-size:.85rem;color:#4a4f56;margin:6px 0 0}
+.spare-why b{color:#3b4148}
 </style>
 </head>
 <body>
@@ -80,14 +91,13 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
 
 <header class="hero">
   <div class="kick">2026 · 12 · 20（星期日）· 08:30 出發</div>
-  <h1>採果開場，6 站全保留</h1>
-  <p>08:30 由市中心出發 → CherryHill 採果 80–90 分鐘 → Coldstream Hills → Soumah 午餐 → Chandon → Levantine Hill → TarraWarra → 約 17:55 回到市區。全程 153 km／自駕 3 小時 31 分。</p>
+  <h1>採果開場，5 站一日</h1>
+  <p>08:30 由市中心出發 → CherryHill 採果 80–90 分鐘 → Coldstream Hills → Soumah 午餐 → Chandon → TarraWarra → 約 17:25 回到市區。全程 153.2 km／自駕 3 小時 31 分。</p>
   <div class="chips">
     <span class="chip cherry">🍒 CherryHill（80–90 min）</span>
     <span class="chip">Coldstream Hills</span>
     <span class="chip">Soumah（午餐 60）</span>
     <span class="chip">Chandon</span>
-    <span class="chip">Levantine Hill</span>
     <span class="chip">TarraWarra</span>
   </div>
 </header>
@@ -107,41 +117,37 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
           <span class="nt">09:29 到；09:35 場次開始，留 80–90 分鐘（園區 09:00–17:00）</span></td>
         <td class="mono">56.4 km／約 59 min</td><td class="c">80–90 min</td></tr>
 
-      <tr><td>11:40–12:25</td>
+      <tr><td>11:40–12:30</td>
         <td class="stopname"><b>Coldstream Hills</b>
           <span class="ad">29 Maddens Ln, Coldstream</span>
           <span class="nt">Halliday 創立；Hazeldene Pinot Noir 95 分</span></td>
-        <td class="mono">9.5 km／約 32 min</td><td class="c">45 min</td></tr>
+        <td class="mono">9.5 km／約 32 min</td><td class="c">50 min</td></tr>
 
-      <tr><td>13:00–14:00</td>
+      <tr><td>13:05–14:05</td>
         <td class="stopname"><b>Soumah</b><span class="badge b-lunch">午餐 60 min</span><span class="badge b-book">必須訂位</span>
           <span class="ad">18 Hexham Rd, Gruyere</span>
           <span class="nt">先落單再品酒；廚房 11:30–16:00</span></td>
         <td class="mono">8.8 km／約 32 min</td><td class="c">60 min</td></tr>
 
-      <tr><td>14:10–14:55</td>
+      <tr><td>14:15–15:05</td>
         <td class="stopname"><b>Domaine Chandon</b><span class="badge b-warn">16:30 關</span>
           <span class="ad">727 Maroondah Hwy, Coldstream</span>
           <span class="nt">45 分鐘導賞團；walk-in 可</span></td>
-        <td class="mono">3.7 km／8 min</td><td class="c">45 min</td></tr>
+        <td class="mono">3.7 km／8 min</td><td class="c">50 min</td></tr>
 
-      <tr><td>15:00–15:45</td>
-        <td class="stopname"><b>Levantine Hill</b><span class="badge b-book">建議預約</span>
-          <span class="ad">882 Maroondah Hwy, Coldstream</span>
-          <span class="nt">The Real Review 2026 全澳 Top 2；週二三休</span></td>
-        <td class="mono">1.7 km／3 min</td><td class="c">45 min</td></tr>
+      
 
-      <tr><td>16:00–16:50</td>
+      <tr><td>15:25–16:20</td>
         <td class="stopname"><b>TarraWarra Estate</b><span class="badge b-warn">最後品酒 16:30</span><span class="badge b-book">需要預約</span>
           <span class="ad">311 Healesville-Yarra Glen Rd, Yarra Glen</span>
-          <span class="nt">16:00 入場做 Estate Tasting；16:30 前開始就安全</span></td>
-        <td class="mono">10.4 km／12 min</td><td class="c">50 min</td></tr>
+          <span class="nt">15:25 到，做 Estate Tasting；16:30 最後品酒仍有一段緩衝</span></td>
+        <td class="mono">12.0 km／15 min</td><td class="c">55 min</td></tr>
 
-      <tr class="is-end"><td>17:55</td><td class="stopname"><b>回到 Melbourne CBD</b><span class="ad">TarraWarra 出發，62.8 km</span></td><td class="mono">62.8 km／約 65 min</td><td class="c">—</td></tr>
+      <tr class="is-end"><td>17:25</td><td class="stopname"><b>回到 Melbourne CBD</b><span class="ad">TarraWarra 出發，62.8 km</span></td><td class="mono">62.8 km／約 65 min</td><td class="c">—</td></tr>
     </tbody>
   </table>
 </div>
-<p class="lead" style="margin-top:8px;font-size:.82rem">合計：153.3 km／自駕 3 小時 31 分；停靠 6 站共 5 小時 30 分。車程以 OSRM 公路網計算（無交通），當日以 Google Maps 為準。</p>
+<p class="lead" style="margin-top:8px;font-size:.82rem">合計：153.2 km／自駕 3 小時 31 分；停靠 5 站共 5 小時 05 分（採果以 90 分鐘計）。車程以 OSRM 公路網計算（無交通），當日以 Google Maps 為準。</p>
 
 <h2><span class="dot"></span>費用</h2>
 <div class="tw">
@@ -152,12 +158,12 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
       <tr><td><b>Coldstream Hills</b></td><td class="mono">A$5–15</td><td>按揀選酒款收費；Premium／Reserve 另計</td><td class="c">建議</td></tr>
       <tr><td><b>Soumah</b>（午餐）</td><td class="mono">A$16</td><td>標準品酒；午餐費另計（60 分鐘要食得快）</td><td class="c"><b>必須</b></td></tr>
       <tr><td><b>Domaine Chandon</b></td><td class="mono">A$25</td><td>45 分鐘導賞品酒（最多 12 人）</td><td class="c">可 walk-in</td></tr>
-      <tr><td><b>Levantine Hill</b></td><td class="mono">A$30 起</td><td>吧檯式 1–6 人、3 款起；Inner Circle 房 A$100（24 小時前訂）</td><td class="c">建議</td></tr>
+      
       <tr><td><b>TarraWarra</b></td><td class="mono">A$20／$30</td><td>Estate 5 款 $20、Single Vineyard $30；買一瓶可抵品酒費</td><td class="c"><b>需要</b></td></tr>
     </tbody>
   </table>
 </div>
-<p class="lead" style="margin-top:8px;font-size:.82rem">品酒合計 <b>A$96–106／人</b>（Levantine 改 Inner Circle 則 +A$70），未計 Soumah 午餐與 CherryHill 票價。</p>
+<p class="lead" style="margin-top:8px;font-size:.82rem">品酒合計 <b>A$66–86／人</b>，未計 Soumah 午餐與 CherryHill 票價。Levantine Hill（A$30 起）已抽出行程，列於文末備選。</p>
 
 <h2><span class="dot"></span>每站：招牌酒 · 必試 · 注意</h2>
 <div class="stops">
@@ -202,22 +208,14 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
     </ul>
   </div>
 
-  <div class="stop">
-    <div class="hd"><b>4　Levantine Hill</b><span class="hrs">11:00–17:00<span class="pill">週二三休</span></span></div>
-    <div class="sig"><b>招牌：</b>Family Paddocks 系列<br><b>必試：</b>Estate Chardonnay、Family Paddocks Pinot Noir</div>
-    <ul>
-      <li><b>The Real Review 2026 全澳 Top 2</b>（盲飲）；建築與餐飲規格高、價位最高。</li>
-      <li>誠實比較：酒平均分 <b>86.7</b>，低於 Coldstream Hills（90.5）——這站換的是名氣與場地。</li>
-      <li>40 分鐘建議直接做吧檯 3–5 款；Inner Circle 房間（A$100）時間唔夠，要另約。</li>
-    </ul>
-  </div>
+  
 
   <div class="stop">
-    <div class="hd"><b>5　TarraWarra Estate</b><span class="hrs">11:00–17:00<span class="pill">最後品酒 16:30</span></span></div>
+    <div class="hd"><b>4　TarraWarra Estate</b><span class="hrs">11:00–17:00<span class="pill">最後品酒 16:30</span></span></div>
     <div class="sig"><b>招牌：</b>Estate Chardonnay（90）<br><b>必試：</b>Single Vineyard Pinot Noir、Barbera（89）</div>
     <ul>
       <li>地下酒窖由 Kerstin Thompson 設計；同場有 TarraWarra Museum of Art（另收費）。</li>
-      <li><b>16:15 入場、16:30 前開始品酒</b>是硬線；40 分鐘做完 Estate Tasting 剛好。</li>
+      <li><b>15:25 到、16:20 離開</b>，55 分鐘做完 Estate Tasting；16:30 最後品酒仍有一段緩衝。</li>
       <li>離開前買酒（一瓶可抵品酒費），<b>不要放後座曬太陽</b>。</li>
     </ul>
   </div>
@@ -225,14 +223,30 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
 
 <h2><span class="dot"></span>四個必守規則</h2>
 <div class="warn">
-  <b>1. 指定司機全程吐酒。</b>4 個品酒點約 18–20 杯，維州全牌 BAC 上限 0.05；吐酒後口腔殘留仍可能超標。<br>
-  <b>2. 三樣必須預訂：</b>CherryHill 09:35 場次、Soumah 午餐（14:25 離開）、TarraWarra 品酒。Chandon 可 walk-in，Levantine 建議預約。<br>
+  <b>1. 指定司機全程吐酒。</b>3 個品酒點約 14–16 杯，維州全牌 BAC 上限 0.05；吐酒後口腔殘留仍可能超標。<br>
+  <b>2. 三樣必須預訂：</b>CherryHill 09:35 場次、Soumah 午餐（<b>14:05 離開</b>）、TarraWarra 品酒。Chandon 可 walk-in。<br>
   <b>3. 45–50 分鐘一站＝一個標準 tasting 加少量拍照時間。</b>行葡萄園或坐低慢慢飲就要再加時間，可以再壓 Chandon（見第 4 點）。<br>
-  <b>4. 行程落後的處理次序：</b>先壓 Chandon（14:55 前離開最安全）→ 再壓 Levantine 至 25 分鐘 → 千萬不要壓 TarraWarra（16:30 是最後品酒，現在只剩 30 分鐘緩衝）。
+  <b>4. 行程落後的處理次序：</b>先壓 Chandon（15:05 前離開最安全）→ 再壓 Coldstream Hills 至 35 分鐘 → 千萬不要壓 TarraWarra（16:30 是最後品酒，16:20 離開才穩）。
 </div>
 
 <div class="note">
   <b>如果天氣差（落雨或 35°C 以上）：</b>採果體驗會大打折扣。可即場改為 farm gate 買現成車厘子 15 分鐘，省下的 75 分鐘攤回各站，變成每站 55–60 分鐘的從容版本，17:00 左右回到市區。
+</div>
+
+
+<h2><span class="dot" style="background:#9aa1ab"></span>備選 · 不在行程內</h2>
+<p class="lead">以下酒莊<b>刻意抽離 12/20 的行程</b>，不佔用任何時段；只在天氣、體力或興趣改變時作為替換選項。</p>
+
+<div class="spare">
+  <div class="spare-hd"><b>Levantine Hill</b><span>882 Maroondah Hwy, Coldstream · 週二三休 · 週日 11:00–17:00</span></div>
+  <div class="spare-grid">
+    <div><span class="k">品酒費</span><span class="v">A$30 起（吧檯 3 款起）· Inner Circle 房 A$100（24 小時前訂）</span></div>
+    <div><span class="k">招牌</span><span class="v">Family Paddocks 系列 · Estate Chardonnay</span></div>
+    <div><span class="k">評分</span><span class="v">The Real Review 2026 全澳 Top 2（盲飲）· 酒平均分 86.7</span></div>
+    <div><span class="k">位置</span><span class="v">距 Chandon 1.7 km／3 分鐘；距 TarraWarra 10.4 km／12 分鐘</span></div>
+  </div>
+  <p class="spare-why"><b>為何抽走：</b>它與 Chandon 相隔 1.7 公里、體驗類型相近（大型場地＋餐飲），而酒的平均分（86.7）是原本五間中最低。抽走後 TarraWarra 由 50 分鐘增至 55 分鐘，全程提早 30 分鐘收工。</p>
+  <p class="spare-why"><b>要加回的話：</b>需佔 45 分鐘＋3–15 分鐘車程。最直接的兩個做法是<b>取代 Chandon</b>（同類體驗、省 1.7 km），或<b>把 TarraWarra 壓回 40 分鐘</b>——但後者會令 16:30 最後品酒只剩 15 分鐘緩衝，不建議。</p>
 </div>
 
 <footer>
@@ -263,8 +277,8 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
     pts.push(p.c);
   });
   L.polyline(pts,{color:'#ad8956',weight:3,opacity:.85}).addTo(map);
-  L.polyline([S[5].c,CBD],{color:'#ad8956',weight:3,opacity:.5,dashArray:'7 7'}).addTo(map);
-  map.fitBounds(L.featureGroup([L.marker(CBD),L.marker(S[5].c)]).getBounds().pad(.12));
+  L.polyline([S[4].c,CBD],{color:'#ad8956',weight:3,opacity:.5,dashArray:'7 7'}).addTo(map);
+  map.fitBounds(L.featureGroup([L.marker(CBD),L.marker(S[4].c)]).getBounds().pad(.12));
 })();
 </script>
 </body>
