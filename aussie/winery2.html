@@ -30,6 +30,8 @@ header.hero{background:linear-gradient(135deg,#1f4d57,#2c6a5f 58%,#7d8f52);color
 h2{font-size:1.16rem;margin:30px 0 4px;color:var(--ocean-d);display:flex;align-items:center;gap:9px}
 h2 .dot{width:9px;height:9px;border-radius:50%;background:var(--coral);flex:none}
 p.lead{color:var(--muted);margin:0 0 10px;font-size:.9rem;max-width:92ch}
+.mapnote{margin:7px 0 0;font-size:.76rem;color:var(--muted)}
+.mapnote b{color:#6f767e}
 
 #map{height:420px;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;margin-top:10px}
 @media (max-width:700px){#map{height:320px}}
@@ -92,6 +94,7 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:v
 .pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font:700 12px/1 -apple-system,sans-serif;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 .pin.cbd{background:var(--ocean)}
 .pin.cherry{background:var(--cherry);font-size:13px}
+.pin.spare{background:#9aa1ab;font-size:9.5px;border-style:dashed;line-height:1;letter-spacing:.02em}
 
 details.spare-wrap>summary{list-style:none;cursor:pointer;margin:28px 0 0;padding:6px 0;display:flex;align-items:center;gap:9px;
   font-size:1.16rem;font-weight:700;color:var(--ocean-d)}
@@ -115,6 +118,7 @@ details.spare-wrap .lead{margin-top:0}
 
 <h2><span class="dot"></span>行程一覽（時間・站點・車程・停留・招牌・費用・預約）</h2>
 <div id="map"></div>
+<p class="mapnote">編號 1–4＝行程酒莊　🍒＝採果　<b>S1</b>＝備選（不在行程內）　A＝市中心（圖外，東行 60 分鐘）</p>
 
 <div class="tw">
   <table>
@@ -216,7 +220,7 @@ details.spare-wrap .lead{margin-top:0}
 <p class="lead">只在天氣、體力或興趣改變時作為替換選項。</p>
 
 <div class="spare">
-  <div class="spare-hd"><b>Levantine Hill</b><span>882 Maroondah Hwy, Coldstream · 週二三休 · 週日 11:00–17:00</span></div>
+  <div class="spare-hd"><b>Levantine Hill（S1）</b><span>882 Maroondah Hwy, Coldstream · 週二三休 · 週日 11:00–17:00</span></div>
   <div class="spare-grid">
     <div><span class="k">品酒費</span><span class="v">A$30 起（吧檯 3 款起）· Inner Circle 房 A$100（24 小時前訂）</span></div>
     <div><span class="k">招牌</span><span class="v">Family Paddocks 系列 · Estate Chardonnay</span></div>
@@ -244,18 +248,24 @@ details.spare-wrap .lead{margin-top:0}
     {n:'Domaine Chandon', a:'727 Maroondah Hwy, Coldstream', c:[-37.68120,145.46140], t:'14:30–15:15', tag:'3'},
     {n:'TarraWarra Estate', a:'311 Healesville-Yarra Glen Rd', c:[-37.65963,145.46919], t:'15:30–16:25', tag:'4'}
   ];
+  var SPARE={n:'Levantine Hill（備選 S1）', a:'882 Maroondah Hwy, Coldstream', c:[-37.68480,145.47716], t:'不在行程內 · 週二三休 · 週日 11:00–17:00'};
   var map=L.map('map',{scrollWheelZoom:false});
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
-  function icon(txt,cls){return L.divIcon({className:'',html:'<span class="pin '+(cls||'')+'">'+txt+'</span>',iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-14]});}
+  function icon(txt,cls,anchor){
+    var a=anchor||[13,13];
+    return L.divIcon({className:'',html:'<span class="pin '+(cls||'')+'">'+txt+'</span>',iconSize:[26,26],iconAnchor:a,popupAnchor:[0,-14]});
+  }
   L.marker(CBD,{icon:icon('A','cbd')}).addTo(map).bindPopup('<b>Melbourne CBD</b><br>08:30 出發');
   var pts=[CBD];
   S.forEach(function(p){
-    L.marker(p.c,{icon:icon(p.tag,p.cls)}).addTo(map).bindPopup('<b>'+p.n+'</b><br>'+p.a+'<br><span style="color:#6b6355">'+p.t+'</span>');
+    L.marker(p.c,{icon:p.cls==='cherry'?icon(p.tag,p.cls,[13,0]):icon(p.tag,p.cls)}).addTo(map).bindPopup('<b>'+p.n+'</b><br>'+p.a+'<br><span style="color:#6b6355">'+p.t+'</span>');
     pts.push(p.c);
   });
   L.polyline(pts,{color:'#ad8956',weight:3,opacity:.85}).addTo(map);
+  L.marker(SPARE.c,{icon:icon('S1','spare')}).addTo(map)
+    .bindPopup('<b>'+SPARE.n+'</b><br>'+SPARE.a+'<br><span style="color:#6b6355">'+SPARE.t+'</span>');
   L.polyline([S[4].c,CBD],{color:'#ad8956',weight:3,opacity:.5,dashArray:'7 7'}).addTo(map);
-  map.fitBounds(L.featureGroup([L.marker(CBD),L.marker(S[4].c)]).getBounds().pad(.12));
+  map.fitBounds(L.featureGroup(S.map(function(p){return L.marker(p.c)})).getBounds().pad(.28), {maxZoom:14});
 })();
 </script>
 </body>
