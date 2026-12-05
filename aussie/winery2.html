@@ -17,11 +17,13 @@ body{margin:0;background:var(--bg);color:var(--ink);
   font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1180px;margin:0 auto;padding:24px 22px 48px}
 @media (min-width:1400px){.wrap{max-width:1280px}}
-header.hero{background:linear-gradient(135deg,#1f4d57,#2c6a5f 58%,#7d8f52);color:#fff;border-radius:16px;padding:26px 28px 22px;box-shadow:var(--shadow)}
+header.hero{background:linear-gradient(135deg,#1f4d57,#2c6a5f 58%,#7d8f52);color:#fff;border-radius:14px;padding:20px 24px 18px;box-shadow:var(--shadow)}
 .hero .kick{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;opacity:.85}
-.hero h1{margin:7px 0 5px;font-size:clamp(1.3rem,3.3vw,1.9rem);line-height:1.3;font-weight:700}
+.hero h1{margin:6px 0 0;font-size:clamp(1.15rem,2.6vw,1.55rem);line-height:1.3;font-weight:700;letter-spacing:-.01em}
 .hero p{margin:0;opacity:.92;font-size:.93rem;max-width:78ch}
-.hero .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.hero .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:9px;font-size:.83rem;opacity:.9}
+.hero .meta i{font-style:normal;opacity:.45}
+.hero .chips{display:none}
 .hero .chip{font-size:.74rem;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
 .hero .chip.cherry{background:rgba(179,38,30,.55)}
 
@@ -106,16 +108,9 @@ details.spare-wrap .lead{margin-top:0}
 <div class="wrap">
 
 <header class="hero">
-  <div class="kick">2026 · 12 · 20（星期日）· 08:30 出發</div>
-  <h1>採果開場，5 站一日</h1>
-  <p>08:30 由市中心出發 → CherryHill 採果 80–90 分鐘 → Coldstream Hills → Soumah 午餐 75 分鐘 → Chandon → TarraWarra → 17:30 回到市區。全程 153.2 km／自駕 3 小時 31 分。</p>
-  <div class="chips">
-    <span class="chip cherry">🍒 CherryHill（80–90 min）</span>
-    <span class="chip">Coldstream Hills</span>
-    <span class="chip">Soumah（午餐 75）</span>
-    <span class="chip">Chandon</span>
-    <span class="chip">TarraWarra</span>
-  </div>
+  <div class="kick">2026 · 12 · 20（日）· 08:30 出發</div>
+  <h1>亞拉河谷：採果 + 4 間酒莊</h1>
+  <div class="meta"><span>🍒 09:35 採果</span><i>·</i><span>5 站</span><i>·</i><span>153 km</span><i>·</i><span>17:30 回市區</span></div>
 </header>
 
 <h2><span class="dot"></span>行程一覽（時間・站點・車程・停留・招牌・費用・預約）</h2>
