@@ -90,6 +90,16 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:v
 .pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font:700 12px/1 -apple-system,sans-serif;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 .pin.cbd{background:var(--ocean)}
 .pin.cherry{background:var(--cherry);font-size:13px}
+
+details.spare-wrap>summary{list-style:none;cursor:pointer;margin:28px 0 0;padding:6px 0;display:flex;align-items:center;gap:9px;
+  font-size:1.16rem;font-weight:700;color:var(--ocean-d)}
+details.spare-wrap>summary::-webkit-details-marker{display:none}
+details.spare-wrap>summary .dot{width:9px;height:9px;border-radius:50%;background:#9aa1ab;flex:none}
+details.spare-wrap>summary .hint{font-size:.74rem;font-weight:400;color:var(--muted);margin-left:2px}
+details.spare-wrap>summary .caret{margin-left:auto;font-size:.78rem;color:var(--muted);transition:transform .2s}
+details.spare-wrap[open]>summary .caret{transform:rotate(180deg)}
+details.spare-wrap[open]>summary{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+details.spare-wrap .lead{margin-top:0}
 </style>
 </head>
 <body>
@@ -206,7 +216,8 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:v
   <div class="note gold"><b>6. 天氣備案。</b>落雨或 35°C 以上可改去 farm gate 買現成車厘子 15 分鐘，省下 65–75 分鐘攤回各站，約 16:45 回到市區。</div>
 </div>
 
-<h2><span class="dot" style="background:#9aa1ab"></span>備選 · 不在行程內</h2>
+<details class="spare-wrap">
+<summary><span class="dot" style="background:#9aa1ab"></span>備選 · 不在行程內<span class="hint">1 間 · 不佔行程時間</span><span class="caret">▾</span></summary>
 <p class="lead">以下酒莊<b>刻意抽離 12/20 的行程</b>，不佔用任何時段；只在天氣、體力或興趣改變時作為替換選項。</p>
 
 <div class="spare">
@@ -220,6 +231,7 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:v
   <p class="spare-why"><b>為何抽走：</b>與 Chandon 僅隔 1.7 公里、體驗類型相近（大型場地＋餐飲），而酒的平均分（86.7）是原本五間中最低。抽走後 TarraWarra 由 50 增至 55 分鐘，全程提早 25 分鐘收工。</p>
   <p class="spare-why"><b>要加回的話：</b>需佔 45 分鐘＋3–15 分鐘車程。最直接是<b>取代 Chandon</b>（同類體驗、省 1.7 km），或把 TarraWarra 壓回 40 分鐘——但後者只餘 15 分鐘緩衝，不建議。</p>
 </div>
+</details>
 
 <footer>
   資料來源：CherryHill Orchards 官網、Coldstream Hills／Soumah／Chandon／TarraWarra 官網、Levantine Hill 官網、Halliday Wine Companion（經 The Vinelist 匯總）、Visit Victoria。營業時間、票價與預約連結以官網為準，最後核對：2026-12-04。車程由 OSRM 公路網計算。
