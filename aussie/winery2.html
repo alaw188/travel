@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>12/20 亞拉河谷一日 · 採果＋4 酒莊｜CherryHill・Coldstream Hills・Soumah・Chandon・TarraWarra</title>
-<meta name="description" content="2026-12-20（日）08:30 出發：CherryHill 採果 80–90 分鐘，之後 Coldstream Hills、Soumah 午餐、Chandon、TarraWarra，17:30 回市區。含合併時間表、車程、費用、預約連結與招牌酒。">
+<meta name="description" content="2026-12-20（日）08:30 出發：CherryHill 採果 80–90 分鐘，之後 Coldstream Hills、Soumah 午餐、Chandon、TarraWarra，17:30 回市區。一表睇齊時間、車程、招牌酒、費用與預約連結。">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>
 :root{
@@ -15,77 +15,81 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
   font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1180px;margin:0 auto;padding:26px 22px 56px}
-@media (min-width:1400px){.wrap{max-width:1320px}}
-header.hero{background:linear-gradient(135deg,#1f4d57,#2c6a5f 58%,#7d8f52);color:#fff;border-radius:18px;padding:30px 30px 26px;box-shadow:var(--shadow)}
-.hero .kick{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;opacity:.85}
-.hero h1{margin:8px 0 6px;font-size:clamp(1.35rem,3.4vw,2rem);line-height:1.3;font-weight:700}
-.hero p{margin:0;opacity:.92;font-size:.95rem;max-width:78ch}
-.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.hero .chip{font-size:.76rem;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
-.hero .chip.cherry{background:rgba(179,38,30,.55);border-color:rgba(255,255,255,.35)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 22px 48px}
+@media (min-width:1400px){.wrap{max-width:1280px}}
+header.hero{background:linear-gradient(135deg,#1f4d57,#2c6a5f 58%,#7d8f52);color:#fff;border-radius:16px;padding:26px 28px 22px;box-shadow:var(--shadow)}
+.hero .kick{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;opacity:.85}
+.hero h1{margin:7px 0 5px;font-size:clamp(1.3rem,3.3vw,1.9rem);line-height:1.3;font-weight:700}
+.hero p{margin:0;opacity:.92;font-size:.93rem;max-width:78ch}
+.hero .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.hero .chip{font-size:.74rem;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+.hero .chip.cherry{background:rgba(179,38,30,.55)}
 
-h2{font-size:1.22rem;margin:34px 0 6px;color:var(--ocean-d);display:flex;align-items:center;gap:10px}
-h2 .dot{width:10px;height:10px;border-radius:50%;background:var(--coral);flex:none}
-p.lead{color:var(--muted);margin:0 0 14px;font-size:.93rem;max-width:92ch}
+h2{font-size:1.16rem;margin:30px 0 4px;color:var(--ocean-d);display:flex;align-items:center;gap:9px}
+h2 .dot{width:9px;height:9px;border-radius:50%;background:var(--coral);flex:none}
+p.lead{color:var(--muted);margin:0 0 10px;font-size:.9rem;max-width:92ch}
 
-#map{height:440px;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;margin-top:12px}
-@media (max-width:700px){#map{height:340px}}
+#map{height:420px;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;margin-top:10px}
+@media (max-width:700px){#map{height:320px}}
 
-.tw{overflow-x:auto;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line);margin-top:14px}
-table{width:100%;border-collapse:collapse;background:var(--card);font-size:.88rem}
-th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #efe8d9;vertical-align:top}
-thead th{background:#f1ead9;color:#5c4f36;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase}
+.tw{overflow-x:auto;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line);margin-top:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.85rem}
+th,td{padding:10px 11px;text-align:left;border-bottom:1px solid #efe8d9;vertical-align:top}
+thead th{background:#f1ead9;color:#5c4f36;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:nth-child(even){background:#fdf9f1}
 td.c,th.c{text-align:center;white-space:nowrap}
-.mono{font-variant-numeric:tabular-nums}
-tbody td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ocean-d)}
-.stopname b{font-size:.95rem}
-.stopname .ad{display:block;color:var(--muted);font-size:.79rem;margin-top:1px}
-.stopname .nt{display:block;color:#7a6f5c;font-size:.79rem;margin-top:2px}
+.mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700;color:var(--ocean-d)}
 tr.is-cherry td{background:#fdf0ee!important}
 tr.is-cbd td,tr.is-end td{background:#f4f2ea!important}
-.badge{display:inline-block;font-size:.68rem;padding:1px 7px;border-radius:999px;margin-left:6px;font-weight:700;vertical-align:1px}
+.nm b{font-size:.92rem;display:block}
+.nm .ad{display:block;color:var(--muted);font-size:.77rem;margin-top:1px}
+.nm .nt{display:block;color:#7a6f5c;font-size:.77rem;margin-top:2px}
+.sig{font-size:.8rem;line-height:1.55}
+.sig b{color:var(--ocean-d)}
+.fee{font-variant-numeric:tabular-nums;font-size:.85rem}
+.fee span{display:block;color:var(--muted);font-size:.76rem;margin-top:1px}
+.badge{display:inline-block;font-size:.66rem;padding:1px 6px;border-radius:999px;margin-left:5px;font-weight:700;vertical-align:1px}
 .b-cherry{background:#fbe6e3;color:#8f2318;border:1px solid #edc2bb}
-.b-lunch{background:#eef3e7;color:#4b6432;border:1px solid #d3e2c3}
 .b-book{background:#eaf1ef;color:#2b5c55;border:1px solid #c8ddd8}
 .b-warn{background:#fdf1d8;color:#8a5a1c;border:1px solid #eed9a8}
+.bk{display:block;margin-top:4px;font-size:.72rem;padding:2px 7px;border-radius:6px;background:#eaf1ef;border:1px solid #c8ddd8;color:#2b5c55;text-decoration:none;font-weight:600;white-space:nowrap;width:fit-content;margin-left:auto}
+.bk:hover{background:#dfecea}
+@media (max-width:820px){
+  .tw{overflow:visible;box-shadow:none;border:0;background:none}
+  table,.tw tbody,.tw tr,.tw td{display:block;width:100%}
+  thead{display:none}
+  .tw tr{border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow);margin:10px 0;padding:10px 13px}
+  .tw td{border:0;padding:5px 0;display:block;white-space:normal}
+  .tw td:before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:#8b929a;margin-bottom:1px}
+  .tw td.c{text-align:left}
+  .tw td.empty{display:none}
+  .tw td:first-child{font-size:1rem}
+  .bk{margin-left:0}
+}
 
-.stops{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
-@media (max-width:900px){.stops{grid-template-columns:1fr}}
-.stop{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px}
-.stop.cherry{border-left:5px solid var(--cherry)}
-.stop .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px}
-.stop .hd b{font-size:1rem}
-.stop .hd .hrs{font-size:.76rem;color:var(--muted);white-space:nowrap}
-.stop .sig{background:#f3efe3;border-radius:9px;padding:9px 11px;margin:9px 0;font-size:.86rem}
-.stop .sig b{color:var(--ocean-d)}
-.stop ul{margin:8px 0 0 18px;padding:0;font-size:.86rem;color:#4a4438}
-.stop ul li{margin:3px 0}
-.pill{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:999px;background:#eaf1ef;color:#2b5c55;border:1px solid #c8ddd8;margin-left:6px}
-.warn{background:#fdf1ee;border:1px solid #eccfc6;border-left:5px solid var(--coral);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:.87rem}
-.note{background:#f4f1e6;border:1px solid #e6dbc2;border-left:5px solid var(--gold);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:.87rem}
-.warn b,.note b{color:var(--ocean-d)}
-footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;line-height:1.7}
-.leaflet-popup-content{font-size:.84rem;line-height:1.6;margin:10px 12px}
-.leaflet-popup-content b{font-size:.92rem}
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+@media (max-width:820px){.notes{grid-template-columns:1fr}}
+.note{background:#fdf1ee;border:1px solid #eccfc6;border-left:4px solid var(--coral);border-radius:11px;padding:12px 14px;font-size:.85rem}
+.note.gold{background:#f6f2e6;border-color:#e6dbc2;border-left-color:var(--gold)}
+.note b{color:var(--ocean-d)}
+
+.spare{background:#f7f7f4;border:1px dashed #b9c0c7;border-radius:12px;padding:14px 16px;margin-top:10px;color:#4a4f56}
+.spare-hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.spare-hd b{font-size:.95rem;color:#3b4148}
+.spare-hd span{font-size:.76rem;color:#7c848d}
+.spare-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;margin:10px 0 8px}
+@media (max-width:760px){.spare-grid{grid-template-columns:1fr}}
+.spare-grid .k{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#8b929a}
+.spare-grid .v{display:block;font-size:.84rem;color:#3b4148}
+.spare-why{font-size:.83rem;color:#4a4f56;margin:5px 0 0}
+.spare-why b{color:#3b4148}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.76rem;line-height:1.7}
+.leaflet-popup-content{font-size:.83rem;line-height:1.6;margin:10px 12px}
 .pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font:700 12px/1 -apple-system,sans-serif;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 .pin.cbd{background:var(--ocean)}
 .pin.cherry{background:var(--cherry);font-size:13px}
-
-.spare{background:#f7f7f4;border:1px dashed #b9c0c7;border-radius:14px;padding:16px 18px;margin-top:12px;color:#4a4f56}
-.spare-hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.spare-hd b{font-size:1rem;color:#3b4148}
-.spare-hd span{font-size:.78rem;color:#7c848d}
-.spare-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;margin:12px 0 10px}
-@media (max-width:760px){.spare-grid{grid-template-columns:1fr}}
-.spare-grid .k{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#8b929a}
-.spare-grid .v{display:block;font-size:.86rem;color:#3b4148}
-.spare-why{font-size:.85rem;color:#4a4f56;margin:6px 0 0}
-.spare-why b{color:#3b4148}
-.bk{display:inline-block;margin-top:3px;font-size:.74rem;padding:2px 8px;border-radius:6px;background:#eaf1ef;border:1px solid #c8ddd8;color:#2b5c55;text-decoration:none;font-weight:600}
-.bk:hover{background:#dfecea}
 </style>
 </head>
 <body>
@@ -94,7 +98,7 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
 <header class="hero">
   <div class="kick">2026 · 12 · 20（星期日）· 08:30 出發</div>
   <h1>採果開場，5 站一日</h1>
-  <p>08:30 由市中心出發 → CherryHill 採果 80–90 分鐘 → Coldstream Hills → Soumah 午餐 → Chandon → TarraWarra → 約 17:30 回到市區。全程 153.2 km／自駕 3 小時 31 分。</p>
+  <p>08:30 由市中心出發 → CherryHill 採果 80–90 分鐘 → Coldstream Hills → Soumah 午餐 75 分鐘 → Chandon → TarraWarra → 17:30 回到市區。全程 153.2 km／自駕 3 小時 31 分。</p>
   <div class="chips">
     <span class="chip cherry">🍒 CherryHill（80–90 min）</span>
     <span class="chip">Coldstream Hills</span>
@@ -104,137 +108,103 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
   </div>
 </header>
 
-<h2><span class="dot"></span>完整行程（站點＋時間＋車程合併）</h2>
+<h2><span class="dot"></span>行程一覽（時間・站點・車程・停留・招牌・費用・預約）</h2>
 <div id="map"></div>
 
 <div class="tw">
   <table>
-    <thead><tr><th style="width:112px">時間</th><th>站點 / 地址</th><th style="width:170px">由上一站過嚟</th><th style="width:86px" class="c">停留</th></tr></thead>
+    <thead><tr>
+      <th style="width:96px">時間</th>
+      <th style="width:224px">站點 / 地址</th>
+      <th style="width:104px">車程</th>
+      <th style="width:72px" class="c">停留</th>
+      <th>招牌酒 · 必試</th>
+      <th style="width:118px">費用（每人）</th>
+      <th style="width:96px" class="c">預約</th>
+    </tr></thead>
     <tbody>
-      <tr class="is-cbd"><td>08:30</td><td class="stopname"><b>Melbourne CBD</b><span class="ad">出發（M3 → Maroondah Hwy）</span></td><td class="mono">—</td><td class="c">—</td></tr>
+      <tr class="is-cbd">
+        <td data-l="時間">08:30</td>
+        <td data-l="站點" class="nm"><b>Melbourne CBD</b><span class="ad">出發（M3 → Maroondah Hwy）</span></td>
+        <td data-l="車程" class="mono empty">—</td><td data-l="停留" class="c empty">—</td>
+        <td data-l="招牌" class="sig empty">—</td><td data-l="費用" class="fee empty">—</td><td data-l="預約" class="c empty">—</td>
+      </tr>
 
-      <tr class="is-cherry"><td>09:35–11:05</td>
-        <td class="stopname"><b>🍒 CherryHill Coldstream</b><span class="badge b-cherry">必須預訂</span>
+      <tr class="is-cherry">
+        <td data-l="時間">09:35–11:05</td>
+        <td data-l="站點" class="nm"><b>🍒 CherryHill Coldstream</b><span class="badge b-cherry">必須預訂</span>
           <span class="ad">739 Maroondah Hwy, Coldstream</span>
-          <span class="nt">09:29 到；09:35 場次開始，留 80–90 分鐘（園區 09:00–17:00）</span></td>
-        <td class="mono">56.4 km／約 59 min</td><td class="c">80–90 min</td></tr>
+          <span class="nt">09:29 到；09:35 場次，園區 09:00–17:00</span></td>
+        <td data-l="車程" class="mono">56.4 km／59 min</td><td data-l="停留" class="c">80–90 min</td>
+        <td data-l="招牌" class="sig">即摘車厘子（30+ 品種）· 場內任食；帶走按 kg 計<br><span style="color:#7a6f5c">記得帶保冷袋</span></td>
+        <td data-l="費用" class="fee">入場票按人頭<span>+ 帶走按 kg</span></td>
+        <td data-l="預約" class="c"><b>必須</b><a class="bk" href="https://cherryhill.com.au/events/pick-your-own/" target="_blank" rel="noopener">購票 ↗</a></td>
+      </tr>
 
-      <tr><td>11:40–12:30</td>
-        <td class="stopname"><b>Coldstream Hills</b>
+      <tr>
+        <td data-l="時間">11:40–12:30</td>
+        <td data-l="站點" class="nm"><b>Coldstream Hills</b>
           <span class="ad">29 Maddens Ln, Coldstream</span>
-          <span class="nt">Halliday 創立；Hazeldene Pinot Noir 95 分</span></td>
-        <td class="mono">9.5 km／約 32 min</td><td class="c">50 min</td></tr>
+          <span class="nt">Halliday 1985 創立；山谷景最靚；不供餐</span></td>
+        <td data-l="車程" class="mono">9.5 km／32 min</td><td data-l="停留" class="c">50 min</td>
+        <td data-l="招牌" class="sig"><b>Hazeldene Vineyard Pinot Noir（95）</b><br>必試：Reserve Chardonnay、Beenak Pinot Noir（91）</td>
+        <td data-l="費用" class="fee">A$14<span>可抵消費（現場確認）</span></td>
+        <td data-l="預約" class="c">建議<a class="bk" href="https://bookings.nowbookit.com/?accountid=7677b7e2-84a2-4d73-ab2e-5afb1810cd82&venueid=8466" target="_blank" rel="noopener">預約 ↗</a></td>
+      </tr>
 
-      <tr><td>13:05–14:20</td>
-        <td class="stopname"><b>Soumah</b><span class="badge b-lunch">午餐 75 min</span><span class="badge b-book">必須訂位</span>
+      <tr>
+        <td data-l="時間">13:05–14:20</td>
+        <td data-l="站點" class="nm"><b>Soumah</b><span class="badge b-book">必須訂位</span>
           <span class="ad">18 Hexham Rd, Gruyere</span>
-          <span class="nt">先落單再品酒；廚房 11:30–16:00</span></td>
-        <td class="mono">8.8 km／約 32 min</td><td class="c">75 min</td></tr>
+          <span class="nt">午餐 75 分鐘：先落單再品酒；廚房 11:30–16:00</span></td>
+        <td data-l="車程" class="mono">8.8 km／32 min</td><td data-l="停留" class="c">75 min</td>
+        <td data-l="招牌" class="sig"><b>Crescent Moon Méthode Traditionnelle（96）</b><br>必試：Savarro、Equilibrio 單一園 Pinot Noir</td>
+        <td data-l="費用" class="fee">A$16<span>午餐費另計</span></td>
+        <td data-l="預約" class="c"><b>必須</b><a class="bk" href="https://booking.resdiary.com/widget/Standard/SoumahofYarraValley/6055" target="_blank" rel="noopener">訂枱 ↗</a></td>
+      </tr>
 
-      <tr><td>14:30–15:15</td>
-        <td class="stopname"><b>Domaine Chandon</b><span class="badge b-warn">16:30 關</span>
+      <tr>
+        <td data-l="時間">14:30–15:15</td>
+        <td data-l="站點" class="nm"><b>Domaine Chandon</b><span class="badge b-warn">16:30 關</span>
           <span class="ad">727 Maroondah Hwy, Coldstream</span>
-          <span class="nt">導賞團 45 分鐘、固定場次 → <b>要訂 14:30 場</b>（14:28 到剛好）</span></td>
-        <td class="mono">3.7 km／8 min</td><td class="c">45 min</td></tr>
+          <span class="nt">導賞 45 分鐘、固定場次 → 要訂 14:30</span></td>
+        <td data-l="車程" class="mono">3.7 km／8 min</td><td data-l="停留" class="c">45 min</td>
+        <td data-l="招牌" class="sig"><b>Vintage Brut／Étoile</b><br>必試：Garden Spritz、Sparkling Rosé</td>
+        <td data-l="費用" class="fee">A$25<span>A$22／30 分鐘</span></td>
+        <td data-l="預約" class="c">建議<a class="bk" href="https://www.chandon.com.au/Make-A-Booking" target="_blank" rel="noopener">預約 14:30 ↗</a></td>
+      </tr>
 
-      
-
-      <tr><td>15:30–16:25</td>
-        <td class="stopname"><b>TarraWarra Estate</b><span class="badge b-warn">最後品酒 16:30</span><span class="badge b-book">需要預約</span>
+      <tr>
+        <td data-l="時間">15:30–16:25</td>
+        <td data-l="站點" class="nm"><b>TarraWarra Estate</b><span class="badge b-warn">最後品酒 16:30</span><span class="badge b-book">必須預約</span>
           <span class="ad">311 Healesville-Yarra Glen Rd, Yarra Glen</span>
-          <span class="nt">15:30 到，做 Estate Tasting；16:30 最後品酒仍有 60 分鐘緩衝</span></td>
-        <td class="mono">12.0 km／15 min</td><td class="c">55 min</td></tr>
+          <span class="nt">地下酒窖建築；美術館另收費</span></td>
+        <td data-l="車程" class="mono">12.0 km／15 min</td><td data-l="停留" class="c">55 min</td>
+        <td data-l="招牌" class="sig"><b>Estate Chardonnay（90）</b><br>必試：Single Vineyard Pinot Noir、Barbera（89）</td>
+        <td data-l="費用" class="fee">A$20／$30<span>買一瓶可抵品酒費</span></td>
+        <td data-l="預約" class="c"><b>必須</b><a class="bk" href="https://bookings.nowbookit.com/?accountid=a0bc1427-74be-46da-a013-d5ba7eaf2587&venueid=5858" target="_blank" rel="noopener">預約 ↗</a></td>
+      </tr>
 
-      <tr class="is-end"><td>17:30</td><td class="stopname"><b>回到 Melbourne CBD</b><span class="ad">TarraWarra 出發，62.8 km</span></td><td class="mono">62.8 km／約 65 min</td><td class="c">—</td></tr>
+      <tr class="is-end">
+        <td data-l="時間">17:30</td>
+        <td data-l="站點" class="nm"><b>回到 Melbourne CBD</b><span class="ad">TarraWarra 出發</span></td>
+        <td data-l="車程" class="mono">62.8 km／65 min</td><td data-l="停留" class="c empty">—</td>
+        <td data-l="招牌" class="sig empty">—</td><td data-l="費用" class="fee empty">—</td><td data-l="預約" class="c empty">—</td>
+      </tr>
     </tbody>
   </table>
 </div>
-<p class="lead" style="margin-top:8px;font-size:.82rem">合計：153.2 km／自駕 3 小時 31 分；停靠 5 站共 5 小時 15 分（採果以 90 分鐘計）。車程以 OSRM 公路網計算（無交通），當日以 Google Maps 為準。</p>
+<p class="lead" style="margin-top:7px;font-size:.8rem">合計：153.2 km／自駕 3 小時 31 分；停靠 5 站共 5 小時 15 分（採果以 90 分鐘計）。品酒合計 <b>A$75–85／人</b>（未計 Soumah 午餐、CherryHill 票價）。車程以 OSRM 公路網計算，當日以 Google Maps 為準。</p>
 
-<h2><span class="dot"></span>費用</h2>
-<div class="tw">
-  <table>
-    <thead><tr><th>地點</th><th>費用（每人）</th><th>包咩／備註</th><th class="c" style="width:150px">預約</th></tr></thead>
-    <tbody>
-      <tr class="is-cherry"><td><b>🍒 CherryHill</b></td><td class="mono">入場票（按人頭）<br>+ 帶走按 kg</td><td>2 小時場次，園內任食已包；週末／公眾假期票價較高；farm gate 商店免費入場</td><td class="c"><b>必須</b><br><a class="bk" href="https://cherryhill.com.au/events/pick-your-own/" target="_blank" rel="noopener">購票 ↗</a></td></tr>
-      <tr><td><b>Coldstream Hills</b></td><td class="mono">A$14</td><td>預約平台價；部分資料指可抵消費，現場確認</td><td class="c">建議<br><a class="bk" href="https://bookings.nowbookit.com/?accountid=7677b7e2-84a2-4d73-ab2e-5afb1810cd82&venueid=8466" target="_blank" rel="noopener">預約 ↗</a></td></tr>
-      <tr><td><b>Soumah</b>（午餐）</td><td class="mono">A$16</td><td>標準品酒；午餐費另計（75 分鐘：先落單再品酒）</td><td class="c"><b>必須</b><br><a class="bk" href="https://booking.resdiary.com/widget/Standard/SoumahofYarraValley/6055" target="_blank" rel="noopener">訂枱 ↗</a></td></tr>
-      <tr><td><b>Domaine Chandon</b></td><td class="mono">A$25</td><td>45 分鐘導賞（A$22／30 分鐘）；walk-in 可，但 14:30 場要訂</td><td class="c">建議<br><a class="bk" href="https://www.chandon.com.au/Make-A-Booking" target="_blank" rel="noopener">預約 14:30 ↗</a></td></tr>
-      
-      <tr><td><b>TarraWarra</b></td><td class="mono">A$20／$30</td><td>Estate 5 款 $20、Single Vineyard $30；買一瓶可抵品酒費</td><td class="c"><b>必須</b><br><a class="bk" href="https://bookings.nowbookit.com/?accountid=a0bc1427-74be-46da-a013-d5ba7eaf2587&venueid=5858" target="_blank" rel="noopener">預約 ↗</a></td></tr>
-    </tbody>
-  </table>
+<h2><span class="dot"></span>六個要記住的事</h2>
+<div class="notes">
+  <div class="note"><b>1. 指定司機全程吐酒。</b>4 個品酒點約 16–20 杯，維州全牌 BAC 上限 0.05；吐酒後口腔殘留仍可能超標。</div>
+  <div class="note"><b>2. 四樣必須預訂。</b>CherryHill 09:35 場、Soumah 午餐（14:20 離開）、Chandon 14:30 導賞、TarraWarra 16:00 前品酒。</div>
+  <div class="note"><b>3. 落後時的次序：</b>Chandon 是固定場次<b>不能壓</b>；要追時間先壓 Coldstream Hills 至 35 分鐘，或 Soumah 提早 10 分鐘埋單。<b>千萬不要動 TarraWarra</b>（16:30 最後品酒，16:25 離開才穩）。</div>
+  <div class="note"><b>4. 45–55 分鐘一站＝一個標準 tasting 加少量拍照。</b>要行葡萄園或坐低慢慢飲就要加時間。</div>
+  <div class="note gold"><b>5. 無早鳥折扣。</b>四間都不設早場優惠、亦無週日附加費；可用的只有「買酒抵品酒費」——TarraWarra 官方寫明可抵，Coldstream Hills 現場確認。</div>
+  <div class="note gold"><b>6. 天氣備案。</b>落雨或 35°C 以上可改去 farm gate 買現成車厘子 15 分鐘，省下 65–75 分鐘攤回各站，約 16:45 回到市區。</div>
 </div>
-<p class="lead" style="margin-top:8px;font-size:.82rem">品酒合計 <b>A$75–85／人</b>，未計 Soumah 午餐與 CherryHill 票價。Levantine Hill（A$30 起）已抽出行程，列於文末備選。<br><b>關於折扣：</b>本行程四間酒莊<b>都沒有「早場／早鳥」折扣</b>，亦不設週日附加費。可用的只有「買酒抵品酒費」：<b>TarraWarra</b> 買一瓶可抵（官方寫明）、<b>Coldstream Hills</b> 部分資料指可抵消費（現場確認）。區內唯一早鳥優惠是 Pimpernel（11:30 前開始，Premium 收 Estate 價），但不在本行程。</p>
-
-<h2><span class="dot"></span>每站：招牌酒 · 必試 · 注意</h2>
-<div class="stops">
-
-  <div class="stop cherry">
-    <div class="hd"><b>🍒 CherryHill Coldstream</b><span class="hrs">09:00–17:00<span class="pill">留 80–90 分鐘</span></span></div>
-    <div class="sig"><b>排第一的理由：</b>果園距 Chandon 只有 300 米（零繞路）＋早上人最少、果況最好<br><b>時間：</b>留 80–90 分鐘就夠（摘一桶、食幾粒、影相），唔需要坐到 2 小時<br><b>記得帶：</b>保冷袋（車尾箱高溫會焗壞帶走的車厘子）</div>
-    <ul>
-      <li>739 Maroondah Hwy；12 月旺季，<b>週末場次常售罄</b>，門票要網上預訂。</li>
-      <li>園內有 café、farm gate、洗手間、免費停車；地面不平，穿平底鞋。</li>
-      <li>門票包園內任食，<b>帶走的離場按 kg 計</b>；園區 17:00 關，不能壓到最後。</li>
-    </ul>
-  </div>
-
-  <div class="stop">
-    <div class="hd"><b>1　Coldstream Hills</b><span class="hrs">10:00–17:00<span class="pill">50 分鐘</span></span></div>
-    <div class="sig"><b>招牌：</b>Hazeldene Vineyard Pinot Noir（95）<br><b>必試：</b>Reserve Chardonnay、Beenak Pinot Noir（91）</div>
-    <ul>
-      <li>1985 年 James Halliday 創立；cellar door 在 Maddens Lane 高處，<b>山谷景最靚</b>。</li>
-      <li><b>50 分鐘的做法：</b>直接講明想要 Hazeldene + Reserve 兩款，跳過入門系列，時間仍夠買酒。</li>
-      <li>不供餐；這段 32 分鐘車程是全日最慢鄉道，預留塞車／會車時間。</li>
-    </ul>
-  </div>
-
-  <div class="stop">
-    <div class="hd"><b>2　Soumah（午餐）</b><span class="hrs">10:00–17:00<span class="pill">午餐 75 分鐘</span></span></div>
-    <div class="sig"><b>招牌：</b>Crescent Moon Méthode Traditionnelle（96）<br><b>必試：</b>Savarro、Hexham／Equilibrio 單一園 Pinot Noir</div>
-    <ul>
-      <li>北意品種＋窯烤薄餅；雅拉少數「食得好」的酒莊。</li>
-      <li><b>75 分鐘：</b>一坐下先落單（薄餅 + 1–2 款前菜 share），等食物時做品酒；14:20 埋單離開。</li>
-      <li>訂位時講明 <b>14:20 要離開</b>（下一站 14:30 場）。</li>
-    </ul>
-  </div>
-
-  <div class="stop">
-    <div class="hd"><b>3　Domaine Chandon</b><span class="hrs">10:30–16:30<span class="pill">14:30 場 · 15:15 完</span></span></div>
-    <div class="sig"><b>招牌：</b>Vintage Brut／Étoile<br><b>必試：</b>Garden Spritz、Sparkling Rosé</div>
-    <ul>
-      <li>Moët &amp; Chandon 澳洲基地；場地大、walk-in 最方便。</li>
-      <li><b>要訂 14:30 的導賞場次</b>：14:28 到、14:30 開始、15:15 完，直接接 15:15 出發去 TarraWarra（15 分鐘車程）。</li>
-      <li><b>16:30 關門</b>，所以要排喺 TarraWarra 之前；導賞是固定場次，行程落後不能靠壓它追時間。</li>
-    </ul>
-  </div>
-
-  
-
-  <div class="stop">
-    <div class="hd"><b>4　TarraWarra Estate</b><span class="hrs">11:00–17:00<span class="pill">最後品酒 16:30</span></span></div>
-    <div class="sig"><b>招牌：</b>Estate Chardonnay（90）<br><b>必試：</b>Single Vineyard Pinot Noir、Barbera（89）</div>
-    <ul>
-      <li>地下酒窖由 Kerstin Thompson 設計；同場有 TarraWarra Museum of Art（另收費）。</li>
-      <li><b>15:30 到、16:25 離開</b>，55 分鐘做完 Estate Tasting；距 16:30 最後品酒仍有 60 分鐘緩衝。</li>
-      <li>離開前買酒（一瓶可抵品酒費），<b>不要放後座曬太陽</b>。</li>
-    </ul>
-  </div>
-</div>
-
-<h2><span class="dot"></span>四個必守規則</h2>
-<div class="warn">
-  <b>1. 指定司機全程吐酒。</b>4 個品酒點約 16–20 杯，維州全牌 BAC 上限 0.05；吐酒後口腔殘留仍可能超標。<br>
-  <b>2. 四樣必須預訂：</b>CherryHill 09:35 場次、Soumah 午餐（<b>14:20 離開</b>）、Chandon 14:30 導賞、TarraWarra 16:00 前品酒。連結見「費用」表。<br>
-  <b>3. 45–55 分鐘一站＝一個標準 tasting 加少量拍照時間。</b>要行葡萄園或坐低慢慢飲就要加時間，可壓 Coldstream Hills（見第 4 點）。<br>
-  <b>4. 行程落後的處理次序：</b>Chandon 是固定 14:30 場，不能壓；要追時間就壓 Coldstream Hills 至 35 分鐘、或 Soumah 提早 10 分鐘埋單。千萬不要壓 TarraWarra（16:30 最後品酒，16:25 離開才穩）。
-</div>
-
-<div class="note">
-  <b>如果天氣差（落雨或 35°C 以上）：</b>採果體驗會大打折扣。可即場改為 farm gate 買現成車厘子 15 分鐘，省下的 65–75 分鐘攤回各站，變成每站 55–60 分鐘的從容版本，約 16:45 回到市區。
-</div>
-
 
 <h2><span class="dot" style="background:#9aa1ab"></span>備選 · 不在行程內</h2>
 <p class="lead">以下酒莊<b>刻意抽離 12/20 的行程</b>，不佔用任何時段；只在天氣、體力或興趣改變時作為替換選項。</p>
@@ -247,12 +217,12 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
     <div><span class="k">評分</span><span class="v">The Real Review 2026 全澳 Top 2（盲飲）· 酒平均分 86.7</span></div>
     <div><span class="k">位置</span><span class="v">距 Chandon 1.7 km／3 分鐘；距 TarraWarra 10.4 km／12 分鐘</span></div>
   </div>
-  <p class="spare-why"><b>為何抽走：</b>它與 Chandon 相隔 1.7 公里、體驗類型相近（大型場地＋餐飲），而酒的平均分（86.7）是原本五間中最低。抽走後 TarraWarra 由 50 分鐘增至 55 分鐘，全程提早 25 分鐘收工。</p>
-  <p class="spare-why"><b>要加回的話：</b>需佔 45 分鐘＋3–15 分鐘車程。最直接的兩個做法是<b>取代 Chandon</b>（同類體驗、省 1.7 km），或<b>把 TarraWarra 壓回 40 分鐘</b>——但後者會令 16:30 最後品酒只剩 15 分鐘緩衝，不建議。</p>
+  <p class="spare-why"><b>為何抽走：</b>與 Chandon 僅隔 1.7 公里、體驗類型相近（大型場地＋餐飲），而酒的平均分（86.7）是原本五間中最低。抽走後 TarraWarra 由 50 增至 55 分鐘，全程提早 25 分鐘收工。</p>
+  <p class="spare-why"><b>要加回的話：</b>需佔 45 分鐘＋3–15 分鐘車程。最直接是<b>取代 Chandon</b>（同類體驗、省 1.7 km），或把 TarraWarra 壓回 40 分鐘——但後者只餘 15 分鐘緩衝，不建議。</p>
 </div>
 
 <footer>
-  資料來源：CherryHill Orchards 官網、各酒莊官網（Coldstream Hills、Soumah、Chandon、Levantine Hill、TarraWarra）、Halliday Wine Companion（經 The Vinelist 匯總）、Visit Victoria。營業時間與票價以官網為準，最後核對：2026-12-04。車程由 OSRM 公路網計算。
+  資料來源：CherryHill Orchards 官網、Coldstream Hills／Soumah／Chandon／TarraWarra 官網、Levantine Hill 官網、Halliday Wine Companion（經 The Vinelist 匯總）、Visit Victoria。營業時間、票價與預約連結以官網為準，最後核對：2026-12-04。車程由 OSRM 公路網計算。
 </footer>
 </div>
 
@@ -273,8 +243,7 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
   L.marker(CBD,{icon:icon('A','cbd')}).addTo(map).bindPopup('<b>Melbourne CBD</b><br>08:30 出發');
   var pts=[CBD];
   S.forEach(function(p){
-    L.marker(p.c,{icon:icon(p.tag,p.cls)}).addTo(map)
-      .bindPopup('<b>'+p.n+'</b><br>'+p.a+'<br><span style="color:#6b6355">'+p.t+'</span>');
+    L.marker(p.c,{icon:icon(p.tag,p.cls)}).addTo(map).bindPopup('<b>'+p.n+'</b><br>'+p.a+'<br><span style="color:#6b6355">'+p.t+'</span>');
     pts.push(p.c);
   });
   L.polyline(pts,{color:'#ad8956',weight:3,opacity:.85}).addTo(map);
