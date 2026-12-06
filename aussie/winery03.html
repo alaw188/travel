@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12/20 亞拉河谷一日 · 採果＋5 酒莊｜CherryHill・Yering Station・Medhurst・Soumah・Chandon・TarraWarra</title>
+<meta name="description" content="2026-12-20（日）08:30 出發：CherryHill 採果 80–90 分鐘，之後 Yering Station、Medhurst、Soumah 午餐、Chandon、TarraWarra，17:30 回市區。一表睇齊時間、車程、招牌酒、費用與預約連結。">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+:root{
+  --ink:#22201c; --muted:#6b6355; --line:#e3dccd; --card:#fffdf8; --bg:#f7f3ea;
+  --gold:#ad8956; --ocean:#23606f; --ocean-d:#17434e; --coral:#c0644a; --cherry:#b3261e;
+  --shadow:0 1px 2px rgba(60,50,30,.06),0 10px 28px rgba(60,50,30,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 22px 48px}
+@media (min-width:1400px){.wrap{max-width:1280px}}
+header.hero{background:linear-gradient(135deg,#1f4d57,#2c6a5f 58%,#7d8f52);color:#fff;border-radius:14px;padding:20px 24px 18px;box-shadow:var(--shadow)}
+.hero .kick{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;opacity:.85}
+.hero h1{margin:6px 0 0;font-size:clamp(1.15rem,2.6vw,1.55rem);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.hero p{margin:0;opacity:.92;font-size:.93rem;max-width:78ch}
+.hero .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:9px;font-size:.83rem;opacity:.9}
+.hero .meta i{font-style:normal;opacity:.45}
+.hero .chips{display:none}
+.hero .chip{font-size:.74rem;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+.hero .chip.cherry{background:rgba(179,38,30,.55)}
+
+h2{font-size:1.16rem;margin:30px 0 4px;color:var(--ocean-d);display:flex;align-items:center;gap:9px}
+h2 .dot{width:9px;height:9px;border-radius:50%;background:var(--coral);flex:none}
+p.lead{color:var(--muted);margin:0 0 10px;font-size:.9rem;max-width:92ch}
+.mapnote{margin:7px 0 0;font-size:.76rem;color:var(--muted)}
+.mapnote b{color:#6f767e}
+
+#map{height:420px;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;margin-top:10px}
+@media (max-width:700px){#map{height:320px}}
+
+.tw{overflow-x:auto;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line);margin-top:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.85rem}
+th,td{padding:10px 11px;text-align:left;border-bottom:1px solid #efe8d9;vertical-align:top}
+thead th{background:#f1ead9;color:#5c4f36;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#fdf9f1}
+td.c,th.c{text-align:center;white-space:nowrap}
+.mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700;color:var(--ocean-d)}
+tr.is-cherry td{background:#fdf0ee!important}
+tr.is-cbd td,tr.is-end td{background:#f4f2ea!important}
+.nm b{font-size:.92rem;display:block}
+.nm .ad{display:block;color:var(--muted);font-size:.77rem;margin-top:1px}
+.nm .nt{display:block;color:#7a6f5c;font-size:.77rem;margin-top:2px}
+.sig{font-size:.8rem;line-height:1.55}
+.sig b{color:var(--ocean-d)}
+.fee{font-variant-numeric:tabular-nums;font-size:.85rem}
+.fee span{display:block;color:var(--muted);font-size:.76rem;margin-top:1px}
+.badge{display:inline-block;font-size:.66rem;padding:1px 6px;border-radius:999px;margin-left:5px;font-weight:700;vertical-align:1px}
+.b-cherry{background:#fbe6e3;color:#8f2318;border:1px solid #edc2bb}
+.b-book{background:#eaf1ef;color:#2b5c55;border:1px solid #c8ddd8}
+.b-warn{background:#fdf1d8;color:#8a5a1c;border:1px solid #eed9a8}
+.bk{display:block;margin-top:4px;font-size:.72rem;padding:2px 7px;border-radius:6px;background:#eaf1ef;border:1px solid #c8ddd8;color:#2b5c55;text-decoration:none;font-weight:600;white-space:nowrap;width:fit-content;margin-left:auto}
+.bk:hover{background:#dfecea}
+@media (max-width:820px){
+  .tw{overflow:visible;box-shadow:none;border:0;background:none}
+  table,.tw tbody,.tw tr,.tw td{display:block;width:100%}
+  thead{display:none}
+  .tw tr{border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow);margin:10px 0;padding:10px 13px}
+  .tw td{border:0;padding:5px 0;display:block;white-space:normal}
+  .tw td:before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:#8b929a;margin-bottom:1px}
+  .tw td.c{text-align:left}
+  .tw td.empty{display:none}
+  .tw td:first-child{font-size:1rem}
+  .bk{margin-left:0}
+}
+
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+@media (max-width:820px){.notes{grid-template-columns:1fr}}
+.note{background:#fdf1ee;border:1px solid #eccfc6;border-left:4px solid var(--coral);border-radius:11px;padding:12px 14px;font-size:.85rem}
+.note.gold{background:#f6f2e6;border-color:#e6dbc2;border-left-color:var(--gold)}
+.note b{color:var(--ocean-d)}
+
+.spare{background:#f7f7f4;border:1px dashed #b9c0c7;border-radius:12px;padding:14px 16px;margin-top:10px;color:#4a4f56}
+.spare-hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.spare-hd b{font-size:.95rem;color:#3b4148}
+.spare-hd span{font-size:.76rem;color:#7c848d}
+.spare-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;margin:10px 0 8px}
+@media (max-width:760px){.spare-grid{grid-template-columns:1fr}}
+.spare-grid .k{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#8b929a}
+.spare-grid .v{display:block;font-size:.84rem;color:#3b4148}
+.spare-why{font-size:.83rem;color:#4a4f56;margin:5px 0 0}
+.spare-why b{color:#3b4148}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.76rem;line-height:1.7}
+.leaflet-popup-content{font-size:.83rem;line-height:1.6;margin:10px 12px}
+.tagpin{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#fff;font:700 10.5px/1 -apple-system,sans-serif}
+.tagpin.cherry{background:var(--cherry)}
+.tagpin.cbd{background:var(--ocean)}
+.pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font:700 12px/1 -apple-system,sans-serif;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+.pin.cbd{background:var(--ocean)}
+.pin.cherry{background:var(--cherry);font-size:13px}
+.pin.sparepin{background:#9aa1ab;border-style:dashed;font-size:10px;letter-spacing:.02em;padding:0;width:26px;height:26px}
+
+details.spare-wrap>summary{list-style:none;cursor:pointer;margin:28px 0 0;padding:6px 0;display:flex;align-items:center;gap:9px;
+  font-size:1.16rem;font-weight:700;color:var(--ocean-d)}
+details.spare-wrap>summary::-webkit-details-marker{display:none}
+details.spare-wrap>summary .dot{width:9px;height:9px;border-radius:50%;background:#9aa1ab;flex:none}
+details.spare-wrap>summary .hint{font-size:.74rem;font-weight:400;color:var(--muted);margin-left:2px}
+details.spare-wrap>summary .caret{margin-left:auto;font-size:.78rem;color:var(--muted);transition:transform .2s}
+details.spare-wrap[open]>summary .caret{transform:rotate(180deg)}
+details.spare-wrap[open]>summary{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+details.spare-wrap .lead{margin-top:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kick">2026 · 12 · 20（日）· 08:30 出發</div>
+  <h1>亞拉河谷：採果 + 5 間酒莊</h1>
+  <div class="meta"><span>🍒 09:35 採果</span><i>·</i><span>6 站</span><i>·</i><span>166 km</span><i>·</i><span>17:30 回市區</span></div>
+</header>
+
+<h2><span class="dot"></span>行程一覽（時間・站點・車程・停留・招牌・費用・預約）</h2>
+<div id="map"></div>
+<p class="mapnote"><b>M</b>＝市中心（圖外，東行 60 分鐘）　🍒＝採果　1–5＝行程酒莊　<b>A</b>＝備選（不在行程內）</p>
+
+<div class="tw">
+  <table>
+    <thead><tr>
+      <th style="width:52px" class="c">圖示</th>
+      <th style="width:96px">時間</th>
+      <th style="width:224px">站點 / 地址</th>
+      <th style="width:104px">車程</th>
+      <th style="width:72px" class="c">停留</th>
+      <th>招牌酒 · 必試</th>
+      <th style="width:118px">費用（每人）</th>
+      <th style="width:96px" class="c">預約</th>
+    </tr></thead>
+    <tbody>
+      <tr class="is-cbd">
+        <td data-l="圖示" class="c"><span class="tagpin cbd">M</span></td>
+        <td data-l="時間">08:30</td>
+        <td data-l="站點" class="nm"><b>Melbourne CBD</b><span class="ad">出發（M3 → Maroondah Hwy）</span></td>
+        <td data-l="車程" class="mono">—</td><td data-l="停留" class="c"><span class="empty">—</span></td>
+        <td data-l="招牌" class="sig"><span class="empty">—</span></td><td data-l="費用" class="fee"><span class="empty">—</span></td><td data-l="預約" class="c"><span class="empty">—</span></td>
+      </tr>
+      <tr class="is-cherry">
+        <td data-l="圖示" class="c"><span class="tagpin cherry">🍒</span></td>
+        <td data-l="時間">09:35–11:05</td>
+        <td data-l="站點" class="nm"><b>🍒 CherryHill Coldstream</b><span class="badge b-cherry">必須預訂</span>
+          <span class="ad">739 Maroondah Hwy, Coldstream</span>
+          <span class="nt">09:29 到；09:35 場次，園區 09:00–17:00</span></td>
+        <td data-l="車程" class="mono">56.4 km／59 min</td><td data-l="停留" class="c">80–90 min</td>
+        <td data-l="招牌" class="sig">即摘車厘子（30+ 品種）· 場內任食；帶走按 kg 計<br><span style="color:#7a6f5c">記得帶保冷袋</span></td>
+        <td data-l="費用" class="fee">入場票按人頭<span>+ 帶走按 kg</span></td>
+        <td data-l="預約" class="c"><b>必須</b><a class="bk" href="https://cherryhill.com.au/events/pick-your-own/" target="_blank" rel="noopener">購票 ↗</a></td>
+      </tr>
+      <tr>
+        <td data-l="圖示" class="c"><span class="tagpin">1</span></td>
+        <td data-l="時間">11:15–11:55</td>
+        <td data-l="站點" class="nm"><b>Yering Station</b><span class="badge b-warn">週日 +10%</span>
+          <span class="ad">38 Melba Hwy, Yering</span>
+          <span class="nt">1859 年酒窖；週末開到 18:00；餐廳每日午餐</span></td>
+        <td data-l="車程" class="mono">10.8 km／10 min</td><td data-l="停留" class="c">40 min</td>
+        <td data-l="招牌" class="sig"><b>Shiraz Viognier／GSM（93）</b><br>必試：Estate Chardonnay、Village Rosé（90）</td>
+        <td data-l="費用" class="fee">A$15／$20／$35<span>Village／Yering／SV<br>買酒可抵；<b>週日 +10%</b></span></td>
+        <td data-l="預約" class="c">建議<a class="bk" href="https://www.yering.com/pages/visit-us-cellar-door" target="_blank" rel="noopener">預約 ↗</a></td>
+      </tr>
+      <tr>
+        <td data-l="圖示" class="c"><span class="tagpin">2</span></td>
+        <td data-l="時間">12:14–12:59</td>
+        <td data-l="站點" class="nm"><b>Medhurst</b>
+          <span class="ad">24–26 Medhurst Rd, Gruyere</span>
+          <span class="nt">Folk Architects 設計酒廠；Food for Wine 11:30–15:30（週五至日）</span></td>
+        <td data-l="車程" class="mono">14.0 km／19 min</td><td data-l="停留" class="c">45 min</td>
+        <td data-l="招牌" class="sig"><b>Estate Vineyard Chardonnay（91）／YRB</b><br>必試：Estate Pinot Noir（90）、Sauvignon Blanc（91）</td>
+        <td data-l="費用" class="fee">A$15／$20／$40<span>Yarra Valley／<br>Estate／Reserve</span></td>
+        <td data-l="預約" class="c">建議<a class="bk" href="https://medhurstwines.com.au/visit-us/" target="_blank" rel="noopener">預約 ↗</a></td>
+      </tr>
+      <tr>
+        <td data-l="圖示" class="c"><span class="tagpin">3</span></td>
+        <td data-l="時間">13:14–14:14</td>
+        <td data-l="站點" class="nm"><b>Soumah</b><span class="badge b-book">必須訂位</span>
+          <span class="ad">18 Hexham Rd, Gruyere</span>
+          <span class="nt">午餐 60 分鐘：先落單再品酒；廚房 11:30–16:00</span></td>
+        <td data-l="車程" class="mono">6.2 km／15 min</td><td data-l="停留" class="c">60 min</td>
+        <td data-l="招牌" class="sig"><b>Crescent Moon Méthode Traditionnelle（96）</b><br>必試：Savarro、Equilibrio 單一園 Pinot Noir</td>
+        <td data-l="費用" class="fee">A$16<span>午餐費另計</span></td>
+        <td data-l="預約" class="c"><b>必須</b><a class="bk" href="https://booking.resdiary.com/widget/Standard/SoumahofYarraValley/6055" target="_blank" rel="noopener">訂枱 ↗</a></td>
+      </tr>
+      <tr>
+        <td data-l="圖示" class="c"><span class="tagpin">4</span></td>
+        <td data-l="時間">14:30–15:15</td>
+        <td data-l="站點" class="nm"><b>Domaine Chandon</b><span class="badge b-warn">16:30 關</span>
+          <span class="ad">727 Maroondah Hwy, Coldstream</span>
+          <span class="nt">導賞 45 分鐘、固定場次 → 要訂 14:30</span></td>
+        <td data-l="車程" class="mono">3.7 km／8 min</td><td data-l="停留" class="c">45 min</td>
+        <td data-l="招牌" class="sig"><b>Vintage Brut／Étoile</b><br>必試：Garden Spritz、Sparkling Rosé</td>
+        <td data-l="費用" class="fee">A$25<span>A$22／30 分鐘</span></td>
+        <td data-l="預約" class="c">建議<a class="bk" href="https://www.chandon.com.au/Make-A-Booking" target="_blank" rel="noopener">預約 14:30 ↗</a></td>
+      </tr>
+      <tr>
+        <td data-l="圖示" class="c"><span class="tagpin">5</span></td>
+        <td data-l="時間">15:30–16:25</td>
+        <td data-l="站點" class="nm"><b>TarraWarra Estate</b><span class="badge b-warn">最後品酒 16:30</span><span class="badge b-book">必須預約</span>
+          <span class="ad">311 Healesville-Yarra Glen Rd, Yarra Glen</span>
+          <span class="nt">地下酒窖建築；美術館另收費</span></td>
+        <td data-l="車程" class="mono">12.0 km／15 min</td><td data-l="停留" class="c">55 min</td>
+        <td data-l="招牌" class="sig"><b>Estate Chardonnay（90）</b><br>必試：Single Vineyard Pinot Noir、Barbera（89）</td>
+        <td data-l="費用" class="fee">A$20／$30<span>買一瓶可抵品酒費</span></td>
+        <td data-l="預約" class="c"><b>必須</b><a class="bk" href="https://bookings.nowbookit.com/?accountid=a0bc1427-74be-46da-a013-d5ba7eaf2587&venueid=5858" target="_blank" rel="noopener">預約 ↗</a></td>
+      </tr>
+      <tr class="is-end">
+        <td data-l="圖示" class="c"><span class="tagpin"><span class="empty">—</span></span></td>
+        <td data-l="時間">17:30</td>
+        <td data-l="站點" class="nm"><b>回到 Melbourne CBD</b><span class="ad">TarraWarra 出發</span></td>
+        <td data-l="車程" class="mono">62.8 km／65 min</td><td data-l="停留" class="c"><span class="empty">—</span></td>
+        <td data-l="招牌" class="sig"><span class="empty">—</span></td><td data-l="費用" class="fee"><span class="empty">—</span></td><td data-l="預約" class="c"><span class="empty">—</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="lead" style="margin-top:7px;font-size:.8rem">合計：166.1 km／自駕 3 小時 11 分；停靠 6 站共 5 小時 35 分（採果以 90 分鐘計）。品酒合計 <b>A$92–128／人</b>（Yering 週日 +10% 已計；未計 Soumah 午餐、CherryHill 票價）。車程以 OSRM 公路網計算，當日以 Google Maps 為準。</p>
+
+<h2><span class="dot"></span>六個要記住的事</h2>
+<div class="notes">
+  <div class="note"><b>1. 指定司機全程吐酒。</b>4 個品酒點約 16–20 杯，維州全牌 BAC 上限 0.05；吐酒後口腔殘留仍可能超標。</div>
+  <div class="note"><b>2. 四樣必須預訂。</b>CherryHill 09:35 場、Soumah 午餐（14:14 離開）、Chandon 14:30 導賞、TarraWarra 16:25 前到（16:30 最後品酒）。Yering、Medhurst 建議訂。</div>
+  <div class="note"><b>3. 落後時的次序：</b>Chandon 是固定場次<b>不能壓</b>；要追時間先壓 Yering 至 30 分鐘、Medhurst 至 35 分鐘，或 Soumah 提早 10 分鐘埋單。<b>TarraWarra 的硬線是「16:30 前開始品酒」</b>——即最遲 16:25 要到接待處；我們 15:30 到，距 16:30 有 60 分鐘緩衝。</div>
+  <div class="note"><b>4. 45–55 分鐘一站＝一個標準 tasting 加少量拍照。</b>要行葡萄園或坐低慢慢飲就要加時間。</div>
+  <div class="note gold"><b>5. 折扣與附加費。</b>五間均無早鳥優惠；<b>Yering Station 週日 +10%</b>（費用欄已計），其餘不設週日附加費。TarraWarra、Yering 買酒可抵品酒費。</div>
+  <div class="note gold"><b>6. 天氣備案。</b>落雨或 35°C 以上可改去 farm gate 買現成車厘子 15 分鐘，省下 65–75 分鐘攤回各站，約 16:45 回到市區。</div>
+</div>
+
+<details class="spare-wrap">
+<summary><span class="dot" style="background:#9aa1ab"></span>備選 · 不在行程內<span class="hint">1 間 · 不佔行程時間</span><span class="caret">▾</span></summary>
+<p class="lead">只在天氣、體力或興趣改變時作為替換選項。</p>
+
+<div class="spare">
+  <div class="spare-hd"><b>Levantine Hill（A）</b><span>882 Maroondah Hwy, Coldstream · 週二三休 · 週日 11:00–17:00</span></div>
+  <div class="spare-grid">
+    <div><span class="k">品酒費</span><span class="v">A$30 起（吧檯 3 款起）· Inner Circle 房 A$100（24 小時前訂）</span></div>
+    <div><span class="k">招牌</span><span class="v">Family Paddocks 系列 · Estate Chardonnay</span></div>
+    <div><span class="k">評分</span><span class="v">The Real Review 2026 全澳 Top 2（盲飲）· 酒平均分 86.7</span></div>
+    <div><span class="k">位置</span><span class="v">距 Chandon 1.7 km／3 分鐘；距 TarraWarra 10.4 km／12 分鐘</span></div>
+  </div>
+  <p class="spare-why"><b>為何抽走：</b>與 Chandon 僅隔 1.7 公里、體驗類型相近（大型場地＋餐飲），而酒的平均分（86.7）是原本五間中最低。抽走後 TarraWarra 由 50 增至 55 分鐘，全程提早 25 分鐘收工。</p>
+  <p class="spare-why"><b>要加回的話：</b>需佔 45 分鐘＋3–15 分鐘車程。最直接是<b>取代 Chandon</b>（同類體驗、省 1.7 km），或把 TarraWarra 壓回 40 分鐘——但後者只餘 15 分鐘緩衝，不建議。</p>
+</div>
+</details>
+
+<footer>
+  資料來源：CherryHill Orchards 官網、Yering Station／Medhurst／Soumah／Chandon／TarraWarra 官網、Levantine Hill 官網、Halliday Wine Companion（經 The Vinelist 匯總）、Visit Victoria。營業時間、票價與預約連結以官網為準，最後核對：2026-12-04。車程由 OSRM 公路網計算。
+</footer>
+</div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+(function(){
+  var CBD=[-37.8136,144.9631];
+  var S=[
+    {n:'🍒 CherryHill Coldstream', a:'739 Maroondah Hwy, Coldstream', c:[-37.68316,145.46157], t:'09:35–11:05（採果 80–90 分鐘）', tag:'🍒', cls:'cherry'},
+    {n:'Yering Station', a:'38 Melba Hwy, Yering', c:[-37.67356,145.38168], t:'11:15–11:55', tag:'1'},
+    {n:'Medhurst', a:'24–26 Medhurst Rd, Gruyere', c:[-37.71886,145.45707], t:'12:14–12:59', tag:'2'},
+    {n:'Soumah（午餐）', a:'18 Hexham Rd, Gruyere', c:[-37.69280,145.48970], t:'13:14–14:14', tag:'3'},
+    {n:'Domaine Chandon', a:'727 Maroondah Hwy, Coldstream', c:[-37.68120,145.46140], t:'14:30–15:15', tag:'4'},
+    {n:'TarraWarra Estate', a:'311 Healesville-Yarra Glen Rd', c:[-37.65963,145.46919], t:'15:30–16:25', tag:'5'}
+  ];
+  var SPARE={n:'Levantine Hill（備選 A）', a:'882 Maroondah Hwy, Coldstream', c:[-37.68480,145.47716], t:'不在行程內 · 週二三休 · 週日 11:00–17:00'};
+  var map=L.map('map',{scrollWheelZoom:false});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+  function icon(txt,cls,anchor){
+    var a=anchor||[13,13];
+    return L.divIcon({className:'',html:'<span class="pin '+(cls||'')+'">'+txt+'</span>',iconSize:[26,26],iconAnchor:a,popupAnchor:[0,-14]});
+  }
+  L.marker(CBD,{icon:icon('M','cbd')}).addTo(map).bindPopup('<b>Melbourne CBD</b><br>08:30 出發');
+  S.forEach(function(p){
+    L.marker(p.c,{icon:p.cls==='cherry'?icon(p.tag,p.cls,[13,-16]):icon(p.tag,p.cls)}).addTo(map).bindPopup('<b>'+p.n+'</b><br>'+p.a+'<br><span style="color:#6b6355">'+p.t+'</span>');
+  });
+  var ROUTE=[{"pts":[[-37.814,144.963],[-37.812,144.964],[-37.81,144.97],[-37.808,144.973],[-37.808,144.979],[-37.809,144.986],[-37.807,144.992],[-37.799,144.993],[-37.795,144.994],[-37.795,144.993],[-37.792,145.011],[-37.79,145.035],[-37.789,145.054],[-37.784,145.068],[-37.78,145.084],[-37.783,145.099],[-37.795,145.113],[-37.798,145.136],[-37.801,145.158],[-37.804,145.177],[-37.8,145.19],[-37.806,145.208],[-37.81,145.221],[-37.811,145.231],[-37.806,145.243],[-37.798,145.254],[-37.791,145.264],[-37.786,145.278],[-37.78,145.291],[-37.77,145.297],[-37.761,145.31],[-37.759,145.317],[-37.761,145.329],[-37.758,145.34],[-37.756,145.344],[-37.758,145.351],[-37.757,145.36],[-37.751,145.371],[-37.745,145.374],[-37.735,145.376],[-37.722,145.379],[-37.719,145.385],[-37.712,145.391],[-37.698,145.42],[-37.685,145.425],[-37.683,145.462]]},{"pts":[[-37.683,145.462],[-37.683,145.46],[-37.683,145.45],[-37.683,145.442],[-37.683,145.431],[-37.683,145.429],[-37.683,145.428],[-37.684,145.427],[-37.684,145.426],[-37.684,145.425],[-37.685,145.425],[-37.685,145.424],[-37.686,145.424],[-37.687,145.423],[-37.687,145.423],[-37.688,145.423],[-37.69,145.422],[-37.693,145.422],[-37.695,145.421],[-37.696,145.42],[-37.696,145.415],[-37.695,145.409],[-37.694,145.403],[-37.694,145.402],[-37.694,145.401],[-37.693,145.396],[-37.693,145.393],[-37.693,145.392],[-37.692,145.39],[-37.692,145.388],[-37.692,145.385],[-37.692,145.385],[-37.692,145.384],[-37.692,145.384],[-37.692,145.384],[-37.692,145.383],[-37.692,145.381],[-37.691,145.378],[-37.691,145.376],[-37.691,145.375],[-37.691,145.375],[-37.691,145.375],[-37.69,145.376],[-37.687,145.376],[-37.682,145.378],[-37.681,145.378],[-37.68,145.378],[-37.68,145.378],[-37.674,145.381],[-37.674,145.382]]},{"pts":[[-37.674,145.382],[-37.674,145.381],[-37.68,145.378],[-37.68,145.378],[-37.681,145.378],[-37.682,145.378],[-37.687,145.376],[-37.69,145.376],[-37.691,145.375],[-37.691,145.375],[-37.691,145.375],[-37.691,145.376],[-37.691,145.378],[-37.692,145.381],[-37.692,145.383],[-37.692,145.384],[-37.692,145.384],[-37.693,145.384],[-37.693,145.384],[-37.694,145.384],[-37.696,145.384],[-37.702,145.383],[-37.707,145.382],[-37.709,145.381],[-37.717,145.38],[-37.72,145.379],[-37.721,145.379],[-37.721,145.379],[-37.721,145.38],[-37.721,145.38],[-37.721,145.379],[-37.722,145.379],[-37.722,145.379],[-37.722,145.379],[-37.724,145.379],[-37.724,145.379],[-37.725,145.379],[-37.725,145.379],[-37.725,145.38],[-37.725,145.381],[-37.724,145.388],[-37.723,145.41],[-37.723,145.419],[-37.722,145.421],[-37.723,145.422],[-37.723,145.423],[-37.723,145.424],[-37.723,145.427],[-37.724,145.428],[-37.724,145.429],[-37.725,145.435],[-37.72,145.435],[-37.719,145.435],[-37.719,145.436],[-37.719,145.437],[-37.719,145.457]]},{"pts":[[-37.719,145.457],[-37.719,145.458],[-37.719,145.46],[-37.719,145.46],[-37.719,145.46],[-37.719,145.46],[-37.719,145.46],[-37.718,145.46],[-37.718,145.461],[-37.718,145.461],[-37.718,145.461],[-37.718,145.461],[-37.718,145.461],[-37.718,145.461],[-37.718,145.462],[-37.718,145.463],[-37.718,145.463],[-37.718,145.463],[-37.712,145.463],[-37.711,145.463],[-37.711,145.466],[-37.711,145.472],[-37.712,145.477],[-37.712,145.477],[-37.712,145.477],[-37.709,145.477],[-37.707,145.477],[-37.704,145.477],[-37.704,145.477],[-37.702,145.477],[-37.701,145.477],[-37.7,145.477],[-37.698,145.477],[-37.698,145.477],[-37.695,145.477],[-37.693,145.477],[-37.693,145.477],[-37.692,145.477],[-37.692,145.477],[-37.691,145.477],[-37.69,145.477],[-37.69,145.479],[-37.69,145.481],[-37.69,145.483],[-37.69,145.485],[-37.69,145.488],[-37.69,145.489],[-37.69,145.489],[-37.69,145.489],[-37.69,145.49],[-37.693,145.49]]},{"pts":[[-37.693,145.49],[-37.69,145.49],[-37.69,145.489],[-37.69,145.489],[-37.69,145.489],[-37.69,145.488],[-37.69,145.485],[-37.69,145.483],[-37.69,145.481],[-37.69,145.479],[-37.69,145.477],[-37.69,145.477],[-37.689,145.477],[-37.689,145.477],[-37.689,145.477],[-37.685,145.477],[-37.685,145.477],[-37.685,145.477],[-37.684,145.476],[-37.684,145.475],[-37.684,145.472],[-37.684,145.471],[-37.684,145.471],[-37.683,145.47],[-37.683,145.469],[-37.683,145.468],[-37.683,145.467],[-37.683,145.466],[-37.683,145.464],[-37.683,145.463],[-37.683,145.462],[-37.683,145.462],[-37.683,145.461],[-37.683,145.462],[-37.683,145.462],[-37.683,145.462],[-37.683,145.462],[-37.683,145.462],[-37.683,145.462],[-37.681,145.462]]},{"pts":[[-37.681,145.462],[-37.683,145.461],[-37.683,145.468],[-37.684,145.476],[-37.684,145.481],[-37.683,145.482],[-37.681,145.484],[-37.679,145.486],[-37.678,145.486],[-37.678,145.486],[-37.677,145.488],[-37.677,145.489],[-37.677,145.491],[-37.677,145.493],[-37.678,145.499],[-37.678,145.503],[-37.676,145.506],[-37.674,145.509],[-37.672,145.511],[-37.67,145.511],[-37.668,145.512],[-37.666,145.513],[-37.663,145.513],[-37.662,145.513],[-37.658,145.51],[-37.658,145.51],[-37.656,145.508],[-37.656,145.508],[-37.655,145.506],[-37.654,145.503],[-37.651,145.5],[-37.651,145.499],[-37.65,145.497],[-37.65,145.496],[-37.651,145.494],[-37.652,145.493],[-37.653,145.492],[-37.653,145.491],[-37.653,145.489],[-37.655,145.488],[-37.655,145.486],[-37.655,145.483],[-37.655,145.481],[-37.655,145.478],[-37.656,145.471],[-37.658,145.467],[-37.659,145.468],[-37.659,145.469],[-37.66,145.469]]},{"pts":[[-37.66,145.469],[-37.659,145.465],[-37.653,145.449],[-37.657,145.406],[-37.659,145.39],[-37.659,145.377],[-37.661,145.374],[-37.68,145.378],[-37.691,145.374],[-37.699,145.364],[-37.717,145.343],[-37.739,145.339],[-37.748,145.337],[-37.756,145.335],[-37.761,145.329],[-37.759,145.317],[-37.762,145.31],[-37.769,145.298],[-37.78,145.291],[-37.786,145.278],[-37.791,145.263],[-37.798,145.254],[-37.81,145.238],[-37.811,145.227],[-37.813,145.216],[-37.801,145.195],[-37.804,145.18],[-37.801,145.158],[-37.797,145.13],[-37.794,145.11],[-37.781,145.098],[-37.78,145.079],[-37.785,145.065],[-37.79,145.053],[-37.791,145.039],[-37.792,145.013],[-37.796,144.996],[-37.798,144.993],[-37.805,144.992],[-37.81,144.991],[-37.809,144.984],[-37.809,144.976],[-37.809,144.973],[-37.811,144.966],[-37.814,144.963]]}];
+  ROUTE.forEach(function(leg,idx){
+    var isReturn = idx===ROUTE.length-1;
+    L.polyline(leg.pts,{color:'#ad8956',weight:isReturn?3:4,opacity:isReturn?.45:.9,
+      dashArray:isReturn?'7 7':null,lineJoin:'round',lineCap:'round'}).addTo(map);
+  });
+  L.marker(SPARE.c,{icon:icon('A','sparepin')}).addTo(map)
+    .bindPopup('<b>'+SPARE.n+'</b><br>'+SPARE.a+'<br><span style="color:#6b6355">'+SPARE.t+'</span>');
+  map.fitBounds(L.featureGroup(S.map(function(p){return L.marker(p.c)})).getBounds().pad(.14), {maxZoom:14});
+})();
+</script>
+</body>
+</html>
