@@ -91,6 +91,9 @@ tr.is-cbd td,tr.is-end td{background:#f4f2ea!important}
 .spare-why b{color:#3b4148}
 footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.76rem;line-height:1.7}
 .leaflet-popup-content{font-size:.83rem;line-height:1.6;margin:10px 12px}
+.tagpin{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#fff;font:700 10.5px/1 -apple-system,sans-serif}
+.tagpin.cherry{background:var(--cherry)}
+.tagpin.cbd{background:var(--ocean)}
 .pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font:700 12px/1 -apple-system,sans-serif;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 .pin.cbd{background:var(--ocean)}
 .pin.cherry{background:var(--cherry);font-size:13px}
@@ -118,11 +121,12 @@ details.spare-wrap .lead{margin-top:0}
 
 <h2><span class="dot"></span>行程一覽（時間・站點・車程・停留・招牌・費用・預約）</h2>
 <div id="map"></div>
-<p class="mapnote">編號 1–4＝行程酒莊　🍒＝採果　<b>S1</b>＝備選（不在行程內）　A＝市中心（圖外，東行 60 分鐘）</p>
+<p class="mapnote"><b>M</b>＝市中心（圖外，東行 60 分鐘）　🍒＝採果　1–4＝行程酒莊　<b>A</b>＝備選（不在行程內）</p>
 
 <div class="tw">
   <table>
     <thead><tr>
+      <th style="width:52px" class="c">圖示</th>
       <th style="width:96px">時間</th>
       <th style="width:224px">站點 / 地址</th>
       <th style="width:104px">車程</th>
@@ -133,6 +137,7 @@ details.spare-wrap .lead{margin-top:0}
     </tr></thead>
     <tbody>
       <tr class="is-cbd">
+        <td data-l="圖示" class="c"><span class="tagpin cbd">M</span></td>
         <td data-l="時間">08:30</td>
         <td data-l="站點" class="nm"><b>Melbourne CBD</b><span class="ad">出發（M3 → Maroondah Hwy）</span></td>
         <td data-l="車程" class="mono empty">—</td><td data-l="停留" class="c empty">—</td>
@@ -140,6 +145,7 @@ details.spare-wrap .lead{margin-top:0}
       </tr>
 
       <tr class="is-cherry">
+        <td data-l="圖示" class="c"><span class="tagpin cherry">🍒</span></td>
         <td data-l="時間">09:35–11:05</td>
         <td data-l="站點" class="nm"><b>🍒 CherryHill Coldstream</b><span class="badge b-cherry">必須預訂</span>
           <span class="ad">739 Maroondah Hwy, Coldstream</span>
@@ -151,6 +157,7 @@ details.spare-wrap .lead{margin-top:0}
       </tr>
 
       <tr>
+        <td data-l="圖示" class="c"><span class="tagpin ">1</span></td>
         <td data-l="時間">11:40–12:30</td>
         <td data-l="站點" class="nm"><b>Coldstream Hills</b>
           <span class="ad">29 Maddens Ln, Coldstream</span>
@@ -162,6 +169,7 @@ details.spare-wrap .lead{margin-top:0}
       </tr>
 
       <tr>
+        <td data-l="圖示" class="c"><span class="tagpin ">2</span></td>
         <td data-l="時間">13:05–14:20</td>
         <td data-l="站點" class="nm"><b>Soumah</b><span class="badge b-book">必須訂位</span>
           <span class="ad">18 Hexham Rd, Gruyere</span>
@@ -173,6 +181,7 @@ details.spare-wrap .lead{margin-top:0}
       </tr>
 
       <tr>
+        <td data-l="圖示" class="c"><span class="tagpin ">3</span></td>
         <td data-l="時間">14:30–15:15</td>
         <td data-l="站點" class="nm"><b>Domaine Chandon</b><span class="badge b-warn">16:30 關</span>
           <span class="ad">727 Maroondah Hwy, Coldstream</span>
@@ -184,6 +193,7 @@ details.spare-wrap .lead{margin-top:0}
       </tr>
 
       <tr>
+        <td data-l="圖示" class="c"><span class="tagpin ">4</span></td>
         <td data-l="時間">15:30–16:25</td>
         <td data-l="站點" class="nm"><b>TarraWarra Estate</b><span class="badge b-warn">最後品酒 16:30</span><span class="badge b-book">必須預約</span>
           <span class="ad">311 Healesville-Yarra Glen Rd, Yarra Glen</span>
@@ -195,6 +205,7 @@ details.spare-wrap .lead{margin-top:0}
       </tr>
 
       <tr class="is-end">
+        <td data-l="圖示" class="c"><span class="tagpin ">—</span></td>
         <td data-l="時間">17:30</td>
         <td data-l="站點" class="nm"><b>回到 Melbourne CBD</b><span class="ad">TarraWarra 出發</span></td>
         <td data-l="車程" class="mono">62.8 km／65 min</td><td data-l="停留" class="c empty">—</td>
@@ -220,7 +231,7 @@ details.spare-wrap .lead{margin-top:0}
 <p class="lead">只在天氣、體力或興趣改變時作為替換選項。</p>
 
 <div class="spare">
-  <div class="spare-hd"><b>Levantine Hill（S1）</b><span>882 Maroondah Hwy, Coldstream · 週二三休 · 週日 11:00–17:00</span></div>
+  <div class="spare-hd"><b>Levantine Hill（A）</b><span>882 Maroondah Hwy, Coldstream · 週二三休 · 週日 11:00–17:00</span></div>
   <div class="spare-grid">
     <div><span class="k">品酒費</span><span class="v">A$30 起（吧檯 3 款起）· Inner Circle 房 A$100（24 小時前訂）</span></div>
     <div><span class="k">招牌</span><span class="v">Family Paddocks 系列 · Estate Chardonnay</span></div>
@@ -248,21 +259,21 @@ details.spare-wrap .lead{margin-top:0}
     {n:'Domaine Chandon', a:'727 Maroondah Hwy, Coldstream', c:[-37.68120,145.46140], t:'14:30–15:15', tag:'3'},
     {n:'TarraWarra Estate', a:'311 Healesville-Yarra Glen Rd', c:[-37.65963,145.46919], t:'15:30–16:25', tag:'4'}
   ];
-  var SPARE={n:'Levantine Hill（備選 S1）', a:'882 Maroondah Hwy, Coldstream', c:[-37.68480,145.47716], t:'不在行程內 · 週二三休 · 週日 11:00–17:00'};
+  var SPARE={n:'Levantine Hill（備選 A）', a:'882 Maroondah Hwy, Coldstream', c:[-37.68480,145.47716], t:'不在行程內 · 週二三休 · 週日 11:00–17:00'};
   var map=L.map('map',{scrollWheelZoom:false});
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
   function icon(txt,cls,anchor){
     var a=anchor||[13,13];
     return L.divIcon({className:'',html:'<span class="pin '+(cls||'')+'">'+txt+'</span>',iconSize:[26,26],iconAnchor:a,popupAnchor:[0,-14]});
   }
-  L.marker(CBD,{icon:icon('A','cbd')}).addTo(map).bindPopup('<b>Melbourne CBD</b><br>08:30 出發');
+  L.marker(CBD,{icon:icon('M','cbd')}).addTo(map).bindPopup('<b>Melbourne CBD</b><br>08:30 出發');
   var pts=[CBD];
   S.forEach(function(p){
     L.marker(p.c,{icon:p.cls==='cherry'?icon(p.tag,p.cls,[13,0]):icon(p.tag,p.cls)}).addTo(map).bindPopup('<b>'+p.n+'</b><br>'+p.a+'<br><span style="color:#6b6355">'+p.t+'</span>');
     pts.push(p.c);
   });
   L.polyline(pts,{color:'#ad8956',weight:3,opacity:.85}).addTo(map);
-  L.marker(SPARE.c,{icon:icon('S1','spare')}).addTo(map)
+  L.marker(SPARE.c,{icon:icon('A','spare')}).addTo(map)
     .bindPopup('<b>'+SPARE.n+'</b><br>'+SPARE.a+'<br><span style="color:#6b6355">'+SPARE.t+'</span>');
   L.polyline([S[4].c,CBD],{color:'#ad8956',weight:3,opacity:.5,dashArray:'7 7'}).addTo(map);
   map.fitBounds(L.featureGroup(S.map(function(p){return L.marker(p.c)})).getBounds().pad(.28), {maxZoom:14});
