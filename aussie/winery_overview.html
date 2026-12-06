@@ -116,7 +116,7 @@
   .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
   table.t-drive{font-size:.8rem}
   table.t-wine th:nth-last-child(2),.t-wine td:nth-last-child(2){min-width:215px}
-.t-wine th:last-child,.t-wine td:last-child{min-width:0;width:54px;max-width:54px;padding-left:6px;padding-right:6px}
+.t-wine th:last-child,.t-wine td:last-child{min-width:0;width:16px;max-width:16px;padding-left:1px;padding-right:1px}
   table.t-drive th{background:linear-gradient(120deg,var(--ocean-dark),#2e6f86);font-size:.8rem;white-space:nowrap}
   table.t-drive td{padding:9px 11px}
   table.t-drive td:first-child{white-space:nowrap}
@@ -129,8 +129,8 @@
   /* ---------- 酒莊縮圖 ---------- */
   .wcell{display:flex;gap:10px;align-items:flex-start}
   .wph{position:relative;display:block;flex:none;width:76px}
-.th-trr{width:56px;max-width:56px;text-align:center;line-height:1.2;font-size:.7rem}
-td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ocean-d);font-size:.9rem;white-space:nowrap}
+.th-trr{width:16px;max-width:16px;text-align:center;line-height:1.1;font-size:.6rem;padding-left:1px;padding-right:1px}
+td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ocean-d);font-size:.68rem;white-space:nowrap;padding-left:1px!important;padding-right:1px!important;width:16px}
 .wph--ph{display:grid;place-items:center;height:52px;border-radius:8px;background:#ece4d4;color:#8b7a5a;font:700 14px/1 -apple-system,system-ui;letter-spacing:.04em}
   .wtxt{min-width:0}
   .wthumb{
@@ -289,7 +289,7 @@ td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color
   @media (min-width:1400px){
     table.t-drive{font-size:.85rem}
     table.t-wine th:nth-last-child(2),table.t-wine td:nth-last-child(2){min-width:250px}
-    table.t-wine th:last-child,table.t-wine td:last-child{min-width:0;width:54px;max-width:54px}
+    table.t-wine th:last-child,table.t-wine td:last-child{min-width:0;width:16px;max-width:16px}
     table.t-drive td,table.t-drive th{padding:9px 10px}
   }
   @media (min-width:1700px){
@@ -357,7 +357,7 @@ td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color
     <h3 class="tsub drive">🍇 亞拉河谷 Yarra Valley<span class="h3note">單程 47–64 分鐘 · 密度最高</span></h3>
     <div class="tw">
       <table class="t-drive t-wine">
-        <thead><tr><th>酒莊</th><th>地址</th><th>距 CBD</th><th>品酒費／人</th><th>餐飲</th><th>體驗 · 備註</th><th>12/20（日）營業</th><th>招牌酒 · 評分 · 值唔值</th><th class="th-trr" title="The Real Review Top Wineries of Australia 2026 全澳排名">TRR<br>2026</th></tr></thead>
+        <thead><tr><th>酒莊</th><th>地址</th><th>距 CBD</th><th>品酒費／人</th><th>餐飲</th><th>體驗 · 備註</th><th>12/20（日）營業</th><th>招牌酒 · 評分 · 值唔值</th><th class="th-trr" title="The Real Review Top Wineries of Australia 2026 全澳排名">#</th></tr></thead>
         <tbody>
           <tr>
             <td data-l="酒莊"><div class="wcell"><span class="wph wph--ph">YY</span><span class="wtxt"><b>Yarra Yering</b><span class="sub">全澳第一</span><a class="wlink" href="https://www.yarrayering.com/" target="_blank" rel="noopener">官網 ↗</a></span></div></td>
@@ -368,7 +368,7 @@ td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color
             <td data-l="體驗">Portfolio 8 款（含 Dry Red No.1／No.2）；Icons 垂直 10 年份、私人房</td>
             <td data-l="12/20（日）"><span class="fee">10:00 – 17:00</span><span class="sub">每日；強烈建議預約</span></td>
             <td data-l="招牌 · 評分 · 值唔值"><span class="fee">Dry Red Wine No.1／No.2</span><span class="sub"><b>評分</b> <b>Real Review 2026 全澳第一</b>（Winery of the Year，第三次奪冠）</span><span class="sub"><b>值</b> ★★★★★ 澳洲膜拜級；無餐飲，純品酒約 1 小時</span></td>
-            <td data-l="TRR 2026" class="trr">#1</td>
+            <td data-l="TRR 2026" class="trr">1</td>
           </tr>
           <tr>
             <td data-l="酒莊"><div class="wcell"><span class="wph"><img class="wthumb" src="img/winery/coombe.jpg" alt="Coombe Melba Estate 品酒室" loading="lazy" width="96" height="64"></span><span class="wtxt"><b>Coombe</b><span class="sub">Melba Estate</span><a class="wlink" href="https://coombeyarravalley.com.au/" target="_blank" rel="noopener">官網 ↗</a></span></div></td>
@@ -447,7 +447,7 @@ td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color
           
             <td data-l="招牌 · 評分 · 值唔值"><span class="fee">864 Single Block Chardonnay</span><span class="sub"><b>評分</b> VL 95 · 平均 90.6</span><span class="sub"><b>值</b> ★★★★★ 單一園對比＋落地玻璃景＋餐廳，最完整一站</span></td>
           
-            <td data-l="TRR 2026" class="trr">#14</td></tr>
+            <td data-l="TRR 2026" class="trr">14</td></tr>
           <tr>
             <td data-l="酒莊"><div class="wcell"><span class="wph"><img class="wthumb" src="img/winery/levantine.jpg" alt="Levantine Hill 品酒" loading="lazy" width="96" height="64"></span><span class="wtxt"><b>Levantine Hill</b><span class="sub">高端餐酒</span><a class="wlink" href="https://www.levantinehill.com.au/" target="_blank" rel="noopener">官網 ↗</a></span></div></td>
             <td data-l="地址">882 Maroondah Hwy, Coldstream VIC 3770</td>
@@ -460,7 +460,7 @@ td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color
           
             <td data-l="招牌 · 評分 · 值唔值"><span class="fee">Family Paddocks 系列</span><span class="sub"><b>評分</b> <b>Real Review 2026 全澳 Top 2</b></span><span class="sub"><b>值</b> ★★★★ 建築華麗、餐飲高檔，價位亦高</span></td>
           
-            <td data-l="TRR 2026" class="trr">#2</td></tr>
+            <td data-l="TRR 2026" class="trr">2</td></tr>
           <tr>
             <td data-l="酒莊"><div class="wcell"><span class="wph"><img class="wthumb" src="img/winery/tarrawarra.jpg" alt="TarraWarra 葡萄園鳥瞰" loading="lazy" width="96" height="64"></span><span class="wtxt"><b>TarraWarra</b><span class="sub">酒＋美術館</span><a class="wlink" href="https://tarrawarra.com.au/" target="_blank" rel="noopener">官網 ↗</a></span></div></td>
             <td data-l="地址">311 Healesville-Yarra Glen Rd, Yarra Glen VIC 3775</td>
@@ -499,7 +499,7 @@ td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color
           
             <td data-l="招牌 · 評分 · 值唔值"><span class="fee">Applejack／Sexton 單一園 Pinot Noir</span><span class="sub"><b>評分</b> <b>Halliday 95–97</b> · VL 94</span><span class="sub"><b>值</b> ★★★★☆ 酒最強之一，但 tasting room 在鎮上、無葡萄園景</span></td>
           
-            <td data-l="TRR 2026" class="trr">#13</td></tr>
+            <td data-l="TRR 2026" class="trr">13</td></tr>
           <tr>
             <td data-l="酒莊"><div class="wcell"><span class="wph"><img class="wthumb" src="img/winery/pimpernel.jpg" alt="Pimpernel" loading="lazy" width="96" height="64"></span><span class="wtxt"><b>Pimpernel</b><span class="sub">Coldstream · dry-grown</span><a class="wlink" href="https://www.pimpernelvineyards.com.au/" target="_blank" rel="noopener">官網 ↗</a></span></div></td>
             <td data-l="地址">6 Hill Rd, Coldstream VIC 3770</td>
@@ -621,7 +621,7 @@ td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color
     <h3 class="tsub drive">🌊 莫寧頓半島 Mornington Peninsula<span class="h3note">單程 72–77 分鐘 · 餐廳最強</span></h3>
     <div class="tw">
       <table class="t-drive t-wine">
-        <thead><tr><th>酒莊</th><th>地址</th><th>距 CBD</th><th>品酒費／人</th><th>餐飲</th><th>體驗 · 備註</th><th>12/20（日）營業</th><th>招牌酒 · 評分 · 值唔值</th><th class="th-trr" title="The Real Review Top Wineries of Australia 2026 全澳排名">TRR<br>2026</th></tr></thead>
+        <thead><tr><th>酒莊</th><th>地址</th><th>距 CBD</th><th>品酒費／人</th><th>餐飲</th><th>體驗 · 備註</th><th>12/20（日）營業</th><th>招牌酒 · 評分 · 值唔值</th><th class="th-trr" title="The Real Review Top Wineries of Australia 2026 全澳排名">#</th></tr></thead>
         <tbody>
           <tr>
             <td data-l="酒莊"><div class="wcell"><span class="wph"><img class="wthumb" src="img/winery/ptleo.jpg" alt="Pt. Leo Estate 雕塑公園" loading="lazy" width="96" height="64"></span><span class="wtxt"><b>Pt. Leo Estate</b><span class="sub">雕塑公園</span><a class="wlink" href="https://www.ptleoestate.com.au/" target="_blank" rel="noopener">官網 ↗</a></span></div></td>
@@ -734,7 +734,7 @@ td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color
     <h3 class="tsub drive">🪨 馬其頓山脈 Macedon Ranges<span class="h3note">單程 67 分鐘 · 品酒免費</span></h3>
     <div class="tw">
       <table class="t-drive t-wine">
-        <thead><tr><th>酒莊</th><th>地址</th><th>距 CBD</th><th>品酒費／人</th><th>餐飲</th><th>體驗 · 備註</th><th>12/20（日）營業</th><th>招牌酒 · 評分 · 值唔值</th><th class="th-trr" title="The Real Review Top Wineries of Australia 2026 全澳排名">TRR<br>2026</th></tr></thead>
+        <thead><tr><th>酒莊</th><th>地址</th><th>距 CBD</th><th>品酒費／人</th><th>餐飲</th><th>體驗 · 備註</th><th>12/20（日）營業</th><th>招牌酒 · 評分 · 值唔值</th><th class="th-trr" title="The Real Review Top Wineries of Australia 2026 全澳排名">#</th></tr></thead>
         <tbody>
           <tr>
             <td data-l="酒莊"><div class="wcell"><span class="wph"><img class="wthumb" src="img/winery/hangingrock.jpg" alt="Hanging Rock Winery 莊園" loading="lazy" width="96" height="64"></span><span class="wtxt"><b>Hanging Rock Winery</b><span class="sub">20+ 款酒</span><a class="wlink" href="https://www.hangingrock.com.au/" target="_blank" rel="noopener">官網 ↗</a></span></div></td>
