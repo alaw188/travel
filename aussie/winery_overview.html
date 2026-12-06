@@ -115,8 +115,7 @@
   /* ---------- 酒莊表 ---------- */
   .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
   table.t-drive{font-size:.8rem}
-  table.t-wine th:nth-last-child(2),.t-wine td:nth-last-child(2){min-width:215px}
-.t-wine th:last-child,.t-wine td:last-child{min-width:0;width:16px;max-width:16px;padding-left:1px;padding-right:1px}
+  table
   table.t-drive th{background:linear-gradient(120deg,var(--ocean-dark),#2e6f86);font-size:.8rem;white-space:nowrap}
   table.t-drive td{padding:9px 11px}
   table.t-drive td:first-child{white-space:nowrap}
@@ -129,8 +128,20 @@
   /* ---------- 酒莊縮圖 ---------- */
   .wcell{display:flex;gap:10px;align-items:flex-start}
   .wph{position:relative;display:block;flex:none;width:76px}
-.th-trr{width:16px;max-width:16px;text-align:center;line-height:1.1;font-size:.6rem;padding-left:1px;padding-right:1px}
-td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ocean-d);font-size:.68rem;white-space:nowrap;padding-left:1px!important;padding-right:1px!important;width:16px}
+/* 酒莊表：固定版面、8 欄按比例分配（避免任何縮放／寬螢幕下個別欄被拉闊） */
+.t-wine{table-layout:fixed;width:100%}
+.t-wine td,.t-wine th{overflow-wrap:anywhere;word-break:break-word}
+.t-wine th:nth-child(1){width:15%}
+.t-wine th:nth-child(2){width:12%}
+.t-wine th:nth-child(3){width:9%}
+.t-wine th:nth-child(4){width:11%}
+.t-wine th:nth-child(5){width:16%}
+.t-wine th:nth-child(6){width:11%}
+.t-wine th:nth-child(7){width:26%}
+.t-wine th:last-child,.t-wine td:last-child{width:40px;max-width:40px;min-width:0;padding-left:0;padding-right:0}
+
+.th-trr{text-align:center;line-height:1.15;font-size:.56rem;padding:8px 0;letter-spacing:0}
+td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ocean-d);font-size:.68rem;white-space:nowrap;padding:9px 0!important}
 .wph--ph{display:grid;place-items:center;height:52px;border-radius:8px;background:#ece4d4;color:#8b7a5a;font:700 14px/1 -apple-system,system-ui;letter-spacing:.04em}
   .wtxt{min-width:0}
   .wthumb{
@@ -288,8 +299,7 @@ td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color
 
   @media (min-width:1400px){
     table.t-drive{font-size:.85rem}
-    table.t-wine th:nth-last-child(2),table.t-wine td:nth-last-child(2){min-width:250px}
-    table.t-wine th:last-child,table.t-wine td:last-child{min-width:0;width:16px;max-width:16px}
+
     table.t-drive td,table.t-drive th{padding:9px 10px}
   }
   @media (min-width:1700px){
@@ -357,7 +367,7 @@ td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color
     <h3 class="tsub drive">🍇 亞拉河谷 Yarra Valley<span class="h3note">單程 47–64 分鐘 · 密度最高</span></h3>
     <div class="tw">
       <table class="t-drive t-wine">
-        <thead><tr><th>酒莊</th><th>地址</th><th>品酒費／人</th><th>餐飲</th><th>體驗 · 備註</th><th>12/20（日）營業</th><th>招牌酒 · 評分 · 值唔值</th><th class="th-trr" title="The Real Review Top Wineries of Australia 2026 全澳排名">#</th></tr></thead>
+        <thead><tr><th>酒莊</th><th>地址</th><th>品酒費／人</th><th>餐飲</th><th>體驗 · 備註</th><th>12/20（日）營業</th><th>招牌酒 · 評分 · 值唔值</th><th class="th-trr" title="The Real Review Top Wineries of Australia 2026 全澳排名">TRR<br>Rank#</th></tr></thead>
         <tbody>
           <tr>
             <td data-l="酒莊"><div class="wcell"><span class="wph wph--ph">YY</span><span class="wtxt"><b>Yarra Yering</b><span class="sub">全澳第一</span><a class="wlink" href="https://www.yarrayering.com/" target="_blank" rel="noopener">官網 ↗</a></span></div></td>
@@ -606,7 +616,7 @@ td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color
     <h3 class="tsub drive">🌊 莫寧頓半島 Mornington Peninsula<span class="h3note">單程 72–77 分鐘 · 餐廳最強</span></h3>
     <div class="tw">
       <table class="t-drive t-wine">
-        <thead><tr><th>酒莊</th><th>地址</th><th>品酒費／人</th><th>餐飲</th><th>體驗 · 備註</th><th>12/20（日）營業</th><th>招牌酒 · 評分 · 值唔值</th><th class="th-trr" title="The Real Review Top Wineries of Australia 2026 全澳排名">#</th></tr></thead>
+        <thead><tr><th>酒莊</th><th>地址</th><th>品酒費／人</th><th>餐飲</th><th>體驗 · 備註</th><th>12/20（日）營業</th><th>招牌酒 · 評分 · 值唔值</th><th class="th-trr" title="The Real Review Top Wineries of Australia 2026 全澳排名">TRR<br>Rank#</th></tr></thead>
         <tbody>
           <tr>
             <td data-l="酒莊"><div class="wcell"><span class="wph"><img class="wthumb" src="img/winery/ptleo.jpg" alt="Pt. Leo Estate 雕塑公園" loading="lazy" width="96" height="64"></span><span class="wtxt"><b>Pt. Leo Estate</b><span class="sub">雕塑公園</span><a class="wlink" href="https://www.ptleoestate.com.au/" target="_blank" rel="noopener">官網 ↗</a></span></div></td>
@@ -713,7 +723,7 @@ td.trr{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color
     <h3 class="tsub drive">🪨 馬其頓山脈 Macedon Ranges<span class="h3note">單程 67 分鐘 · 品酒免費</span></h3>
     <div class="tw">
       <table class="t-drive t-wine">
-        <thead><tr><th>酒莊</th><th>地址</th><th>品酒費／人</th><th>餐飲</th><th>體驗 · 備註</th><th>12/20（日）營業</th><th>招牌酒 · 評分 · 值唔值</th><th class="th-trr" title="The Real Review Top Wineries of Australia 2026 全澳排名">#</th></tr></thead>
+        <thead><tr><th>酒莊</th><th>地址</th><th>品酒費／人</th><th>餐飲</th><th>體驗 · 備註</th><th>12/20（日）營業</th><th>招牌酒 · 評分 · 值唔值</th><th class="th-trr" title="The Real Review Top Wineries of Australia 2026 全澳排名">TRR<br>Rank#</th></tr></thead>
         <tbody>
           <tr>
             <td data-l="酒莊"><div class="wcell"><span class="wph"><img class="wthumb" src="img/winery/hangingrock.jpg" alt="Hanging Rock Winery 莊園" loading="lazy" width="96" height="64"></span><span class="wtxt"><b>Hanging Rock Winery</b><span class="sub">20+ 款酒</span><a class="wlink" href="https://www.hangingrock.com.au/" target="_blank" rel="noopener">官網 ↗</a></span></div></td>
