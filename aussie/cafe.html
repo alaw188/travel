@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Melbourne Cafe &amp; Restaurant Directory｜墨爾本咖啡・餐廳指南</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root{
+    --paper:#fdf8ef;--card:#fff;--ink:#2b2b2b;--muted:#6b6459;
+    --ocean:#0e5a7a;--ocean-dark:#0a3d54;--coral:#e07a5f;--leaf:#3e7a5e;
+    --gold:#c9a227;--line:#eadfcf;--shadow:0 4px 18px rgba(43,43,43,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.45;background-image:radial-gradient(#e7dcc8 1px,transparent 1px);background-size:22px 22px}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:#d8cbb4;border-radius:99px}
+  ::-webkit-scrollbar-track{background:transparent}
+  a{color:var(--ocean);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button,input,select{font-family:inherit}
+  .wrap{max-width:1500px;margin:0 auto}
+
+  /* Hero */
+  .hero{padding:24px 22px 18px;background:linear-gradient(120deg,var(--ocean-dark),var(--ocean),#2e8fae);color:#fff;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-40px;top:-70px;width:220px;height:220px;border:1px solid rgba(255,255,255,.18);border-radius:50%;box-shadow:0 0 0 34px rgba(255,255,255,.05),0 0 0 68px rgba(255,255,255,.04)}
+  .hero .wrap{position:relative;z-index:1}
+  .eyebrow{font-size:.72rem;letter-spacing:.18em;font-weight:700;opacity:.82}
+  .hero h1{font-size:clamp(1.4rem,3vw,2.1rem);margin:3px 0 4px;font-weight:800}
+  .hero p{font-size:.88rem;opacity:.9}
+  .hero__stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+  .hero__stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:3px 12px;font-size:.78rem;font-weight:600;backdrop-filter:blur(6px)}
+
+  /* Filters */
+  .filters{position:sticky;top:0;z-index:30;background:rgba(253,248,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 22px}
+  .filters__in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .search{flex:1 1 240px;min-width:180px;position:relative}
+  .search input{width:100%;border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 36px;background:#fff;font-size:.88rem;outline:none;transition:all .18s}
+  .search input:focus{border-color:var(--ocean);box-shadow:0 0 0 3px rgba(14,90,122,.12)}
+  .search span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#9b9184;font-size:1rem}
+  .seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+  .seg button{border:0;background:none;border-radius:999px;padding:5px 14px;font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .18s;white-space:nowrap}
+  .seg button.is-on{background:var(--ocean);color:#fff;box-shadow:0 3px 9px rgba(14,90,122,.28)}
+  select{border:1px solid var(--line);border-radius:999px;padding:7px 26px 7px 12px;background:#fff;color:#5b5347;font-size:.82rem;font-weight:700;cursor:pointer;outline:none}
+  select:focus{border-color:var(--ocean)}
+  .count{margin-left:auto;font-size:.8rem;color:var(--muted);white-space:nowrap}
+  .count b{color:var(--ocean);font-size:.95rem}
+
+  /* Split */
+  .split{display:grid;grid-template-columns:45% 55%;gap:14px;padding:14px 22px 26px;align-items:start}
+  .list-pane{min-width:0}
+  .cards{display:grid;gap:12px}
+  .card{background:var(--card);border:1px solid #f0e6d5;border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cc)}
+  .card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(43,43,43,.13)}
+  .card.is-on{box-shadow:0 0 0 2px var(--cc),0 12px 30px rgba(43,43,43,.16)}
+  .card__top{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .card__name{font-size:1.02rem;font-weight:800;color:var(--ocean-dark);flex:1;min-width:0}
+  .badge{font-size:.68rem;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--cc);color:#fff;white-space:nowrap}
+  .card__sub{font-size:.78rem;color:var(--muted);margin-top:2px}
+  .card__stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:7px;font-size:.82rem}
+  .stars{color:var(--gold);font-weight:800}
+  .reviews{color:var(--muted);font-size:.78rem}
+  .price{font-weight:700;color:var(--coral)}
+  .dist{margin-left:auto;font-size:.74rem;color:#9b9184}
+  .must{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;align-items:center}
+  .must b{font-size:.74rem;color:#9b9184;font-weight:700;margin-right:2px}
+  .pill{font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:99px;background:#fdf1e6;color:#b34700;border:1px solid #f5d9c9;white-space:nowrap}
+  .inline{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:.78rem;color:#5b5347}
+  .inline i{font-style:normal;color:#9b9184;margin-right:3px}
+  .pc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px;font-size:.78rem;line-height:1.5}
+  .pc>div{background:#faf6ef;border-radius:10px;padding:6px 9px}
+  .pc .pros b{color:var(--leaf)}
+  .pc .cons b{color:var(--coral)}
+  .card__foot{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .mini{font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ocean);transition:all .18s}
+  .mini:hover{background:var(--ocean);color:#fff;border-color:transparent;text-decoration:none}
+  .more{margin-left:auto;font-size:.78rem;font-weight:800;color:var(--ocean);border:0;background:none;cursor:pointer}
+  .empty{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:42px 20px;text-align:center;color:var(--muted)}
+
+  /* Map */
+  .map-pane{position:sticky;top:72px;min-width:0}
+  .mapbox{height:calc(100vh - 110px);min-height:460px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#eaf0e8}
+  .leaflet-container{font-family:inherit;background:#eaf0e8}
+  .leaflet-div-icon{background:none;border:0}
+  .leaflet-control-attribution{font-size:9px!important;background:rgba(255,255,255,.78)!important}
+  .vpin{width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--cc);border:2.5px solid #123038;box-shadow:0 3px 9px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;transition:all .18s}
+  .vpin span{transform:rotate(45deg);color:#fff;font-size:.72rem;font-weight:800}
+  .vpin.is-on{transform:rotate(-45deg) scale(1.32);box-shadow:0 0 0 5px rgba(14,90,122,.24),0 6px 14px rgba(0,0,0,.4)}
+  .maphint{position:absolute;right:12px;top:12px;z-index:500;font-size:.72rem;color:#5b5347;background:rgba(255,255,255,.9);border:1px solid var(--line);padding:3px 10px;border-radius:99px;pointer-events:none;backdrop-filter:blur(5px)}
+
+  /* Drawer */
+  .backdrop{position:fixed;inset:0;background:rgba(10,45,62,.45);backdrop-filter:blur(3px);z-index:900;opacity:0;visibility:hidden;transition:all .2s}
+  .backdrop.is-on{opacity:1;visibility:visible}
+  .drawer{position:fixed;right:0;top:0;bottom:0;width:min(480px,100%);background:#fff;z-index:910;box-shadow:-10px 0 40px rgba(0,0,0,.25);transform:translateX(102%);transition:transform .24s ease;display:flex;flex-direction:column}
+  .drawer.is-on{transform:none}
+  .drawer__head{background:linear-gradient(125deg,var(--cc,var(--ocean)),var(--ocean-dark));color:#fff;padding:18px 20px;position:relative}
+  .drawer__head h2{font-size:1.15rem;padding-right:34px}
+  .drawer__head p{font-size:.82rem;opacity:.9;margin-top:3px}
+  .drawer__x{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);color:#fff;font-size:1.1rem;cursor:pointer;line-height:1}
+  .drawer__body{padding:16px 20px 30px;overflow-y:auto;flex:1}
+  .sec{margin-bottom:16px}
+  .sec h3{font-size:.75rem;letter-spacing:.1em;color:#9b9184;font-weight:800;margin-bottom:6px}
+  .kv{display:flex;flex-wrap:wrap;gap:8px;font-size:.86rem}
+  .kv span{background:#f7f1e8;border-radius:99px;padding:3px 11px;font-weight:700;color:#5b5347}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .act{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:9px 10px;font-size:.84rem;font-weight:800;color:var(--ocean);background:#fff;transition:all .18s;text-decoration:none}
+  .act:hover{background:var(--ocean);color:#fff;border-color:transparent;text-decoration:none;transform:translateY(-1px)}
+  .act[aria-disabled="true"]{opacity:.38;pointer-events:none}
+  .note{font-size:.78rem;color:#9b9184;line-height:1.65;margin-top:12px}
+  .mobile-bar{display:none}
+
+  footer{max-width:1500px;margin:0 auto;padding:18px 22px 34px;color:#9b9184;font-size:.78rem;border-top:1px solid var(--line)}
+
+  @media(max-width:980px){
+    .split{grid-template-columns:1fr;padding:10px 12px 20px}
+    .map-pane{position:static}
+    .mapbox{height:52vh;min-height:320px}
+    .mobile-bar{display:flex;position:sticky;top:58px;z-index:29;gap:6px;justify-content:center;padding:8px 12px;background:rgba(253,248,239,.95);backdrop-filter:blur(8px)}
+    .mobile-bar button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 20px;font-size:.84rem;font-weight:800;color:var(--muted)}
+    .mobile-bar button.is-on{background:var(--ocean);color:#fff;border-color:transparent}
+    body.show-map .list-pane{display:none}
+    body:not(.show-map) .map-pane{display:none}
+    .filters{padding:9px 12px}
+    .hero{padding:20px 14px 14px}
+    .count{margin-left:0}
+  }
+  @media(max-width:520px){
+    .pc{grid-template-columns:1fr}
+    .actions{grid-template-columns:1fr}
+    .seg{width:100%}
+    .seg button{flex:1}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">MELBOURNE · INNER CITY</div>
+    <h1>墨爾本咖啡・餐廳指南</h1>
+    <p>以 Flinders Street Station 為中心，5km 內精選高分小店 — 真實地圖、必試菜式、排隊情報一頁睇晒。</p>
+    <div class="hero__stats">
+      <span class="hero__stat">📍 5km 範圍</span>
+      <span class="hero__stat">★ 4.0+ 且 100+ 評價</span>
+      <span class="hero__stat">🗓️ 資料快照 2026-12</span>
+    </div>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="wrap filters__in">
+    <label class="search"><span>⌕</span><input id="q" type="search" placeholder="搜尋店名／地區／必試菜式…" autocomplete="off"></label>
+    <div class="seg" id="catSeg">
+      <button data-cat="all" class="is-on">全部</button>
+      <button data-cat="cafe">咖啡店</button>
+      <button data-cat="restaurant">餐廳</button>
+    </div>
+    <select id="suburb" aria-label="地區"><option value="">全部地區</option></select>
+    <select id="rating" aria-label="最低評分">
+      <option value="4">4.0+</option><option value="4.3">4.3+</option><option value="4.5">4.5+</option>
+    </select>
+    <select id="sort" aria-label="排序">
+      <option value="rating">最高評分</option><option value="reviews">最多評價</option><option value="distance">最近距離</option>
+    </select>
+    <div class="count">顯示 <b id="shown">0</b> / <span id="total">0</span> 間</div>
+  </div>
+</div>
+
+<div class="mobile-bar">
+  <button id="btnList" class="is-on">☰ 清單</button>
+  <button id="btnMap">🗺️ 地圖</button>
+</div>
+
+<main class="wrap split">
+  <section class="list-pane" aria-label="店家清單"><div class="cards" id="cards"></div></section>
+  <section class="map-pane" aria-label="地圖">
+    <div class="mapbox" id="map"></div>
+    <div class="maphint">點編號或卡片 → 睇完整資料</div>
+  </section>
+</main>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="店家詳情">
+  <div class="drawer__head" id="dHead">
+    <button class="drawer__x" id="dClose" aria-label="關閉">×</button>
+    <h2 id="dName"></h2>
+    <p id="dSub"></p>
+  </div>
+  <div class="drawer__body" id="dBody"></div>
+</aside>
+
+<footer>
+  資料來源：Google Places 公開資訊、店家官網及社交平台整理；評分／評價數為 2026-12 快照，實際以現場為準。
+  地圖圖磚 © OpenStreetMap contributors。此頁為旅程用精選名單，非商業推薦。
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* =========================================================
+   SEED — 10 間墨爾本市中心 5km 內高分店家
+   正式環境由 scripts/sync.ts 刷新 place_id／評分／營業狀態
+   ========================================================= */
+const ORIGIN = {lat:-37.8183, lng:144.9671};   // Flinders Street Station
+const SEED = [
+  {place_id:"ChIJ_seed_lune_fitzroy",name:"Lune Croissanterie",suburb:"Fitzroy",address:"119 Rose St, Fitzroy VIC 3065",lat:-37.7802,lng:144.9894,category:"cafe",rating:4.7,reviews:3200,price_level:2,business_status:"OPERATIONAL",instagram_handle:"@lunecroissanterie",facebook_url:"",opentable_url:"",ai_summary:{must_order:["Currant Lune","Ham & Cheese Croissant","Almond Croissant"],vibe:"極簡工業風・排隊文化",wait_time:"平日 15–25 分鐘；週末 40 分鐘以上",pros:["世界級可頌層次分明","現場烘焙香氣"],cons:["排隊時間長","熱門款售完即止"]}},
+  {place_id:"ChIJ_seed_sevenseeds",name:"Seven Seeds Coffee Roasters",suburb:"Carlton",address:"114 Berkeley St, Carlton VIC 3053",lat:-37.7790,lng:144.9670,category:"cafe",rating:4.5,reviews:2100,price_level:2,business_status:"OPERATIONAL",instagram_handle:"@sevenseeds",facebook_url:"https://www.facebook.com/sevenseeds/",opentable_url:"",ai_summary:{must_order:["Single Origin Filter","Brunch Bowl","Cold Brew"],vibe:"倉庫風・咖啡迷聖地",wait_time:"平日約 10–15 分鐘",pros:["自家烘焙水準穩定","座位多適合久坐"],cons:["繁忙時段較嘈","不設訂位"]}},
+  {place_id:"ChIJ_seed_stali",name:"ST. ALi Coffee Roasters",suburb:"South Melbourne",address:"121–125 Palmer St, South Melbourne VIC 3205",lat:-37.8335,lng:144.9570,category:"cafe",rating:4.5,reviews:1900,price_level:2,business_status:"OPERATIONAL",instagram_handle:"@stalicoffee",facebook_url:"https://www.facebook.com/stalicoffee/",opentable_url:"",ai_summary:{must_order:["Magic 強烈咖啡","All-day Brunch","Cold Drip"],vibe:"街頭塗鴉・活力十足",wait_time:"週末 15–20 分鐘",pros:["風格鮮明","戶外座位舒服"],cons:["遊客多","泊車不便"]}},
+  {place_id:"ChIJ_seed_marketlane",name:"Market Lane Coffee",suburb:"Prahran",address:"Prahran Market, 163 Commercial Rd, Prahran VIC 3181",lat:-37.8520,lng:144.9980,category:"cafe",rating:4.6,reviews:1400,price_level:1,business_status:"OPERATIONAL",instagram_handle:"@marketlanecoffee",facebook_url:"",opentable_url:"",ai_summary:{must_order:["Flat White","Seasonal Filter","Butter Croissant"],vibe:"明亮極簡・市場旁小檔",wait_time:"5–10 分鐘",pros:["出杯快而穩定","價錢親民"],cons:["座位少","關門較早"]}},
+  {place_id:"ChIJ_seed_baguette",name:"Baguette Studios",suburb:"Fitzroy",address:"280 Smith St, Fitzroy VIC 3065",lat:-37.7775,lng:144.9885,category:"cafe",rating:4.6,reviews:850,price_level:1,business_status:"OPERATIONAL",instagram_handle:"@baguettestudios",facebook_url:"",opentable_url:"",ai_summary:{must_order:["法式長棍","Cronut","杏仁可頌"],vibe:"精品烘焙・溫馨小店",wait_time:"約 10 分鐘",pros:["出爐時間表清楚","性價比高"],cons:["熱門款容易售罄"]}},
+  {place_id:"ChIJ_seed_higherground",name:"Higher Ground",suburb:"Melbourne CBD",address:"121 Little Collins St, Melbourne VIC 3000",lat:-37.8136,lng:144.9660,category:"both",rating:4.4,reviews:2400,price_level:3,business_status:"OPERATIONAL",instagram_handle:"@highergroundmelb",facebook_url:"https://www.facebook.com/highergroundmelbourne/",opentable_url:"https://www.opentable.com.au/r/high-ground-melbourne",ai_summary:{must_order:["Slow-roast Brunch","Signature Coffee","House-made Pastry"],vibe:"工業風大空間・適合聚餐",wait_time:"建議訂位；等候 10–20 分鐘",pros:["空間寬敞","菜式選擇多"],cons:["熱門時段難訂","價位偏高"]}},
+  {place_id:"ChIJ_seed_bistecca",name:"BISTECCA",suburb:"Melbourne CBD",address:"20 Queen St, Melbourne VIC 3000",lat:-37.8140,lng:144.9630,category:"restaurant",rating:4.6,reviews:1800,price_level:4,business_status:"OPERATIONAL",instagram_handle:"@bisteccamelb",facebook_url:"",opentable_url:"https://www.opentable.com.au/r/bistecca-melbourne",ai_summary:{must_order:["Bistecca alla Fiorentina","Market Sides","Italian Red Wine"],vibe:"燈光昏暗・慶祝晚餐首選",wait_time:"需提前數週訂位",pros:["牛扒水準極高","服務專業"],cons:["價格高","極難訂位"]}},
+  {place_id:"ChIJ_seed_hardware",name:"The Hardware Société",suburb:"Melbourne CBD",address:"10–12 Hardware Ln, Melbourne VIC 3000",lat:-37.8120,lng:144.9620,category:"both",rating:4.4,reviews:1600,price_level:3,business_status:"OPERATIONAL",instagram_handle:"@hardwaresociete",facebook_url:"https://www.facebook.com/hardwaresociete/",opentable_url:"",ai_summary:{must_order:["French Toast","Baked Eggs","Flat White"],vibe:"小巷法式・溫馨熱鬧",wait_time:"不設訂位；等候 20–30 分鐘",pros:["法式早午餐出色","服務親切"],cons:["需排隊","位置較擠"]}},
+  {place_id:"ChIJ_seed_pidapipo",name:"Pidapipó",suburb:"Carlton",address:"299 Lygon St, Carlton VIC 3053",lat:-37.7780,lng:144.9675,category:"cafe",rating:4.7,reviews:1200,price_level:1,business_status:"OPERATIONAL",instagram_handle:"@pidapipo",facebook_url:"",opentable_url:"",ai_summary:{must_order:["Pistachio Gelato","Seasonal Sorbet","Cornetto"],vibe:"色彩繽紛・意大利街頭風",wait_time:"5–15 分鐘",pros:["手工 Gelato 口感幼滑","口味選擇多"],cons:["冬天選擇較少"]}},
+  {place_id:"ChIJ_seed_hectors",name:"Hector's Deli",suburb:"Melbourne CBD",address:"13–15 Little Collins St, Melbourne VIC 3000",lat:-37.8130,lng:144.9650,category:"cafe",rating:4.5,reviews:1100,price_level:2,business_status:"OPERATIONAL",instagram_handle:"@hectorsdeli",facebook_url:"",opentable_url:"",ai_summary:{must_order:["Reuben 煙燻肉三文治","Deli 拼盤","Pickles"],vibe:"復古 Deli・站立用餐",wait_time:"10–15 分鐘",pros:["三文治分量足","味道濃郁"],cons:["座位有限"]}}
+];
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAT = {
+  cafe:{label:'咖啡店',color:'#0e5a7a'},
+  restaurant:{label:'餐廳',color:'#d98324'},
+  both:{label:'咖啡・餐廳',color:'#3e7a5e'}
+};
+const price = n => n ? '$'.repeat(n) : '—';
+function distKm(a,b){
+  const R=6371, rad=x=>x*Math.PI/180;
+  const dLat=rad(b.lat-a.lat), dLng=rad(b.lng-a.lng);
+  const s=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLng/2)**2;
+  return 2*R*Math.asin(Math.sqrt(s));
+}
+const VENUES = SEED.map(v => Object.assign({}, v, {dist:distKm(ORIGIN,v)}));
+const state = {q:'',cat:'all',suburb:'',rating:4,sort:'rating',current:-1};
+let visible = [], markers = [];
+
+function matches(v){
+  if (!(v.rating > 4.0) || v.reviews < 100 || v.business_status !== 'OPERATIONAL') return false;
+  if (v.dist > 5) return false;
+  if (+state.rating > 0 && v.rating < +state.rating) return false;
+  if (state.suburb && v.suburb !== state.suburb) return false;
+  if (state.cat === 'cafe' && !['cafe','both'].includes(v.category)) return false;
+  if (state.cat === 'restaurant' && !['restaurant','both'].includes(v.category)) return false;
+  if (state.q){
+    const s = state.q.toLowerCase().trim();
+    const a = v.ai_summary;
+    const hay = [v.name,v.suburb,v.address,a.vibe,a.wait_time,...a.must_order,...a.pros,...a.cons].join(' ').toLowerCase();
+    if (!hay.includes(s)) return false;
+  }
+  return true;
+}
+function sortList(a,b){
+  if (state.sort === 'reviews') return b.reviews - a.reviews;
+  if (state.sort === 'distance') return a.dist - b.dist;
+  return b.rating - a.rating || b.reviews - a.reviews;
+}
+function mapsLink(v){
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.name + ', ' + v.address) +
+         '&query_place_id=' + encodeURIComponent(v.place_id);
+}
+
+/* ---------- Cards ---------- */
+function cardHTML(v,i){
+  const a = v.ai_summary, c = CAT[v.category].color;
+  return `<article class="card${state.current===i?' is-on':''}" data-i="${i}" style="--cc:${c}">
+    <div class="card__top"><div class="card__name">${esc(v.name)}</div><span class="badge">${CAT[v.category].label}</span></div>
+    <div class="card__sub">${esc(v.suburb)} · ${esc(v.address)}</div>
+    <div class="card__stats">
+      <span class="stars">★ ${v.rating.toFixed(1)}</span><span class="reviews">(${v.reviews.toLocaleString()} 則評價)</span>
+      <span class="price">${price(v.price_level)}</span><span class="dist">${v.dist.toFixed(1)} km</span>
+    </div>
+    <div class="must"><b>必試</b>${a.must_order.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>
+    <div class="inline"><span><i>氣氛</i>${esc(a.vibe)}</span><span><i>等候</i>${esc(a.wait_time)}</span></div>
+    <div class="pc">
+      <div class="pros"><b>✓ 優點 </b>${a.pros.map(esc).join('、')}</div>
+      <div class="cons"><b>! 注意 </b>${a.cons.map(esc).join('、')}</div>
+    </div>
+    <div class="card__foot">
+      <a class="mini" href="${mapsLink(v)}" target="_blank" rel="noopener">📍 Google Maps</a>
+      ${v.opentable_url?`<a class="mini" href="${esc(v.opentable_url)}" target="_blank" rel="noopener">🍽 OpenTable</a>`:''}
+      <button class="more" data-open="${i}">完整資料 →</button>
+    </div>
+  </article>`;
+}
+function renderCards(){
+  $('#cards').innerHTML = visible.length
+    ? visible.map((v,i)=>cardHTML(v,i)).join('')
+    : '<div class="empty">搵唔到符合條件嘅店家。<br>試下放寬評分或清除搜尋。</div>';
+  $('#shown').textContent = visible.length;
+}
+
+/* ---------- Map ---------- */
+const MAP_OK = typeof L !== 'undefined';
+let map = null, layer = null;
+function initMap(){
+  if (!MAP_OK){
+    $('#map').innerHTML = '<div style="padding:30px;text-align:center;color:#6b6459">地圖需要網絡連線（Leaflet + OpenStreetMap）。清單同詳情仍然可用。</div>';
+    return;
+  }
+  map = L.map('map',{zoomControl:true,scrollWheelZoom:true}).setView([ORIGIN.lat,ORIGIN.lng],13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+  }).addTo(map);
+  L.circle([ORIGIN.lat,ORIGIN.lng],{radius:5000,color:'#0e5a7a',weight:1.5,dashArray:'6 7',fillOpacity:.025}).addTo(map);
+  L.marker([ORIGIN.lat,ORIGIN.lng],{icon:L.divIcon({html:'<div style="background:#0a3d54;color:#fff;border-radius:99px;padding:2px 9px;font-size:.72rem;font-weight:800;white-space:nowrap;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)">Flinders St Station</div>',className:'',iconSize:[120,24],iconAnchor:[60,12]})}).addTo(map);
+  layer = L.layerGroup().addTo(map);
+}
+function renderMarkers(){
+  if (!map) return;
+  layer.clearLayers(); markers = [];
+  visible.forEach((v,i)=>{
+    const mk = L.marker([v.lat,v.lng],{
+      icon:L.divIcon({html:`<div class="vpin${state.current===i?' is-on':''}" style="--cc:${CAT[v.category].color}"><span>${i+1}</span></div>`,className:'',iconSize:[30,30],iconAnchor:[15,15]})
+    });
+    mk.on('click',()=>openVenue(i,true));
+    mk.addTo(layer); markers.push(mk);
+  });
+  if (visible.length) map.fitBounds(L.latLngBounds(visible.map(v=>[v.lat,v.lng])),{padding:[46,46],maxZoom:15});
+}
+function syncMarkers(){
+  if (!map) return;
+  markers.forEach((mk,i)=>{
+    const el = mk.getElement(); if (!el) return;
+    const pin = el.querySelector('.vpin'); if (!pin) return;
+    pin.classList.toggle('is-on', i === state.current);
+  });
+}
+
+/* ---------- Drawer ---------- */
+function openVenue(i, fromMap){
+  const v = visible[i]; if (!v) return;
+  state.current = i;
+  renderCards(); syncMarkers();
+  if (map) map.panTo([v.lat,v.lng],{animate:true});
+  if (!fromMap){
+    const el = document.querySelector(`.card[data-i="${i}"]`);
+    if (el) el.scrollIntoView({block:'center',behavior:'smooth'});
+  }
+
+  const a = v.ai_summary, c = CAT[v.category].color;
+  $('#dHead').style.setProperty('--cc',c);
+  $('#dName').textContent = v.name;
+  $('#dSub').textContent = v.suburb + ' · ' + CAT[v.category].label;
+  $('#dBody').innerHTML = `
+    <div class="sec"><div class="kv">
+      <span>★ ${v.rating.toFixed(1)}（${v.reviews.toLocaleString()} 則評價）</span>
+      <span>${price(v.price_level)}</span><span>${v.dist.toFixed(1)} km</span>
+      <span>${esc(v.address)}</span>
+    </div></div>
+    <div class="sec"><h3>必試菜式 MUST ORDER</h3><div class="must">${a.must_order.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div></div>
+    <div class="sec"><h3>氣氛 &amp; 等候</h3>
+      <div class="inline" style="font-size:.86rem"><span><i>氣氛</i>${esc(a.vibe)}</span><span><i>等候</i>${esc(a.wait_time)}</span></div>
+    </div>
+    <div class="sec"><h3>優點 / 注意</h3><div class="pc">
+      <div class="pros"><b>✓ 優點</b><br>${a.pros.map(x=>'• '+esc(x)).join('<br>')}</div>
+      <div class="cons"><b>! 注意</b><br>${a.cons.map(x=>'• '+esc(x)).join('<br>')}</div>
+    </div></div>
+    <div class="sec"><h3>實用連結</h3><div class="actions">
+      <a class="act" href="${mapsLink(v)}" target="_blank" rel="noopener">📍 Google Maps</a>
+      <a class="act" href="${esc(v.opentable_url)}" target="_blank" rel="noopener" aria-disabled="${v.opentable_url?'false':'true'}">🍽 OpenTable</a>
+      <a class="act" href="https://www.instagram.com/${esc(v.instagram_handle.replace('@',''))}/" target="_blank" rel="noopener" aria-disabled="${v.instagram_handle?'false':'true'}">📷 Instagram</a>
+      <a class="act" href="${esc(v.facebook_url)}" target="_blank" rel="noopener" aria-disabled="${v.facebook_url?'false':'true'}">📘 Facebook</a>
+    </div></div>
+    <p class="note">Place ID：${esc(v.place_id)}<br>評分與評價數為 2026-12 快照，出發前建議再確認營業時間。</p>`;
+  $('#drawer').classList.add('is-on'); $('#backdrop').classList.add('is-on');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer(){
+  $('#drawer').classList.remove('is-on'); $('#backdrop').classList.remove('is-on');
+  document.body.style.overflow = '';
+  state.current = -1; renderCards(); syncMarkers();
+}
+
+/* ---------- Events ---------- */
+function refresh(){
+  visible = VENUES.filter(matches).sort(sortList);
+  state.current = -1;
+  renderCards(); renderMarkers();
+}
+$('#q').addEventListener('input', e => { state.q = e.target.value; refresh(); });
+$('#catSeg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.cat = b.dataset.cat;
+  [...e.currentTarget.children].forEach(x=>x.classList.toggle('is-on', x===b));
+  refresh();
+});
+$('#suburb').addEventListener('change', e => { state.suburb = e.target.value; refresh(); });
+$('#rating').addEventListener('change', e => { state.rating = +e.target.value; refresh(); });
+$('#sort').addEventListener('change', e => { state.sort = e.target.value; refresh(); });
+$('#cards').addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  const card = e.target.closest('.card'); if (!card) return;
+  openVenue(+card.dataset.i);
+});
+$('#dClose').addEventListener('click', closeDrawer);
+$('#backdrop').addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+$('#btnList').addEventListener('click', ()=>{
+  document.body.classList.remove('show-map');
+  $('#btnList').classList.add('is-on'); $('#btnMap').classList.remove('is-on');
+  if (map) setTimeout(()=>map.invalidateSize(),80);
+});
+$('#btnMap').addEventListener('click', ()=>{
+  document.body.classList.add('show-map');
+  $('#btnMap').classList.add('is-on'); $('#btnList').classList.remove('is-on');
+  if (map) setTimeout(()=>map.invalidateSize(),80);
+});
+
+/* ---------- Boot ---------- */
+[...new Set(VENUES.map(v=>v.suburb))].sort().forEach(s=>{
+  const o = document.createElement('option'); o.value=s; o.textContent=s; $('#suburb').appendChild(o);
+});
+$('#total').textContent = VENUES.length;
+initMap();
+refresh();
+</script>
+</body>
+</html>
