@@ -49,10 +49,15 @@
   .count b{color:var(--ocean);font-size:.95rem}
 
   /* Split */
-  .split{display:grid;grid-template-columns:45% 55%;gap:20px;padding:16px max(22px,3vw) 32px;align-items:start}
+  .split{display:block;padding:16px max(22px,3vw) 40px}
   .list-pane{min-width:0}
-  .cards{display:grid;gap:12px}
-  .card{background:var(--card);border:1px solid #f0e6d5;border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+  @media(min-width:1750px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:1150px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:720px){.cards{grid-template-columns:1fr}}
+  .card .pc{grid-template-columns:1fr}
+  .card__foot .more{margin-left:0}
+  .card{background:var(--card);border:1px solid #f0e6d5;border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden;display:flex;flex-direction:column}
   .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cc)}
   .card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(43,43,43,.13)}
   .card.is-on{box-shadow:0 0 0 2px var(--cc),0 12px 30px rgba(43,43,43,.16)}
@@ -74,15 +79,22 @@
   .pc>div{background:#faf6ef;border-radius:10px;padding:6px 9px}
   .pc .pros b{color:var(--leaf)}
   .pc .cons b{color:var(--coral)}
-  .card__foot{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .card__foot{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:10px;flex-wrap:wrap}
   .mini{font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ocean);transition:all .18s}
   .mini:hover{background:var(--ocean);color:#fff;border-color:transparent;text-decoration:none}
   .more{margin-left:auto;font-size:.78rem;font-weight:800;color:var(--ocean);border:0;background:none;cursor:pointer}
   .empty{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:42px 20px;text-align:center;color:var(--muted)}
 
-  /* Map */
-  .map-pane{position:sticky;top:72px;min-width:0}
-  .mapbox{height:calc(100vh - 110px);min-height:460px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#eaf0e8}
+  /* Map — right-side pop-out overlay */
+  .map-pane{position:fixed;top:0;right:0;bottom:0;width:min(1120px,62vw);z-index:880;background:#fff;box-shadow:-16px 0 44px rgba(0,0,0,.24);transform:translateX(102%);transition:transform .28s ease;display:flex;flex-direction:column}
+  .map-pane.is-on{transform:none}
+  .map-pane__bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fdf8ef}
+  .map-pane__bar b{font-size:.92rem;color:var(--ocean-dark)}
+  .map-pane__bar .maphint{position:static;margin-left:auto}
+  .map-pane__x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#5b5347;font-size:1.1rem;cursor:pointer;line-height:1}
+  .mapBtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 16px;background:#fff;color:var(--ocean);font-size:.85rem;font-weight:800;cursor:pointer;white-space:nowrap}
+  .mapBtn:hover{background:var(--ocean);color:#fff;border-color:transparent}
+  .mapbox{flex:1;min-height:0;overflow:hidden;background:#eaf0e8}
   .leaflet-container{font-family:inherit;background:#eaf0e8}
   .leaflet-div-icon{background:none;border:0}
   .leaflet-control-attribution{font-size:9px!important;background:rgba(255,255,255,.78)!important}
@@ -111,27 +123,16 @@
   .act[aria-disabled="true"]{opacity:.38;pointer-events:none}
 
   /* Photos */
-  .photoHero{position:relative;width:calc(100% + 32px);aspect-ratio:16/9;max-height:460px;margin:-14px -16px 12px;overflow:hidden;background:#efe7db;cursor:zoom-in}
-  .photoHero img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-  .card:hover .photoHero img{transform:scale(1.04)}
+  .photoHero{position:relative;width:calc(100% + 32px);aspect-ratio:16/9;max-height:420px;margin:-14px -16px 12px;overflow:hidden;background:#efe7db}
+  .photoHero img{width:100%;height:100%;object-fit:cover;display:block}
   .photoHero__cap{position:absolute;left:0;right:0;bottom:0;padding:20px 11px 6px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-size:.76rem;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:flex-end}
   .photoHero__src{font-size:.65rem;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.93);color:#333;white-space:nowrap}
   .photoGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-  .photoGrid figure{position:relative;border-radius:10px;overflow:hidden;background:#efe7db;cursor:zoom-in;aspect-ratio:1/1;margin:0}
+  .photoGrid figure{position:relative;border-radius:10px;overflow:hidden;background:#efe7db;aspect-ratio:1/1;margin:0}
   .photoGrid figure:only-child{grid-column:1/-1;aspect-ratio:16/10}
-  .photoGrid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
-  .photoGrid figure:hover img{transform:scale(1.05)}
+  .photoGrid img{width:100%;height:100%;object-fit:cover;display:block}
   .photoGrid figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:.72rem;font-weight:800;line-height:1.35}
   .photoGrid figcaption em{display:block;font-style:normal;font-size:.62rem;opacity:.85;font-weight:600}
-  .lb{position:fixed;inset:0;z-index:1000;background:rgba(8,14,18,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:18px}
-  .lb.is-on{display:flex}
-  .lb img{max-width:min(1100px,94vw);max-height:74vh;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-  .lb__cap{color:#fff;margin-top:12px;text-align:center;font-size:.88rem;line-height:1.6}
-  .lb__cap a{color:#8fd0ef;font-weight:800}
-  .lb__bar{position:absolute;top:14px;right:18px}
-  .lb__bar button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-size:1.1rem;cursor:pointer}
-  .lb__nav{position:absolute;top:50%;transform:translateY(-50%);width:100%;display:flex;justify-content:space-between;padding:0 10px;pointer-events:none}
-  .lb__nav button{pointer-events:auto;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:1.5rem;cursor:pointer}
   .note{font-size:.78rem;color:#9b9184;line-height:1.65;margin-top:12px}
   .mobile-bar{display:none}
 
@@ -173,14 +174,9 @@
     .note{font-size:.82rem}
   }
   @media(max-width:980px){
-    .split{grid-template-columns:1fr;padding:10px 12px 20px}
-    .map-pane{position:static}
-    .mapbox{height:52vh;min-height:320px}
-    .mobile-bar{display:flex;position:sticky;top:58px;z-index:29;gap:6px;justify-content:center;padding:8px 12px;background:rgba(253,248,239,.95);backdrop-filter:blur(8px)}
-    .mobile-bar button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 20px;font-size:.84rem;font-weight:800;color:var(--muted)}
-    .mobile-bar button.is-on{background:var(--ocean);color:#fff;border-color:transparent}
-    body.show-map .list-pane{display:none}
-    body:not(.show-map) .map-pane{display:none}
+    .split{padding:10px 12px 20px}
+    .map-pane{width:100%}
+    .map-pane__bar .maphint{display:none}
     .filters{padding:9px 12px}
     .hero{padding:20px 14px 14px}
     .count{margin-left:0}
@@ -223,22 +219,23 @@
     <select id="sort" aria-label="排序">
       <option value="rating">最高評分</option><option value="reviews">最多評價</option><option value="distance">最近距離</option>
     </select>
+    <button class="mapBtn" id="btnOpenMap">🗺️ 地圖</button>
     <div class="count">顯示 <b id="shown">0</b> / <span id="total">0</span> 間</div>
   </div>
 </div>
 
-<div class="mobile-bar">
-  <button id="btnList" class="is-on">☰ 清單</button>
-  <button id="btnMap">🗺️ 地圖</button>
-</div>
-
 <main class="wrap split">
   <section class="list-pane" aria-label="店家清單"><div class="cards" id="cards"></div></section>
-  <section class="map-pane" aria-label="地圖">
-    <div class="mapbox" id="map"></div>
-    <div class="maphint">點編號或卡片 → 睇完整資料</div>
-  </section>
 </main>
+
+<aside class="map-pane" id="mapPane" aria-label="地圖">
+  <div class="map-pane__bar">
+    <b>🗺️ 地點地圖</b>
+    <span class="maphint">點編號 → 睇完整資料</span>
+    <button class="map-pane__x" id="btnCloseMap" aria-label="收起地圖">×</button>
+  </div>
+  <div class="mapbox" id="map"></div>
+</aside>
 
 <div class="backdrop" id="backdrop"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="店家詳情">
@@ -250,16 +247,9 @@
   <div class="drawer__body" id="dBody"></div>
 </aside>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="相片放大">
-  <div class="lb__bar"><button id="lbClose" aria-label="關閉">×</button></div>
-  <div class="lb__nav"><button id="lbPrev" aria-label="上一張">‹</button><button id="lbNext" aria-label="下一張">›</button></div>
-  <img id="lbImg" src="" alt="">
-  <div class="lb__cap" id="lbCap"></div>
-</div>
-
 <footer>
   資料來源：Google Places 公開資訊、店家官網及社交平台整理；評分／評價數為 2026-12 快照，實際以現場為準。
-  相片：取自各店官網或官方社交平台，版權屬原作者；標示「示意圖」者為同類菜式参考照片。按相片可放大並開啟來源。
+  相片：只展示各店官網或官方社交平台嘅真實相片，版權屬原作者；無官方相片嘅店不顯示相片。
   地圖圖磚 © OpenStreetMap contributors。此頁為旅程用精選名單，非商業推薦。
 </footer>
 
@@ -269,8 +259,7 @@
    SEED — 10 間墨爾本市中心 5km 內高分店家
    正式環境由 scripts/sync.ts 刷新 place_id／評分／營業狀態
    ========================================================= */
-/* ---------- PHOTOS — 招牌菜相片，全部取自店家官網／官方社交平台或標明示意圖 ---------- */
-const U = (id,dish,url)=>[{src:'https://images.unsplash.com/'+id+'?w=800',dish:dish,source:'示意圖',url:url}];
+/* ---------- PHOTOS — 只收錄店家官網／官方社交平台嘅真實相片；無相片嘅店不顯示相片 ---------- */
 const PHOTOS = {
   'Lune Croissanterie':[{src:'https://lunecroissanterie.com/wp-content/uploads/2018/08/lune-menu-image-1024x1024-2-640x640.jpg',dish:'招牌可頌 Currant Lune',source:'官網',url:'https://lunecroissanterie.com/menu/'}],
   'Seven Seeds Coffee Roasters':[{src:'https://sevenseeds.com.au/cdn/shop/files/cold-filter-cask-1085592.jpg?v=1796653515&width=600',dish:'Cold Filter 冷萃咖啡',source:'官網',url:'https://sevenseeds.com.au/'}],
@@ -279,7 +268,6 @@ const PHOTOS = {
     {src:'https://ig-stali.strivefortone.com/tile/2.jpg?w=600',dish:'店內用餐日常',source:'Instagram',url:'https://www.instagram.com/stali/'}
   ],
   'Market Lane Coffee':[{src:'https://cdn.shopify.com/s/files/1/0439/7645/8397/files/Market_Lane_Coffee_Speciality_Roaster.jpg?v=1723077764&width=800',dish:'店內咖啡豆牆',source:'官網',url:'https://marketlane.com.au/'}],
-  'Higher Ground':[{src:'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800',dish:'Brunch 示意圖',source:'示意圖',url:'https://www.instagram.com/highergroundmelbourne/'}],
   'BISTECCA':[{src:'https://www.liquidandlarder.com.au/wp-content/uploads/STEAK-LANDSCAPE-1980-800x534.avif',dish:'Bistecca alla Fiorentina',source:'官網',url:'https://www.liquidandlarder.com.au/bistecca/'}],
   'The Hardware Société':[{src:'https://images.squarespace-cdn.com/content/v1/6202a63f39310b632ffdebe9/58763b99-2662-4126-9676-6b78139ba27c/HardwareSociety_July19Menu_LowRes_5544.jpg?format=750w',dish:'法式早午餐拼盤',source:'官網',url:'https://www.hardwaresociete.com/'}],
   'Pidapipó':[
@@ -287,31 +275,15 @@ const PHOTOS = {
     {src:'https://pidapipo.com/wp-content/uploads/2024/03/240220_PIDAPIPO41541-scaled.jpg',dish:'Pistachio Gelato',source:'官網',url:'https://pidapipo.com/'}
   ],
   "Hector's Deli":[{src:'https://hectorsdeli.com.au/cdn/shop/files/Screenshot_2023-10-24_at_11.55.41_am_b967677c-71d2-40af-9c27-611f517e257e.png?v=1699821652&width=750',dish:'Deli 自家三文治',source:'官網',url:'https://hectorsdeli.com.au/'}],
-  'Baguette Studios':[{src:'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800',dish:'法式烘焙 示意圖',source:'示意圖',url:'https://www.instagram.com/baguettestudios/'}],
-  'Patricia Coffee Brewers':U('photo-1495474472287-4d71bcdd2085','Espresso 示意圖','https://www.instagram.com/patriciacoffee/'),
   'Dukes Coffee Roasters':[{src:'https://www.dukescoffee.com.au/cdn/shop/files/Dukes_0253_V3.jpg?v=1767052024&width=1200',dish:'自家烘焙咖啡',source:'官網',url:'https://dukescoffee.com.au/'}],
-  'Brother Baba Budan':U('photo-1511920170033-f8396924c348','V60 手沖 示意圖','https://www.instagram.com/brotherbababudan/'),
-  'Traveller Coffee':U('photo-1517701604599-bb29b565090c','Magic 咖啡 示意圖','https://www.instagram.com/travellercoffee/'),
-  'Proud Mary':U('photo-1495474472287-4d71bcdd2085','Batch Brew 示意圖','https://www.instagram.com/proudmarycoffee/'),
-  "Aunty Peg's":U('photo-1511920170033-f8396924c348','黑咖啡品鑑 示意圖','https://www.instagram.com/auntypegs/'),
+  'Brother Baba Budan':[{src:'https://sevenseeds.com.au/cdn/shop/files/brother-baba-budan-store-interior.jpg',dish:'店內吊椅天花',source:'官網',url:'https://sevenseeds.com.au/pages/brother-baba-budan'}],
   'Industry Beans':[{src:'https://industrybeans.com/cdn/shop/files/Fitzroy_Venue_0.jpg?v=1668134580&width=1200',dish:'Fitzroy 烘豆旗艦店',source:'官網',url:'https://industrybeans.com/pages/fitzroy-cafe-and-roastery'}],
-  'Acoffee':U('photo-1517701604599-bb29b565090c','Einspanner 示意圖','https://www.instagram.com/acoffee.melbourne/'),
-  'Everyday Coffee':U('photo-1495474472287-4d71bcdd2085','Batch Brew 示意圖','https://www.instagram.com/everydaycoffee/'),
-  'Terror Twilight':U('photo-1528207776546-365bb710ee93','Pancakes 示意圖','https://www.instagram.com/terrortwilight/'),
-  'Hi Fi by Terror Twilight':U('photo-1553909489-cd47e0ef937f','三文治 示意圖','https://www.instagram.com/terrortwilight/'),
-  'Top Paddock':U('photo-1528207776546-365bb710ee93','Ricotta Hotcake 示意圖','https://www.instagram.com/top_paddock/'),
+  'Terror Twilight':[{src:'https://images.squarespace-cdn.com/content/v1/61554922f82e577ce605bc53/a23f2864-324e-4f27-b4c5-ab03f5b4d10e/TT-Cafe.jpg?format=1000w',dish:'店內一景',source:'官網',url:'https://www.terrortwilight.com.au/'}],
   'The Kettle Black':[{src:'https://www.thekettleblack.com.au/kettle-black-assets/KB_1.jpg',dish:'招牌 brunch',source:'官網',url:'https://www.thekettleblack.com.au/'}],
-  'Auction Rooms':U('photo-1525351484163-7529414344d8','Brekkie Board 示意圖','https://www.instagram.com/auctionrooms/'),
   'Chez Dré':[{src:'https://chezdre.com.au/wp-content/uploads/2023/07/Depositphotos_188931910_L-1024x682-1.jpg',dish:'法式 brunch',source:'官網',url:'https://chezdre.com.au/'}],
-  'Dead Man Espresso':U('photo-1553909489-cd47e0ef937f','Pastrami Reuben 示意圖','https://www.instagram.com/deadmanespresso/'),
-  "Pellegrini's Espresso Bar":U('photo-1495474472287-4d71bcdd2085','Espresso 示意圖','https://www.instagram.com/pellegrinis/'),
-  'The Journal Café':U('photo-1495474472287-4d71bcdd2085','小巷咖啡 示意圖','https://www.instagram.com/thejournalcafe/'),
-  'Mr Tulk':U('photo-1511920170033-f8396924c348','Coffee 示意圖','https://www.instagram.com/mrtulk/'),
   'Cumulus Inc.':[{src:'https://images.squarespace-cdn.com/content/v1/5ea8e1f8abe1676d79f292ab/13257e2f-3998-42f2-97ce-71f3c936e6db/2023_Cumulus_15_Mark_Roper42.jpg?format=1000w',dish:'Flinders Lane 經典菜式',source:'官網',url:'https://cumulusinc.com.au/'}],
-  'Supernormal':U('photo-1414235077428-338989a2e8c0','Lobster Roll 示意圖','https://www.instagram.com/supernormalmelbourne/'),
-  'Gimlet at Cavendish House':U('photo-1414235077428-338989a2e8c0','Brasserie 示意圖','https://www.instagram.com/gimletmelbourne/'),
+  'Gimlet at Cavendish House':[{src:'https://images.squarespace-cdn.com/content/v1/5e6007894f92d81ba23bb9f1/1591763451438-D7EMFUMLXZIGGXSNILOH/GIMLET_HOUSE_MOBILE-8.png?format=1000w',dish:'Cavendish House 餐室',source:'官網',url:'https://www.gimlet.melbourne/'}],
   'Kisumé':[{src:'https://kisume.com.au/wp-content/uploads/2021/04/kisume-banner-v2-gradient-optimised.jpg',dish:'江戶前壽司',source:'官網',url:'https://kisume.com.au/'}],
-  'Tipo 00':U('photo-1551183053-bf91a1d81141','手工意粉 示意圖','https://www.instagram.com/tipo00melbourne/'),
   'Movida':[{src:'https://movida.com.au/cdn/shop/files/139-MoVida_and_Capi-20140523_EH3_7234.jpg?v=1729198033&width=1200',dish:'西班牙 tapas',source:'官網',url:'https://movida.com.au/'}],
   'Minamishima':[{src:'https://images.ctfassets.net/c0rd9cw6giya/23mhS3OaS86yiMOOWIiEo4/5f188fc30e6b55e344bf3693158905ba/minamishima-nigiri-04.jpg',dish:'Omakase Nigiri',source:'官網',url:'https://minamishima.com.au/'}],
   'Cutler & Co':[{src:'https://images.squarespace-cdn.com/content/v1/5ca5851bebfc7f0f9c662e4d/1752463480713-1QRBW7B9LJAQZ5QZH1J0/Cutlerxhdavison_0465.jpg?format=1000w',dish:'精緻菜式',source:'官網',url:'https://cutlerandco.com.au/'}],
@@ -403,41 +375,22 @@ function mapsLink(v){
          '&query_place_id=' + encodeURIComponent(v.place_id);
 }
 
-/* ---------- Lightbox ---------- */
-let lbVenue = -1, lbIdx = 0;
-function paintLightbox(){
-  const p = VENUES[lbVenue].photos[lbIdx];
-  $('#lbImg').src = p.src; $('#lbImg').alt = p.dish;
-  $('#lbCap').innerHTML = `${esc(p.dish)} · ${esc(p.source)}　<a href="${esc(p.url)}" target="_blank" rel="noopener">開啟來源 ↗</a>`;
+/* ---------- Map overlay ---------- */
+function openMap(){
+  $('#mapPane').classList.add('is-on');
+  if (map) setTimeout(()=>map.invalidateSize(),140);
 }
-function showLightbox(vi,pi){
-  const ps = VENUES[vi] ? VENUES[vi].photos : [];
-  if (!ps.length) return;
-  lbVenue = vi; lbIdx = pi; paintLightbox();
-  $('#lb').classList.add('is-on'); document.body.style.overflow = 'hidden';
+function closeMap(){
+  $('#mapPane').classList.remove('is-on');
 }
-function closeLightbox(){
-  $('#lb').classList.remove('is-on');
-  if (!$('#drawer').classList.contains('is-on')) document.body.style.overflow = '';
-}
-function stepLightbox(d){
-  const ps = VENUES[lbVenue].photos;
-  lbIdx = (lbIdx + d + ps.length) % ps.length; paintLightbox();
-}
-$('#lbClose').addEventListener('click', closeLightbox);
-$('#lbPrev').addEventListener('click', ()=>stepLightbox(-1));
-$('#lbNext').addEventListener('click', ()=>stepLightbox(1));
-$('#lb').addEventListener('click', e => { if (e.target.id === 'lb') closeLightbox(); });
-$('#dBody').addEventListener('click', e => {
-  const p = e.target.closest('[data-photo]'); if (!p) return;
-  showLightbox(+p.dataset.venue, +p.dataset.photo);
-});
+$('#btnOpenMap').addEventListener('click', openMap);
+$('#btnCloseMap').addEventListener('click', closeMap);
 
 /* ---------- Cards ---------- */
 function cardHTML(v,i){
   const a = v.ai_summary, c = CAT[v.category].color;
   return `<article class="card${state.current===i?' is-on':''}" data-i="${i}" style="--cc:${c}">
-    ${v.photos.length ? `<div class="photoHero" data-photo="0" data-venue="${i}"><img src="${esc(v.photos[0].src)}" alt="${esc(v.photos[0].dish)}" loading="lazy" onerror="this.parentElement.style.display='none'"><div class="photoHero__cap"><span>${esc(v.photos[0].dish)}</span><span class="photoHero__src">${esc(v.photos[0].source)}${v.photos.length>1?' +'+(v.photos.length-1):''}</span></div></div>` : ''}
+    ${v.photos.length ? `<div class="photoHero"><img src="${esc(v.photos[0].src)}" alt="${esc(v.photos[0].dish)}" loading="lazy" onerror="this.parentElement.style.display='none'"><div class="photoHero__cap"><span>${esc(v.photos[0].dish)}</span><span class="photoHero__src">${esc(v.photos[0].source)}${v.photos.length>1?' +'+(v.photos.length-1):''}</span></div></div>` : ''}
     <div class="card__top"><div class="card__name">${esc(v.name)}</div><span class="badge">${CAT[v.category].label}</span></div>
     <div class="card__sub">${esc(v.suburb)} · ${esc(v.address)}</div>
     <div class="card__stats">
@@ -522,7 +475,7 @@ function openVenue(i, fromMap){
       <span>${price(v.price_level)}</span><span>${v.dist.toFixed(1)} km</span>
       <span>${esc(v.address)}</span>
     </div></div>
-    ${v.photos.length ? `<div class="sec"><h3>招牌菜相片 PHOTOS</h3><div class="photoGrid">${v.photos.map((p,j)=>`<figure data-photo="${j}" data-venue="${state.current}"><img src="${esc(p.src)}" alt="${esc(p.dish)}" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>${esc(p.dish)}<em>${esc(p.source)} · 按圖放大</em></figcaption></figure>`).join('')}</div></div>` : ''}
+    ${v.photos.length ? `<div class="sec"><h3>招牌菜相片 PHOTOS</h3><div class="photoGrid">${v.photos.map(p=>`<figure><img src="${esc(p.src)}" alt="${esc(p.dish)}" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>${esc(p.dish)}<em>${esc(p.source)}</em></figcaption></figure>`).join('')}</div></div>` : ''}
     <div class="sec"><h3>必試菜式 MUST ORDER</h3><div class="must">${a.must_order.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div></div>
     <div class="sec"><h3>氣氛 &amp; 等候</h3>
       <div class="inline" style="font-size:.86rem"><span><i>氣氛</i>${esc(a.vibe)}</span><span><i>等候</i>${esc(a.wait_time)}</span></div>
@@ -565,25 +518,14 @@ $('#rating').addEventListener('change', e => { state.rating = +e.target.value; r
 $('#sort').addEventListener('change', e => { state.sort = e.target.value; refresh(); });
 $('#cards').addEventListener('click', e => {
   if (e.target.closest('a')) return;
-  const ph = e.target.closest('[data-photo]');
-  if (ph){ e.stopPropagation(); showLightbox(+ph.dataset.venue, +ph.dataset.photo); return; }
   const card = e.target.closest('.card'); if (!card) return;
   openVenue(+card.dataset.i);
 });
 $('#dClose').addEventListener('click', closeDrawer);
 $('#backdrop').addEventListener('click', closeDrawer);
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return;
-  if ($('#lb').classList.contains('is-on')) closeLightbox(); else closeDrawer();
-});
-$('#btnList').addEventListener('click', ()=>{
-  document.body.classList.remove('show-map');
-  $('#btnList').classList.add('is-on'); $('#btnMap').classList.remove('is-on');
-  if (map) setTimeout(()=>map.invalidateSize(),80);
-});
-$('#btnMap').addEventListener('click', ()=>{
-  document.body.classList.add('show-map');
-  $('#btnMap').classList.add('is-on'); $('#btnList').classList.remove('is-on');
-  if (map) setTimeout(()=>map.invalidateSize(),80);
+  if ($('#drawer').classList.contains('is-on')) closeDrawer();
+  else if ($('#mapPane').classList.contains('is-on')) closeMap();
 });
 
 /* ---------- Boot ---------- */
