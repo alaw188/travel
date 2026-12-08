@@ -109,6 +109,28 @@
   .act{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:9px 10px;font-size:.84rem;font-weight:800;color:var(--ocean);background:#fff;transition:all .18s;text-decoration:none}
   .act:hover{background:var(--ocean);color:#fff;border-color:transparent;text-decoration:none;transform:translateY(-1px)}
   .act[aria-disabled="true"]{opacity:.38;pointer-events:none}
+
+  /* Photos */
+  .photoHero{position:relative;height:112px;margin:-14px -16px 11px;overflow:hidden;background:#efe7db;cursor:zoom-in}
+  .photoHero img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+  .card:hover .photoHero img{transform:scale(1.04)}
+  .photoHero__cap{position:absolute;left:0;right:0;bottom:0;padding:20px 11px 6px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-size:.76rem;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:flex-end}
+  .photoHero__src{font-size:.65rem;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.93);color:#333;white-space:nowrap}
+  .photoGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .photoGrid figure{position:relative;border-radius:10px;overflow:hidden;background:#efe7db;cursor:zoom-in;aspect-ratio:4/3;margin:0}
+  .photoGrid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+  .photoGrid figure:hover img{transform:scale(1.05)}
+  .photoGrid figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:.72rem;font-weight:800;line-height:1.35}
+  .photoGrid figcaption em{display:block;font-style:normal;font-size:.62rem;opacity:.85;font-weight:600}
+  .lb{position:fixed;inset:0;z-index:1000;background:rgba(8,14,18,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:18px}
+  .lb.is-on{display:flex}
+  .lb img{max-width:min(1100px,94vw);max-height:74vh;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lb__cap{color:#fff;margin-top:12px;text-align:center;font-size:.88rem;line-height:1.6}
+  .lb__cap a{color:#8fd0ef;font-weight:800}
+  .lb__bar{position:absolute;top:14px;right:18px}
+  .lb__bar button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-size:1.1rem;cursor:pointer}
+  .lb__nav{position:absolute;top:50%;transform:translateY(-50%);width:100%;display:flex;justify-content:space-between;padding:0 10px;pointer-events:none}
+  .lb__nav button{pointer-events:auto;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:1.5rem;cursor:pointer}
   .note{font-size:.78rem;color:#9b9184;line-height:1.65;margin-top:12px}
   .mobile-bar{display:none}
 
@@ -192,8 +214,16 @@
   <div class="drawer__body" id="dBody"></div>
 </aside>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="相片放大">
+  <div class="lb__bar"><button id="lbClose" aria-label="關閉">×</button></div>
+  <div class="lb__nav"><button id="lbPrev" aria-label="上一張">‹</button><button id="lbNext" aria-label="下一張">›</button></div>
+  <img id="lbImg" src="" alt="">
+  <div class="lb__cap" id="lbCap"></div>
+</div>
+
 <footer>
   資料來源：Google Places 公開資訊、店家官網及社交平台整理；評分／評價數為 2026-12 快照，實際以現場為準。
+  相片：取自各店官網或官方社交平台，版權屬原作者；標示「示意圖」者為同類菜式参考照片。按相片可放大並開啟來源。
   地圖圖磚 © OpenStreetMap contributors。此頁為旅程用精選名單，非商業推薦。
 </footer>
 
@@ -203,6 +233,25 @@
    SEED — 10 間墨爾本市中心 5km 內高分店家
    正式環境由 scripts/sync.ts 刷新 place_id／評分／營業狀態
    ========================================================= */
+/* ---------- PHOTOS — 招牌菜相片，全部取自店家官網／官方社交平台或標明示意圖 ---------- */
+const PHOTOS = {
+  'Lune Croissanterie':[{src:'https://lunecroissanterie.com/wp-content/uploads/2018/08/lune-menu-image-1024x1024-2-640x640.jpg',dish:'招牌可頌 Currant Lune',source:'官網',url:'https://lunecroissanterie.com/menu/'}],
+  'Seven Seeds Coffee Roasters':[{src:'https://sevenseeds.com.au/cdn/shop/files/cold-filter-cask-1085592.jpg?v=1796653515&width=600',dish:'Cold Filter 冷萃咖啡',source:'官網',url:'https://sevenseeds.com.au/'}],
+  'ST. ALi Coffee Roasters':[
+    {src:'https://ucarecdn.com/a38d11ce-b025-4f57-abdc-9a9179ee196f/-/format/auto/-/preview/3000x3000/-/quality/lighter/mangomagic.jpg',dish:'Mango Magic 冰咖啡',source:'官網',url:'https://stali.com.au/pages/st-ali-recipes'},
+    {src:'https://ig-stali.strivefortone.com/tile/2.jpg?w=600',dish:'店內用餐日常',source:'Instagram',url:'https://www.instagram.com/stali/'}
+  ],
+  'Market Lane Coffee':[{src:'https://cdn.shopify.com/s/files/1/0439/7645/8397/files/Market_Lane_Coffee_Speciality_Roaster.jpg?v=1723077764&width=800',dish:'店內咖啡豆牆',source:'官網',url:'https://marketlane.com.au/'}],
+  'Higher Ground':[{src:'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800',dish:'Brunch 示意圖',source:'示意圖',url:'https://www.instagram.com/highergroundmelbourne/'}],
+  'BISTECCA':[{src:'https://www.liquidandlarder.com.au/wp-content/uploads/STEAK-LANDSCAPE-1980-800x534.avif',dish:'Bistecca alla Fiorentina',source:'官網',url:'https://www.liquidandlarder.com.au/bistecca/'}],
+  'The Hardware Société':[{src:'https://images.squarespace-cdn.com/content/v1/6202a63f39310b632ffdebe9/58763b99-2662-4126-9676-6b78139ba27c/HardwareSociety_July19Menu_LowRes_5544.jpg?format=750w',dish:'法式早午餐拼盤',source:'官網',url:'https://www.hardwaresociete.com/'}],
+  'Pidapipó':[
+    {src:'https://pidapipo.com/wp-content/uploads/2025/05/hot_choc4.jpg',dish:'Hot Choc + Gelato',source:'官網',url:'https://pidapipo.com/'},
+    {src:'https://pidapipo.com/wp-content/uploads/2024/03/240220_PIDAPIPO41541-scaled.jpg',dish:'Pistachio Gelato',source:'官網',url:'https://pidapipo.com/'}
+  ],
+  "Hector's Deli":[{src:'https://hectorsdeli.com.au/cdn/shop/files/Screenshot_2023-10-24_at_11.55.41_am_b967677c-71d2-40af-9c27-611f517e257e.png?v=1699821652&width=750',dish:'Deli 自家三文治',source:'官網',url:'https://hectorsdeli.com.au/'}],
+  'Baguette Studios':[{src:'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800',dish:'法式烘焙 示意圖',source:'示意圖',url:'https://www.instagram.com/baguettestudios/'}]
+};
 const ORIGIN = {lat:-37.8183, lng:144.9671};   // Flinders Street Station
 const SEED = [
   {place_id:"ChIJ_seed_lune_fitzroy",name:"Lune Croissanterie",suburb:"Fitzroy",address:"119 Rose St, Fitzroy VIC 3065",lat:-37.7802,lng:144.9894,category:"cafe",rating:4.7,reviews:3200,price_level:2,business_status:"OPERATIONAL",instagram_handle:"@lunecroissanterie",facebook_url:"",opentable_url:"",ai_summary:{must_order:["Currant Lune","Ham & Cheese Croissant","Almond Croissant"],vibe:"極簡工業風・排隊文化",wait_time:"平日 15–25 分鐘；週末 40 分鐘以上",pros:["世界級可頌層次分明","現場烘焙香氣"],cons:["排隊時間長","熱門款售完即止"]}},
@@ -232,7 +281,7 @@ function distKm(a,b){
   const s=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLng/2)**2;
   return 2*R*Math.asin(Math.sqrt(s));
 }
-const VENUES = SEED.map(v => Object.assign({}, v, {dist:distKm(ORIGIN,v)}));
+const VENUES = SEED.map(v => Object.assign({}, v, {dist:distKm(ORIGIN,v), photos:PHOTOS[v.name]||[]}));
 const state = {q:'',cat:'all',suburb:'',rating:4,sort:'rating',current:-1};
 let visible = [], markers = [];
 
@@ -261,10 +310,41 @@ function mapsLink(v){
          '&query_place_id=' + encodeURIComponent(v.place_id);
 }
 
+/* ---------- Lightbox ---------- */
+let lbVenue = -1, lbIdx = 0;
+function paintLightbox(){
+  const p = VENUES[lbVenue].photos[lbIdx];
+  $('#lbImg').src = p.src; $('#lbImg').alt = p.dish;
+  $('#lbCap').innerHTML = `${esc(p.dish)} · ${esc(p.source)}　<a href="${esc(p.url)}" target="_blank" rel="noopener">開啟來源 ↗</a>`;
+}
+function showLightbox(vi,pi){
+  const ps = VENUES[vi] ? VENUES[vi].photos : [];
+  if (!ps.length) return;
+  lbVenue = vi; lbIdx = pi; paintLightbox();
+  $('#lb').classList.add('is-on'); document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  $('#lb').classList.remove('is-on');
+  if (!$('#drawer').classList.contains('is-on')) document.body.style.overflow = '';
+}
+function stepLightbox(d){
+  const ps = VENUES[lbVenue].photos;
+  lbIdx = (lbIdx + d + ps.length) % ps.length; paintLightbox();
+}
+$('#lbClose').addEventListener('click', closeLightbox);
+$('#lbPrev').addEventListener('click', ()=>stepLightbox(-1));
+$('#lbNext').addEventListener('click', ()=>stepLightbox(1));
+$('#lb').addEventListener('click', e => { if (e.target.id === 'lb') closeLightbox(); });
+$('#dBody').addEventListener('click', e => {
+  const p = e.target.closest('[data-photo]'); if (!p) return;
+  showLightbox(+p.dataset.venue, +p.dataset.photo);
+});
+
 /* ---------- Cards ---------- */
 function cardHTML(v,i){
   const a = v.ai_summary, c = CAT[v.category].color;
   return `<article class="card${state.current===i?' is-on':''}" data-i="${i}" style="--cc:${c}">
+    ${v.photos.length ? `<div class="photoHero" data-photo="0" data-venue="${i}"><img src="${esc(v.photos[0].src)}" alt="${esc(v.photos[0].dish)}" loading="lazy" onerror="this.parentElement.style.display='none'"><div class="photoHero__cap"><span>${esc(v.photos[0].dish)}</span><span class="photoHero__src">${esc(v.photos[0].source)}${v.photos.length>1?' +'+(v.photos.length-1):''}</span></div></div>` : ''}
     <div class="card__top"><div class="card__name">${esc(v.name)}</div><span class="badge">${CAT[v.category].label}</span></div>
     <div class="card__sub">${esc(v.suburb)} · ${esc(v.address)}</div>
     <div class="card__stats">
@@ -349,6 +429,7 @@ function openVenue(i, fromMap){
       <span>${price(v.price_level)}</span><span>${v.dist.toFixed(1)} km</span>
       <span>${esc(v.address)}</span>
     </div></div>
+    ${v.photos.length ? `<div class="sec"><h3>招牌菜相片 PHOTOS</h3><div class="photoGrid">${v.photos.map((p,j)=>`<figure data-photo="${j}" data-venue="${state.current}"><img src="${esc(p.src)}" alt="${esc(p.dish)}" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>${esc(p.dish)}<em>${esc(p.source)} · 按圖放大</em></figcaption></figure>`).join('')}</div></div>` : ''}
     <div class="sec"><h3>必試菜式 MUST ORDER</h3><div class="must">${a.must_order.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div></div>
     <div class="sec"><h3>氣氛 &amp; 等候</h3>
       <div class="inline" style="font-size:.86rem"><span><i>氣氛</i>${esc(a.vibe)}</span><span><i>等候</i>${esc(a.wait_time)}</span></div>
@@ -391,12 +472,16 @@ $('#rating').addEventListener('change', e => { state.rating = +e.target.value; r
 $('#sort').addEventListener('change', e => { state.sort = e.target.value; refresh(); });
 $('#cards').addEventListener('click', e => {
   if (e.target.closest('a')) return;
+  const ph = e.target.closest('[data-photo]');
+  if (ph){ e.stopPropagation(); showLightbox(+ph.dataset.venue, +ph.dataset.photo); return; }
   const card = e.target.closest('.card'); if (!card) return;
   openVenue(+card.dataset.i);
 });
 $('#dClose').addEventListener('click', closeDrawer);
 $('#backdrop').addEventListener('click', closeDrawer);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return;
+  if ($('#lb').classList.contains('is-on')) closeLightbox(); else closeDrawer();
+});
 $('#btnList').addEventListener('click', ()=>{
   document.body.classList.remove('show-map');
   $('#btnList').classList.add('is-on'); $('#btnMap').classList.remove('is-on');
