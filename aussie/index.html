@@ -571,6 +571,47 @@ body[data-f="melbourne"] .rail__grp[data-city="home"]{display:none}
   .eta__bd{padding:20px 22px}
 }
 
+/* ---------- PASSWORD GATE ---------- */
+.gate{
+  position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(18,20,17,.9);backdrop-filter:blur(6px);
+}
+.gate[hidden]{display:none}
+.gate__card{
+  background:var(--card);border-radius:14px;max-width:380px;width:100%;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.6);
+  padding:26px 26px 22px;
+}
+.gate__card:focus{outline:none}
+.gate__card h3{font-size:1.1rem;color:var(--ink)}
+.gate__sub{margin-top:5px;font-size:.79rem;color:var(--muted);letter-spacing:.05em}
+.gate__pw{
+  width:100%;margin-top:16px;font:inherit;font-size:.92rem;padding:10px 14px;
+  border:1px solid var(--line-2);border-radius:8px;background:var(--paper);color:var(--ink);
+}
+.gate__pw:focus{outline:2px solid var(--gold);outline-offset:1px}
+.gate__err{display:none;margin-top:10px;font-size:.8rem;color:#a2442f}
+.gate__err.is-on{display:block}
+.gate__rm{
+  margin-top:14px;display:flex;align-items:center;gap:8px;
+  font-size:.82rem;color:#5d594f;cursor:pointer;user-select:none;
+}
+.gate__rm input{accent-color:var(--gold);width:15px;height:15px;cursor:pointer;margin:0}
+.gate__btn{
+  margin-top:16px;width:100%;background:var(--night);color:#fff;border:0;border-radius:999px;
+  padding:10px 22px;font:inherit;font-size:.9rem;cursor:pointer;
+}
+.gate__btn:hover{background:#2b3026}
+@keyframes gateShake{
+  0%,100%{transform:none}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(4px)}
+}
+.gate__card.is-shake{animation:gateShake .32s var(--ease)}
+@media print{.gate{display:none!important}}
+
 /* ---------- REVEAL ---------- */
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .reveal.is-in{opacity:1;transform:none}
@@ -796,6 +837,31 @@ body[data-f="melbourne"] .rail__grp[data-city="home"]{display:none}
 <body>
 <a class="skip" href="#main">跳至主內容</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- 密碼閘：預設顯示，下面的小腳本會喺「7 日內已解鎖」時即刻收起，避免閃頁 -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" aria-describedby="gateSub">
+  <div class="gate__card" tabindex="-1">
+    <h3 id="gateTitle">私人行程頁</h3>
+    <p class="gate__sub" id="gateSub">呢頁只開畀屋企人，輸入密碼繼續。</p>
+    <form id="gateForm" novalidate>
+      <input class="gate__pw" type="password" id="gatePw" autocomplete="current-password" placeholder="密碼" aria-label="密碼">
+      <p class="gate__err" id="gateErr" role="alert">密碼唔啱，再試一次。</p>
+      <label class="gate__rm"><input type="checkbox" id="gateRemember" checked> 記住我 7 日</label>
+      <button class="gate__btn" type="submit">進入</button>
+    </form>
+  </div>
+</div>
+<script>
+(function () {
+  try {
+    var t = parseInt(localStorage.getItem('au-gate-ok-v1'), 10);
+    if (t > 0 && Date.now() - t < 7 * 864e5) {
+      document.getElementById('gate').hidden = true;
+    }
+  } catch (e) { /* storage 冇得用就照開 */ }
+})();
+</script>
+
 
 <div class="cdbar" id="cd" hidden>
   <div class="cdbar__in">
@@ -1573,6 +1639,56 @@ body[data-f="melbourne"] .rail__grp[data-city="home"]{display:none}
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) tick();
     });
+  })();
+
+  /* ---------------- 密碼閘（andy · 記住 7 日） ---------------- */
+  (function () {
+    var gate = document.getElementById('gate');
+    if (!gate) return;
+    var form = document.getElementById('gateForm');
+    var pw = document.getElementById('gatePw');
+    var remember = document.getElementById('gateRemember');
+    var err = document.getElementById('gateErr');
+    var card = gate.querySelector('.gate__card');
+    var KEY = 'au-gate-ok-v1';        // 解鎖時間戳，「記住我 7 日」用
+    var DAYS = 7;
+
+    function unlocked() {
+      try {
+        var t = parseInt(localStorage.getItem(KEY), 10);
+        return t > 0 && (Date.now() - t) < DAYS * 864e5;
+      } catch (e) { return false; }
+    }
+    if (unlocked()) { gate.hidden = true; return; }
+
+    /* 仲鎖住：蓋住成頁 */
+    document.body.style.overflow = 'hidden';
+    if (pw) pw.focus();
+
+    function unlock(persist) {
+      if (persist) {
+        try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+      }
+      gate.hidden = true;
+      document.body.style.overflow = '';
+    }
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = (pw && pw.value || '').trim().toLowerCase();
+        if (v === 'andy') {
+          unlock(remember && remember.checked);
+          return;
+        }
+        if (err) err.classList.add('is-on');
+        if (card) {
+          card.classList.remove('is-shake');
+          void card.offsetWidth;
+          card.classList.add('is-shake');
+        }
+        if (pw) { pw.value = ''; pw.focus(); }
+      });
+    }
   })();
 
   /* ---------------- ETA 弹层 ---------------- */
