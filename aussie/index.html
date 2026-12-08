@@ -171,6 +171,33 @@ ul{margin:0;padding:0;list-style:none}
 .nav a:hover{background:rgba(173,137,86,.12);color:var(--ink);text-decoration:none}
 .nav a.is-on{background:var(--night);color:#fff}
 
+/* 相關頁面下拉（右上角） */
+.nav .nav__dd{position:relative;margin-left:auto;flex:none}
+.nav .nav__dd-b{
+  border:1px solid var(--line-2);background:none;border-radius:999px;
+  padding:6px 14px;font:inherit;font-size:.8rem;color:#5d594f;cursor:pointer;white-space:nowrap;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.nav .nav__dd-b:hover{background:rgba(173,137,86,.12);color:var(--ink)}
+.nav .nav__dd.is-open .nav__dd-b{background:var(--night);color:#fff;border-color:var(--night)}
+.nav .nav__dd-b i{font-style:normal;font-size:.62rem;margin-left:5px;vertical-align:1px}
+.nav .nav__dd-m{
+  position:absolute;right:0;top:calc(100% + 8px);min-width:210px;
+  margin:0;padding:6px;list-style:none;gap:2px;
+  display:none;overflow:visible;scrollbar-width:auto;z-index:70;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.35);
+}
+.nav .nav__dd.is-open .nav__dd-m{display:block}
+.nav .nav__dd-m a{
+  display:block;padding:9px 12px;border-radius:6px;font-size:.84rem;color:var(--ink);
+  transition:background .15s;
+}
+.nav .nav__dd-m a:hover{background:rgba(173,137,86,.12);text-decoration:none}
+@media screen and (max-width:640px){
+  .nav .nav__dd-m{min-width:180px}
+}
+
 /* ---------- SECTION ---------- */
 .sec{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:clamp(26px,3.2vw,46px) 28px}
 .sec--tight{padding-top:0}
@@ -902,6 +929,15 @@ body[data-f="melbourne"] .rail__grp[data-city="home"]{display:none}
       <li><a href="#dine">訂位</a></li>
       <li><a href="#tips">貼士</a></li>
     </ul>
+    <div class="nav__dd" id="navDd">
+      <button type="button" class="nav__dd-b" aria-haspopup="true" aria-expanded="false">相關頁面<i>▾</i></button>
+      <ul class="nav__dd-m">
+        <li><a href="cafe.html">咖啡・餐廳指南</a></li>
+        <li><a href="winery_overview.html">酒莊：自駕 vs 一日團</a></li>
+        <li><a href="winery_plan.html">雅拉河谷一日計劃</a></li>
+        <li><a href="gas.html">加油站・油價</a></li>
+      </ul>
+    </div>
   </div>
 </nav>
 
@@ -1638,6 +1674,32 @@ body[data-f="melbourne"] .rail__grp[data-city="home"]{display:none}
     /* 背景分頁的計時器會被節流，切回來即刻校正一次，避免秒數看起來卡住 */
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) tick();
+    });
+  })();
+
+  /* ---------------- 相關頁面下拉 ---------------- */
+  (function () {
+    var dd = document.getElementById('navDd');
+    if (!dd) return;
+    var btn = dd.querySelector('.nav__dd-b');
+    function setOpen(on) {
+      dd.classList.toggle('is-open', on);
+      if (btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+    if (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setOpen(!dd.classList.contains('is-open'));
+      });
+    }
+    document.addEventListener('click', function (e) {
+      if (dd.classList.contains('is-open') && !dd.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dd.classList.contains('is-open')) {
+        setOpen(false);
+        if (btn) btn.focus();
+      }
     });
   })();
 
