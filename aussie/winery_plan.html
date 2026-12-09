@@ -157,17 +157,17 @@ tbody tr:hover{background:rgba(173,137,86,.06)}
 }
 
 
-.planpick{display:grid;gap:10px;margin:0 0 20px}
-.planpick__grp{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.planpick__lbl{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
-.planpick__b{display:flex;gap:4px;flex-wrap:wrap}
-.pl{display:flex;align-items:baseline;gap:6px;border:1px solid var(--line-2);background:var(--card);border-radius:999px;padding:7px 14px;font:inherit;font-size:.8rem;color:#5d594f;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
-.pl b{font-weight:500;color:var(--gold)}
-.pl span{font-size:.68rem;color:var(--muted)}
+.planpick{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:9px 0;margin:0 0 20px;border-bottom:1px solid var(--line)}
+.planpick::-webkit-scrollbar{display:none}
+.planpick__lbl{flex:none;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);white-space:nowrap;padding:0 4px}
+.planpick__lbl--sep{border-left:1px solid var(--line-2);padding-left:12px;margin-left:2px}
+.pl{flex:none;display:inline-flex;align-items:baseline;gap:7px;border:0;background:none;border-radius:999px;padding:6px 13px;font:inherit;font-size:.8rem;color:#5d594f;white-space:nowrap;cursor:pointer;transition:background .18s,color .18s}
+.pl b{font-size:.64rem;letter-spacing:.1em;color:var(--gold);font-weight:500}
+.pl span{font-size:.8rem;color:inherit}
 .pl:hover{background:rgba(173,137,86,.12);color:var(--ink)}
-.pl.is-on{background:var(--night);border-color:var(--night);color:#fff}
+.pl.is-on{background:var(--night);color:#fff}
 .pl.is-on b{color:var(--gold-l)}
-.pl.is-on span{color:#b9b5a9}
+.pl.is-on span{color:#fff}
 .planhd{display:flex;align-items:flex-start;gap:14px;margin:0 0 16px}
 .planhd__no{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--night);color:var(--gold-l);font-weight:500;font-size:.95rem}
 .planhd__t h2{font-size:clamp(1.18rem,2.4vw,1.55rem)}
@@ -240,8 +240,11 @@ tr.is-cbd td,tr.is-end td{background:#f4f2ea!important}
   .spare-grid{grid-template-columns:1fr}
 }
 @media screen and (max-width:560px){
-  .planpick__grp{align-items:flex-start;gap:7px}
-  .pl{padding:6px 11px}
+  .planpick{gap:2px;padding:8px 0}
+  .planpick__lbl{font-size:.58rem;letter-spacing:.1em;padding:0 2px}
+  .pl{padding:6px 9px;font-size:.76rem;gap:5px}
+  .pl b{font-size:.6rem}
+  .pl span{font-size:.76rem}
   .planhd__no{width:34px;height:34px}
 }
 
@@ -254,7 +257,7 @@ tr.is-cbd td,tr.is-end td{background:#f4f2ea!important}
     <div>
       <p class="kicker">Yarra Valley · Self-drive plans</p>
       <h1>酒莊<em>七個走法</em></h1>
-      <p class="hero__dates">A / A1 / A2 / B · 12.20（日）　｜　C / D / E · 純酒莊自駕</p>
+      <p class="hero__dates">A / A1 / A2 / B · 12.20（日）　｜　<span style="white-space:nowrap">C / D / E · 純酒莊自駕</span></p>
       <p class="hero__lead">A–B 係 12/20 採果版；C–E 係純酒莊自駕版，由經典四站到酒＋藝術，全部附時間表、實際車程、品酒費與預約連結。</p>
       <div class="hero__cta"><a href="winery_intro.html" class="is-solid">酒莊介紹 →</a><a href="winery_tour.html">一日團比較 →</a></div>
     </div>
@@ -287,15 +290,16 @@ tr.is-cbd td,tr.is-end td{background:#f4f2ea!important}
     <p class="sec__lead">採果版 A–B 只適用 12/20；C–E 任何一日都走得</p>
   </div>
 
-  <div class="planpick" id="planpick">
-    <div class="planpick__grp">
-      <span class="planpick__lbl">採果版 · 12/20</span>
-      <div class="planpick__b"><button type="button" class="pl" data-plan="a" aria-pressed="false"><b>A</b><span>5 間酒莊</span></button><button type="button" class="pl" data-plan="a1" aria-pressed="false"><b>A1</b><span>Yering 午餐</span></button><button type="button" class="pl" data-plan="a2" aria-pressed="false"><b>A2</b><span>6 間酒莊</span></button><button type="button" class="pl" data-plan="b" aria-pressed="false"><b>B</b><span>Chandon 版</span></button></div>
-    </div>
-    <div class="planpick__grp">
-      <span class="planpick__lbl">純酒莊自駕</span>
-      <div class="planpick__b"><button type="button" class="pl" data-plan="c" aria-pressed="false"><b>C</b><span>經典四站</span></button><button type="button" class="pl" data-plan="d" aria-pressed="false"><b>D</b><span>酒＋藝術</span></button><button type="button" class="pl" data-plan="e" aria-pressed="false"><b>E</b><span>建議走法</span></button></div>
-    </div>
+  <div class="planpick" id="planpick" role="group" aria-label="選擇自駕計劃">
+    <span class="planpick__lbl">採果版 · 12/20</span>
+    <button type="button" class="pl" data-plan="a" aria-pressed="false"><b>A</b><span>5 間酒莊</span></button>
+    <button type="button" class="pl" data-plan="a1" aria-pressed="false"><b>A1</b><span>Yering 午餐</span></button>
+    <button type="button" class="pl" data-plan="a2" aria-pressed="false"><b>A2</b><span>6 間酒莊</span></button>
+    <button type="button" class="pl" data-plan="b" aria-pressed="false"><b>B</b><span>Chandon 版</span></button>
+    <span class="planpick__lbl planpick__lbl--sep">純酒莊自駕</span>
+    <button type="button" class="pl" data-plan="c" aria-pressed="false"><b>C</b><span>經典四站</span></button>
+    <button type="button" class="pl" data-plan="d" aria-pressed="false"><b>D</b><span>酒＋藝術</span></button>
+    <button type="button" class="pl" data-plan="e" aria-pressed="false"><b>E</b><span>建議走法</span></button>
   </div>
 
   <div class="planhd">
