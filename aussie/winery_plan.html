@@ -248,11 +248,31 @@ tr.is-cbd td,tr.is-end td{background:#f4f2ea!important}
   .planhd__no{width:34px;height:34px}
 }
 
+
+/* thin hero — cafe-style title bar */
+.hero--slim .hero__in{display:block;padding:clamp(10px,1.2vw,14px) 28px}
+.hero--slim .hero__in>div{display:flex;align-items:baseline;gap:5px 18px;min-width:0}
+.hero--slim .kicker{margin:0;flex:none;font-size:.62rem;letter-spacing:.24em}
+.hero--slim h1{font-size:clamp(20px,2vw,28px);line-height:1.2;flex:none}
+.hero--slim h1 em{font-size:1em;padding:0 .04em}
+.hero--slim .hero__dates{margin:0;flex:1 1 auto;min-width:0;font-size:.7rem;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero--slim .hero__lead{display:none}
+.hero--slim .hero__fig{display:none}
+.hero--slim .hero__cta{margin:0 0 0 auto;flex:none;gap:6px}
+.hero--slim .hero__cta a{padding:4px 11px;font-size:.72rem;border-color:rgba(201,169,120,.35);background:rgba(255,255,255,.04)}
+.hero--slim .hero__cta a.is-solid{background:var(--gold);border-color:var(--gold)}
+@media screen and (max-width:1080px){.hero--slim .kicker{display:none}}
+@media screen and (max-width:860px){.hero--slim .hero__dates{display:none}}
+@media screen and (max-width:640px){
+  .hero--slim .hero__in{padding:9px 18px}
+  .hero--slim .hero__cta{display:none}
+  .hero--slim h1{font-size:20px}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">跳至主內容</a>
-<header class="hero hero--sub">
+<header class="hero hero--sub hero--slim">
   <div class="hero__in">
     <div>
       <p class="kicker">Yarra Valley · Self-drive plans</p>
@@ -261,7 +281,6 @@ tr.is-cbd td,tr.is-end td{background:#f4f2ea!important}
       <p class="hero__lead">A–B 係 12/20 採果版；C–E 係純酒莊自駕版，由經典四站到酒＋藝術，全部附時間表、實際車程、品酒費與預約連結。</p>
       <div class="hero__cta"><a href="winery_intro.html" class="is-solid">酒莊介紹 →</a><a href="winery_tour.html">一日團比較 →</a></div>
     </div>
-    <figure class="hero__fig"><img src="img/winery/yering.jpg" alt="Yering Station 酒莊" width="960" height="600" fetchpriority="high"><figcaption>Yering Station · Yarra Valley</figcaption></figure>
   </div>
 </header><nav class="nav" id="nav" aria-label="頁面導覽">
   <div class="nav__in">
