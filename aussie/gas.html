@@ -284,7 +284,9 @@ async function queryOverpass(){
         headers:{'Content-Type':'application/x-www-form-urlencoded'}, signal:ctl.signal
       });
       if(!r.ok) throw new Error(host + ' HTTP ' + r.status);
-      const j = await r.json();          // -html / xml 錯誤頁會喺呢度 throw
+      const ct = r.headers.get('content-type') || '';
+      if(!/json/i.test(ct)) throw new Error(host + '：非 JSON 回應（' + ct.split(';')[0] + '）');
+      const j = await r.json();
       if(j.error) throw new Error(host + '：' + String(j.error).slice(0, 90));
       if(!Array.isArray(j.elements)) throw new Error(host + '：非 Overpass JSON');
       if(!j.elements.length) throw new Error(host + '：無資料');
