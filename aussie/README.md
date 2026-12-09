@@ -16,14 +16,18 @@
 
 ```
 aussie/
-├── index.html    # 主網站（新版長頁版式，HTML + CSS + JS 全部單一檔案）
-├── index3.html   # ⚠️ 舊版封存（經典圖文卡 + 地圖雙版本，2026-11 起唔再更新）
-├── winery.html   # 酒莊頁：01 自駕遊（16 間酒莊車程／收費／路線）＋ 02 一日團比較
-├── booking.html  # ⚠️ 舊網址轉址頁（開啟即跳去 winery.html，唔要刪）
-├── vendor/       # Leaflet 1.9.4 本地檔（無外鏈 CDN）
-├── README.md     # 本檔
-├── img/          # 61 張地點圖片（slug 命名，本地檔）
-│   └── winery/  # 10 張酒莊相片（Wikimedia Commons，CC BY／CC BY-SA，見 winery.html 頁尾署名）
+├── index.html           # 主網站（新版長頁版式，HTML + CSS + JS 全部單一檔案）
+├── index3.html          # ⚠️ 舊版封存（經典圖文卡 + 地圖雙版本，2026-11 起唔再更新）
+├── cafe.html            # 咖啡・餐廳指南
+├── winery_overview.html # 酒莊總覽：三個入口、跟團 vs 自駕、22 間酒莊與七個走法
+├── winery_intro.html    # 酒莊介紹：22 間酒莊車程／收費／營業時間／地圖／相簿
+├── winery_tour.html     # 一日團比較：雅拉河谷 19 個、獵人谷 17 個
+├── winery_plan.html     # 自駕計劃：A／A1／A2／B 採果版，C／D／E 純酒莊版
+├── gas.html             # 加油站・油價
+├── vendor/              # Leaflet 1.9.4 本地檔（無外鏈 CDN）
+├── README.md            # 本檔
+├── img/                 # 61 張地點圖片（slug 命名，本地檔）
+│   └── winery/          # 20 張酒莊相片（官網來源，見 winery_intro.html 相片來源）
 ```
 
 ## 版本切換：經典版（V1）／ 地圖版（V2）　※歷史，現只存在於 index3.html
