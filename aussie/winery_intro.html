@@ -89,10 +89,6 @@ ul{margin:0;padding:0;list-style:none}
 .pnav-shell .pnav{position:static;top:auto;max-width:var(--maxw);margin:0 auto;padding:9px 28px;background:none;backdrop-filter:none;border:0}
 
 /* ---------- COMMON BITS ---------- */
-.keybox{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:18px 22px;margin:0 0 20px}
-.keybox>b{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.keybox ol{margin:0 0 0 1.2em;display:grid;gap:8px;font-size:.9rem;color:#46433c}
-.keybox li::marker{color:var(--gold);font-weight:500}
 .notes{background:rgba(173,137,86,.08);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0;font-size:.84rem;line-height:1.8;color:#57503f}
 .notes.warn{background:rgba(162,68,47,.07);border-left-color:#a2442f;color:#744033}
 .notes b{color:var(--ink)}
@@ -219,11 +215,6 @@ td.trr{text-align:center;font-weight:500;font-variant-numeric:tabular-nums;color
 .alb figcaption b{display:block;color:var(--ink);font-size:.86rem;font-weight:500}
 .alb figcaption span{display:block;color:var(--muted);font-size:.72rem;margin-top:1px}
 .alb__site{display:inline-block;margin-top:5px;font-size:.71rem;font-weight:500;color:var(--gold);border-bottom:1px solid rgba(173,137,86,.45)}
-.credits{margin:16px 0 0;font-size:.74rem;color:var(--muted);line-height:1.8}
-.credits b{color:#5d594f;font-weight:500}
-.credits ul{margin:6px 0 0 1.1em;list-style:disc}
-.credits li{margin-bottom:1px}
-.credits a{font-weight:400}
 .src{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);line-height:1.8}
 .route{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:16px 0 8px;overflow:hidden}
 .route__hd{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--night);color:#fff;flex-wrap:wrap}
@@ -291,7 +282,6 @@ td.trr{text-align:center;font-weight:500;font-variant-numeric:tabular-nums;color
       <p class="kicker">Wine Day · Self-drive</p>
       <h1>酒莊 <em>22</em> 間</h1>
       <p class="hero__dates">Yarra Valley · Mornington Peninsula · Macedon Ranges</p>
-      <p class="hero__lead">三個產區、22 間酒莊：實際車程、品酒收費、餐飲與當日營業時間，一頁查完。想直接出發，時間表同路線喺自駕計劃。</p>
       <div class="hero__cta"><a href="winery_plan.html" class="is-solid">七個自駕走法 →</a><a href="winery_tour.html">一日團比較 →</a></div>
     </div>
   </div>
@@ -318,8 +308,7 @@ td.trr{text-align:center;font-weight:500;font-variant-numeric:tabular-nums;color
 <section class="sec">
   <div class="sec__head">
     <span class="sec__no">01</span>
-    <h2 class="sec__h">自駕遊 · Melbourne</h2>
-    <p class="sec__lead">三個產區、22 間酒莊：實際車程、品酒收費、餐飲與當日營業時間</p>
+    <h2 class="sec__h">酒莊介紹 · Melbourne</h2>
   </div>
   <nav class="pnav" aria-label="酒莊分區">
     <a href="#yarra" class="is-on"><b>01</b> 亞拉河谷</a>
@@ -328,14 +317,6 @@ td.trr{text-align:center;font-weight:500;font-variant-numeric:tabular-nums;color
     <a href="#rental"><b>04</b> 租車成本</a>
     <a href="#album"><b>05</b> 相簿</a>
   </nav>
-<div class="keybox">
-      <b>三句話講完</b>
-      <ol>
-        <li><b>亞拉河谷最適合自駕</b>——單程 47–64 分鐘，Maroondah Highway 一條路串起四間，多數品酒費可抵酒錢。</li>
-        <li><b>莫寧頓半島風景與餐廳最強，但單程 75 分鐘</b>，酒莊之間分散，一日最多三間；適合「重午餐、輕品酒」。</li>
-        <li><b>司機全程不能飲</b>——維州全牌 BAC 須 &lt; 0.05，P 牌／學牌 0.00，鄉郊一樣有隨機呼氣測試。</li>
-      </ol>
-    </div>
 
     <div class="notes">🚗 <b>想直接出發？</b>七個完整走法（Plan A–E，含時間表、里程、車程與預約連結）整理咗喺 <a href="winery_plan.html">自駕計劃</a>；想跟團就去 <a href="winery_tour.html">一日團比較</a>。</div>
 
@@ -354,9 +335,10 @@ td.trr{text-align:center;font-weight:500;font-variant-numeric:tabular-nums;color
       </table>
     </div>
 
+    <div class="notes">🕒 <b>12/20（星期日）營業時間</b>：下面各表最後一欄為各酒莊當日開放時間與最後入場／落單時間，全部 22 間在該日均<b>有開</b>。時間取自各莊官網或 Visit Victoria（2026 年 11 月核對），出發前建議再確認一次；12 月週末熱門酒莊<b>建議預訂</b>。</div>
+    <div class="notes">📊 <b>評分來源</b>：以 <b>Halliday Wine Companion</b> 為主（經 The Vinelist 匯總，100 分制；VL＝該站顯示的最高分／平均分）。<b>James Suckling（JS）與 Wine Advocate（RP）</b>對亞拉、莫寧頓的小型酒莊覆蓋有限，只有部分酒款有評分，因此各表<b>不會硬套 JS／RP 數字</b>；該莊若無公開評分會標「—」。<br>「值」欄係按<b>設施、景觀、酒款特色、價位、當日安排難度</b>嘅編輯評價（★1–5），並非評分。</div>
+
     <!-- ---------- 亞拉河谷 ---------- -->
-    <div class="notes">🕒 <b>12/20（星期日）營業時間</b>：下表最後一欄為各酒莊當日開放時間與最後入場／落單時間，全部 22 間在該日均<b>有開</b>。時間取自各莊官網或 Visit Victoria（2026 年 11 月核對），出發前建議再確認一次；12 月週末熱門酒莊<b>建議預訂</b>。</div>
-    <div class="notes">📊 <b>評分來源</b>：以 <b>Halliday Wine Companion</b> 為主（經 The Vinelist 匯總，100 分制；VL＝該站顯示的最高分／平均分）。<b>James Suckling（JS）與 Wine Advocate（RP）</b>對亞拉、莫寧頓的小型酒莊覆蓋有限，只有部分酒款有評分，因此本表<b>不會硬套 JS／RP 數字</b>；該莊若無公開評分會標「—」。<br>「值」欄係按<b>設施、景觀、酒款特色、價位、當日安排難度</b>嘅編輯評價（★1–5），並非評分。</div>
     <h3 class="tsub drive" id="yarra">🍇 亞拉河谷 Yarra Valley<span class="h3note">12 間 · 密度最高、選擇最多</span></h3>
     <div class="tw">
       <table class="t-drive t-wine">
@@ -545,8 +527,6 @@ td.trr{text-align:center;font-weight:500;font-variant-numeric:tabular-nums;color
     </div>
 
     <!-- ---------- 莫寧頓半島 ---------- -->
-    <div class="notes">🕒 <b>12/20（星期日）營業時間</b>：下表最後一欄為各酒莊當日開放時間與最後入場／落單時間，全部 22 間在該日均<b>有開</b>。時間取自各莊官網或 Visit Victoria（2026 年 11 月核對），出發前建議再確認一次；12 月週末熱門酒莊<b>建議預訂</b>。</div>
-    <div class="notes">📊 <b>評分來源</b>：以 <b>Halliday Wine Companion</b> 為主（經 The Vinelist 匯總，100 分制；VL＝該站顯示的最高分／平均分）。<b>James Suckling（JS）與 Wine Advocate（RP）</b>對亞拉、莫寧頓的小型酒莊覆蓋有限，只有部分酒款有評分，因此本表<b>不會硬套 JS／RP 數字</b>；該莊若無公開評分會標「—」。<br>「值」欄係按<b>設施、景觀、酒款特色、價位、當日安排難度</b>嘅編輯評價（★1–5），並非評分。</div>
     <h3 class="tsub drive" id="mornington">🌊 莫寧頓半島 Mornington Peninsula<span class="h3note">6 間 · 餐廳最強</span></h3>
     <div class="tw">
       <table class="t-drive t-wine">
@@ -652,8 +632,6 @@ td.trr{text-align:center;font-weight:500;font-variant-numeric:tabular-nums;color
     </div>
 
     <!-- ---------- 馬其頓山脈 ---------- -->
-    <div class="notes">🕒 <b>12/20（星期日）營業時間</b>：下表最後一欄為各酒莊當日開放時間與最後入場／落單時間，全部 22 間在該日均<b>有開</b>。時間取自各莊官網或 Visit Victoria（2026 年 11 月核對），出發前建議再確認一次；12 月週末熱門酒莊<b>建議預訂</b>。</div>
-    <div class="notes">📊 <b>評分來源</b>：以 <b>Halliday Wine Companion</b> 為主（經 The Vinelist 匯總，100 分制；VL＝該站顯示的最高分／平均分）。<b>James Suckling（JS）與 Wine Advocate（RP）</b>對亞拉、莫寧頓的小型酒莊覆蓋有限，只有部分酒款有評分，因此本表<b>不會硬套 JS／RP 數字</b>；該莊若無公開評分會標「—」。<br>「值」欄係按<b>設施、景觀、酒款特色、價位、當日安排難度</b>嘅編輯評價（★1–5），並非評分。</div>
     <h3 class="tsub drive" id="macedon">🪨 馬其頓山脈 Macedon Ranges<span class="h3note">1 間 · 品酒免費</span></h3>
     <div class="tw">
       <table class="t-drive t-wine">
@@ -700,7 +678,7 @@ td.trr{text-align:center;font-weight:500;font-variant-numeric:tabular-nums;color
       ⚠️ <b>與現有行程的衝突要留意：</b>12/20（日）暫定<b>雅拉河谷史詩葡萄酒導賞團（08:45 出發）</b>——<b>只係行程佔位，仲未預訂</b>；它與自駕計劃頁的 Plan A 完全重疊，<b>兩者只能揀一個</b>。自駕的好處是節奏自由、五人分攤更平；跟團的好處是不用擔心司機飲酒。12/18、12/19 已經係長途自駕日（菲利普島、大洋路），12/21 係 CBD 購物日，所以真正可以放自駕酒莊的，只有 12/20 或 12/22。
     </div>
 
-    <h3 class="tsub drive" id="album">📷 相簿 · Photo album<span class="h3note">17 張 · 全部取自各酒莊官網 · 點圖可放大</span></h3>
+    <h3 class="tsub drive" id="album">📷 相簿 · Photo album<span class="h3note">17 張 · 取自各酒莊官網（版權屬各酒莊）· 點圖可放大</span></h3>
     <div class="album">
       <figure class="alb">
         <a href="img/winery/coombe.jpg" target="_blank" rel="noopener"><img src="img/winery/coombe.jpg" alt="Coombe · Melba Estate" loading="lazy" width="500" height="375"></a>
@@ -770,31 +748,6 @@ td.trr{text-align:center;font-weight:500;font-variant-numeric:tabular-nums;color
         <a href="img/winery/hangingrock.jpg" target="_blank" rel="noopener"><img src="img/winery/hangingrock.jpg" alt="Hanging Rock Winery" loading="lazy" width="500" height="375"></a>
         <figcaption><b>Hanging Rock Winery</b><span>馬其頓山脈 · Newham</span><a class="alb__site" href="https://www.hangingrock.com.au/" target="_blank" rel="noopener">hangingrock.com.au ↗</a></figcaption>
       </figure>
-    </div>
-
-    <div class="credits">
-      <b>相片來源</b>（全部取自各酒莊官方網站，僅供本行程內部參考；版權屬各酒莊所有，不作商業用途）
-      <ul>
-        <li>Coombe Yarra Valley — <a href="https://coombeyarravalley.com.au/" target="_blank" rel="noopener">coombeyarravalley.com.au</a></li>
-        <li>Yering Station — <a href="https://www.yering.com/" target="_blank" rel="noopener">yering.com</a></li>
-        <li>Domaine Chandon — <a href="https://www.chandon.com/en-au" target="_blank" rel="noopener">chandon.com</a></li>
-        <li>Medhurst — <a href="https://medhurstwines.com.au/" target="_blank" rel="noopener">medhurstwines.com.au</a></li>
-        <li>Coldstream Hills — <a href="https://www.coldstreamhills.com.au/" target="_blank" rel="noopener">coldstreamhills.com.au</a></li>
-        <li>Oakridge — <a href="https://oakridgewines.com.au/" target="_blank" rel="noopener">oakridgewines.com.au</a></li>
-        <li>Levantine Hill — <a href="https://www.levantinehill.com.au/" target="_blank" rel="noopener">levantinehill.com.au</a></li>
-        <li>TarraWarra Estate — <a href="https://tarrawarra.com.au/" target="_blank" rel="noopener">tarrawarra.com.au</a></li>
-        <li>De Bortoli — <a href="https://www.debortoli.com.au/" target="_blank" rel="noopener">debortoli.com.au</a></li>
-        <li>Giant Steps — <a href="https://www.giantstepswine.com.au/" target="_blank" rel="noopener">giantstepswine.com.au</a></li>
-        <li>Pt. Leo Estate — <a href="https://www.ptleoestate.com.au/" target="_blank" rel="noopener">ptleoestate.com.au</a></li>
-        <li>Port Phillip Estate — <a href="https://www.portphillipestate.com.au/" target="_blank" rel="noopener">portphillipestate.com.au</a></li>
-        <li>Ten Minutes by Tractor — <a href="https://www.tenminutesbytractor.com.au/" target="_blank" rel="noopener">tenminutesbytractor.com.au</a></li>
-        <li>Montalto — <a href="https://montalto.com.au/" target="_blank" rel="noopener">montalto.com.au</a></li>
-        <li>Paringa Estate — <a href="https://paringaestate.com.au/" target="_blank" rel="noopener">paringaestate.com.au</a></li>
-        <li>Main Ridge Estate — <a href="https://mre.com.au/" target="_blank" rel="noopener">mre.com.au</a></li>
-        <li>Hanging Rock Winery — <a href="https://www.hangingrock.com.au/" target="_blank" rel="noopener">hangingrock.com.au</a></li>
-      </ul>
-      如本頁日後對外公開，請先向各酒莊取得圖片授權，或改用自行拍攝的照片。
-
     </div>
 
     <p class="src">車程與里程以 OSRM 路網計算（free-flow，即不塞車）；實際請預留 +15–20%，週末上午出城另加 20–30 分鐘。收費為各酒莊官網 2026 年公布，酒莊通常每年 1 月與 7 月調整，出發前請再核對。</p>
