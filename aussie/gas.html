@@ -244,10 +244,12 @@ function normalize(list){
 /* ===================== 資料載入 ===================== */
 /* 第一選：Repo 入面嘅本地 OSM 快照 -> 任何 hosting 都即刻出到站。
    第二選：背景試 Overpass 公共 API 更新；失敗就保留本地資料。 */
+/* overpass-api.de 有時要排 40–60 秒先出結果，所以主站比長啲 timeout、試兩次；
+   鏡像快返錯頁，只試一次就跳過。 */
 const OVERPASS = [
-  'https://overpass-api.de/api/interpreter',
-  'https://overpass.kumi.systems/api/interpreter',
-  'https://overpass.private.coffee/api/interpreter'
+  {url:'https://overpass-api.de/api/interpreter', timeout:90000, tries:2},
+  {url:'https://overpass.kumi.systems/api/interpreter', timeout:30000, tries:1},
+  {url:'https://overpass.private.coffee/api/interpreter', timeout:30000, tries:1}
 ];
 const LOCAL_URL = 'fuel_stations.json';
 const OVERPASS_Q = `[out:json][timeout:25];
@@ -274,27 +276,29 @@ async function fetchLocal(){
 
 async function queryOverpass(){
   let lastErr = null;
-  for(const url of OVERPASS){
-    const host = url.split('/')[2];
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 12000);
-    try{
-      const r = await fetch(url, {
-        method:'POST', body:'data='+encodeURIComponent(OVERPASS_Q),
-        headers:{'Content-Type':'application/x-www-form-urlencoded'}, signal:ctl.signal
-      });
-      if(!r.ok) throw new Error(host + ' HTTP ' + r.status);
-      const ct = r.headers.get('content-type') || '';
-      if(!/json/i.test(ct)) throw new Error(host + '：非 JSON 回應（' + ct.split(';')[0] + '）');
-      const j = await r.json();
-      if(j.error) throw new Error(host + '：' + String(j.error).slice(0, 90));
-      if(!Array.isArray(j.elements)) throw new Error(host + '：非 Overpass JSON');
-      if(!j.elements.length) throw new Error(host + '：無資料');
-      return j;
-    }catch(e){
-      lastErr = (e && e.name === 'AbortError') ? new Error(host + '：逾時') : e;
-    }finally{
-      clearTimeout(timer);
+  for(const ep of OVERPASS){
+    const host = ep.url.split('/')[2];
+    for(let attempt = 0; attempt < ep.tries; attempt++){
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), ep.timeout);
+      try{
+        const r = await fetch(ep.url, {
+          method:'POST', body:'data='+encodeURIComponent(OVERPASS_Q),
+          headers:{'Content-Type':'application/x-www-form-urlencoded'}, signal:ctl.signal
+        });
+        if(!r.ok) throw new Error(host + ' HTTP ' + r.status);
+        const ct = r.headers.get('content-type') || '';
+        if(!/json/i.test(ct)) throw new Error(host + '：非 JSON 回應（' + ct.split(';')[0] + '）');
+        const j = await r.json();
+        if(j.error) throw new Error(host + '：' + String(j.error).slice(0, 90));
+        if(!Array.isArray(j.elements)) throw new Error(host + '：非 Overpass JSON');
+        if(!j.elements.length) throw new Error(host + '：無資料');
+        return j;
+      }catch(e){
+        lastErr = (e && e.name === 'AbortError') ? new Error(host + '：逾時') : e;
+      }finally{
+        clearTimeout(timer);
+      }
     }
   }
   throw lastErr || new Error('Overpass 無回應');
