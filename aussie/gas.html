@@ -242,18 +242,69 @@ function normalize(list){
 }
 
 /* ===================== 資料載入 ===================== */
-async function loadStations(){
+/* overpass-api.de 經常滿載／限流（回 429、502 或「queries suspended」），
+   所以準備幾個鏡像，逐個試，成功為止。 */
+const OVERPASS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+  'https://overpass.osm.ch/api/interpreter'
+];
+const CACHE_KEY = 'fuel-stations-v1';
+const CACHE_MS = 60 * 60 * 1000;   // 快取 1 小時，減少打爆公共伺服器
+
+function readCache(){
+  try{
+    const raw = localStorage.getItem(CACHE_KEY);
+    if(!raw) return null;
+    const o = JSON.parse(raw);
+    if(!o || !o.t || Date.now() - o.t > CACHE_MS || !Array.isArray(o.list)) return null;
+    return o;
+  }catch(e){ return null; }
+}
+function writeCache(list){
+  try{ localStorage.setItem(CACHE_KEY, JSON.stringify({t:Date.now(), list})); }catch(e){}
+}
+
+async function queryOverpass(q){
+  let lastErr = null;
+  for(const url of OVERPASS){
+    for(let attempt = 0; attempt < 2; attempt++){
+      try{
+        const r = await fetch(url, {
+          method:'POST', body:'data='+encodeURIComponent(q),
+          headers:{'Content-Type':'application/x-www-form-urlencoded'}
+        });
+        if(!r.ok) throw new Error('HTTP ' + r.status);
+        const j = await r.json();
+        if(!j || !Array.isArray(j.elements)) throw new Error('回應格式錯誤');
+        return j;
+      }catch(e){
+        lastErr = e;
+        await new Promise(res => setTimeout(res, 700 * (attempt + 1)));
+      }
+    }
+  }
+  throw lastErr || new Error('Overpass 無回應');
+}
+
+async function loadStations(force){
   const q = `[out:json][timeout:25];
     (node["amenity"="fuel"](around:${RADIUS_M},${CENTER[0]},${CENTER[1]});
      way["amenity"="fuel"](around:${RADIUS_M},${CENTER[0]},${CENTER[1]}););
     out center tags;`;
+
+  const cached = force ? null : readCache();
+  if(cached){
+    const mins = Math.max(1, Math.round((Date.now() - cached.t) / 60000));
+    $('#srcStations').textContent = '站點：OSM 快取（' + mins + ' 分鐘前）';
+    $('#srcStations').className = 'badge ok';
+    $('#srcStations').title = '點擊重新抓取最新資料';
+    return cached.list;
+  }
+
   try{
-    const r = await fetch('https://overpass-api.de/api/interpreter', {
-      method:'POST', body:'data='+encodeURIComponent(q),
-      headers:{'Content-Type':'application/x-www-form-urlencoded'}
-    });
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    const j = await r.json();
+    const j = await queryOverpass(q);
     const list = j.elements.map(e=>{
       const t = e.tags||{};
       const lat = e.lat ?? (e.center||{}).lat, lon = e.lon ?? (e.center||{}).lon;
@@ -262,12 +313,16 @@ async function loadStations(){
       const addr = [ [hn,st].filter(Boolean).join(' '), sub ].filter(Boolean).join(', ');
       return { n: t.brand||t.operator||t.name||'獨立油站', a: addr, lat, lon };
     });
+    writeCache(list);
     $('#srcStations').textContent = '站點：OSM 實時抓取';
     $('#srcStations').className = 'badge ok';
+    $('#srcStations').title = '點擊重新抓取';
     return list;
   }catch(e){
+    console.warn('[OSM] 全部端點失敗：', e && e.message);
     $('#srcStations').textContent = '站點：內嵌快照（OSM 查詢失敗）';
     $('#srcStations').className = 'badge';
+    $('#srcStations').title = 'OSM 失敗原因：' + (e && e.message ? e.message : e) + '（點擊重試）';
     return SNAPSHOT;
   }
 }
@@ -410,7 +465,7 @@ function setActive(id, fly){
   function refresh(){
     $('#btnReload').disabled = true;
     $('#btnReload').textContent = '抓取中…';
-    loadStations().then(list=>{
+    loadStations(true).then(list=>{
       stations = normalize(list);
       render();
     }).finally(()=>{
@@ -419,6 +474,8 @@ function setActive(id, fly){
     });
   }
   $('#btnReload').onclick = refresh;
+  $('#srcStations').style.cursor = 'pointer';
+  $('#srcStations').onclick = refresh;
   refresh();
 })();
 </script>
