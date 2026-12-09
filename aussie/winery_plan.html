@@ -157,7 +157,7 @@ tbody tr:hover{background:rgba(173,137,86,.06)}
 }
 
 
-.planpick{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:9px 0;margin:0 0 20px;border-bottom:1px solid var(--line)}
+.planpick{position:sticky;top:56px;z-index:55;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:9px 28px;margin:0 -28px 20px;border-bottom:1px solid var(--line);background:rgba(242,239,232,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 22px -22px rgba(23,25,21,.55)}
 .planpick::-webkit-scrollbar{display:none}
 .planpick__lbl{flex:none;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);white-space:nowrap;padding:0 4px}
 .planpick__lbl--sep{border-left:1px solid var(--line-2);padding-left:12px;margin-left:2px}
@@ -240,7 +240,7 @@ tr.is-cbd td,tr.is-end td{background:#f4f2ea!important}
   .spare-grid{grid-template-columns:1fr}
 }
 @media screen and (max-width:560px){
-  .planpick{gap:2px;padding:8px 0}
+  .planpick{top:56px;gap:2px;padding:8px 18px;margin-left:-18px;margin-right:-18px}
   .planpick__lbl{font-size:.58rem;letter-spacing:.1em;padding:0 2px}
   .pl{padding:6px 9px;font-size:.76rem;gap:5px}
   .pl b{font-size:.6rem}
@@ -454,6 +454,11 @@ var DATA={"a":{"stops":[{"t":"08:45","name":"Melbourne CBD","addr":"出發（M3 
   function render(key){
     var p=DATA[key];
     document.querySelectorAll('.pl').forEach(function(t){var on=t.dataset.plan===key;t.classList.toggle('is-on',on);t.setAttribute('aria-pressed',on?'true':'false')});
+    var pick=document.getElementById('planpick'), on=pick.querySelector('.pl.is-on');
+    if(on && pick.scrollWidth>pick.clientWidth){
+      var l=on.offsetLeft, r=l+on.offsetWidth;
+      if(l<pick.scrollLeft || r>pick.scrollLeft+pick.clientWidth){pick.scrollLeft=Math.max(0,l-40);}
+    }
     document.getElementById('p-no').textContent=p.label||key.toUpperCase();
     document.getElementById('p-title').textContent=p.title||'';
     document.getElementById('p-meta').innerHTML=p.meta;
