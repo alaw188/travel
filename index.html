@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 旅行計劃 — 澳洲 & 三亞</title>
+<meta name="theme-color" content="#f6f7f8">
+<meta name="description" content="2026 年兩趟旅行計劃：澳洲悉尼與墨爾本十四天，以及三亞海棠灣三日慢活行程。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 旅行計劃 — 澳洲 & 三亞">
+<meta property="og:description" content="澳洲悉尼與墨爾本十四天，以及三亞海棠灣三日慢活行程。">
+<meta property="og:image" content="aussie/img/Sydney_Opera_House.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23171915'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ad8956'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --page: #f6f7f8;
+    --ink: #171915;
+    --muted: #5b6470;
+    --gold: #8a6a3c;
+    --teal: #12656f;
+    --rule: rgba(23, 25, 21, 0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 20px 64px;
+  }
+
+  header { margin-bottom: 32px; }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  header p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .trips {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .trips { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .trip {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    background: #ffffff;
+    color: inherit;
+    text-decoration: none;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .trip:hover {
+    box-shadow: 0 16px 32px -20px rgba(23, 25, 21, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .trip:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .trip img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .trip-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 24px 24px;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .trip--aussie .eyebrow { color: var(--gold); }
+  .trip--sanya .eyebrow { color: var(--teal); }
+
+  .trip h2 {
+    margin: 0;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .trip-body p:last-child {
+    margin: 0;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>2026 旅行計劃</h1>
+    <p>兩趟行程的逐日安排、航班住宿與地點資料，各自一頁看完。</p>
+  </header>
+
+  <ul class="trips">
+    <li class="trip--aussie">
+      <a class="trip" href="aussie/index.html">
+        <img src="aussie/img/Sydney_Opera_House.jpg" alt="">
+        <div class="trip-body">
+          <p class="eyebrow">2026.12.11 – 12.24</p>
+          <h2>澳洲 14 天之旅</h2>
+          <p>悉尼 + 墨爾本，逐日行程、咖啡與酒莊、航班住宿與餐廳訂位。</p>
+        </div>
+      </a>
+    </li>
+    <li class="trip--sanya">
+      <a class="trip" href="sanya/index.html">
+        <img src="sanya/img/yanoda.jpg" alt="">
+        <div class="trip-body">
+          <p class="eyebrow">2026.10.23 – 10.25</p>
+          <h2>三亞海棠灣三日慢活行程</h2>
+          <p>航班、海棠灣洲際度假酒店、亞特蘭蒂斯、免稅城與交通費用估算。</p>
+        </div>
+      </a>
+    </li>
+  </ul>
+</main>
+</body>
+</html>
