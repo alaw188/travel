@@ -194,8 +194,19 @@ ul{margin:0;padding:0;list-style:none}
   transition:background .15s;
 }
 .nav .nav__dd-m a:hover{background:rgba(173,137,86,.12);text-decoration:none}
+/* ETA 提醒鈴鐺（導覽列右上） */
+.nav .nav__bell{
+  flex:none;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line-2);background:none;cursor:pointer;
+  font-size:.95rem;line-height:1;color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,border-color .2s;
+}
+.nav .nav__bell:hover{background:rgba(173,137,86,.12);border-color:var(--gold)}
+.nav .nav__bell.is-on{background:var(--night);border-color:var(--night)}
 @media screen and (max-width:640px){
   .nav .nav__dd-m{min-width:180px}
+  .nav .nav__bell{width:30px;height:30px;font-size:.85rem}
 }
 
 /* ---------- SECTION ---------- */
@@ -585,10 +596,6 @@ body[data-f="melbourne"] .rail__grp[data-city="home"]{display:none}
   padding:10px 14px;font:inherit;font-size:.86rem;cursor:pointer;white-space:nowrap;
 }
 .eta__btn:hover{background:#2b3026}
-.eta__btn--ghost{
-  background:none;color:#5d594f;border:1px solid var(--line-2);
-}
-.eta__btn--ghost:hover{background:rgba(23,25,21,.06);color:var(--ink);border-color:var(--ink)}
 
 @media screen and (max-width:640px){
   .eta__ft{flex-wrap:wrap;padding:0 20px 20px;gap:10px}
@@ -940,6 +947,7 @@ body[data-f="melbourne"] .rail__grp[data-city="home"]{display:none}
         <li><a href="gas.html">加油站・油價</a></li>
       </ul>
     </div>
+    <button type="button" class="nav__bell" id="etaBell" aria-label="澳洲 ETA 提醒" aria-haspopup="dialog" aria-expanded="false" aria-controls="etaModal" title="澳洲 ETA 提醒">🔔</button>
   </div>
 </nav>
 
@@ -1280,8 +1288,6 @@ body[data-f="melbourne"] .rail__grp[data-city="home"]{display:none}
     </div>
     <div class="eta__ft">
       <a class="eta__a" href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601" target="_blank" rel="noopener">官方資料 ↗</a>
-      <button class="eta__btn eta__btn--ghost" id="etaToday">今日不再提醒</button>
-      <button class="eta__btn eta__btn--ghost" id="etaNever">以後不再提醒</button>
       <button class="eta__btn" id="etaOk">我明白</button>
     </div>
   </div>
@@ -1755,67 +1761,39 @@ body[data-f="melbourne"] .rail__grp[data-city="home"]{display:none}
     }
   })();
 
-  /* ---------------- ETA 弹层 ---------------- */
+  /* ---------------- ETA 提醒（右上鈴鐺，點擊開啟） ---------------- */
   (function () {
     var modal = document.getElementById('etaModal');
-    if (!modal) return;
+    var bell = document.getElementById('etaBell');
+    if (!modal || !bell) return;
     var ok = document.getElementById('etaOk');
-    var today = document.getElementById('etaToday');
-    var never = document.getElementById('etaNever');
     var lastFocus = null;
-    var KEY = 'au-eta-ack-v3';        // 本次瀏覽階段有效
-    var KEY_DAY = 'au-eta-day-v1';    // 「今日不再提醒」，以本機日期判斷
-    var KEY_NEVER = 'au-eta-never-v1'; // 「以後不再提醒」，永久不再彈出
-
-    function todayStr() {
-      var d = new Date();
-      return d.getFullYear() + '-' +
-        String(d.getMonth() + 1).padStart(2, '0') + '-' +
-        String(d.getDate()).padStart(2, '0');
-    }
 
     function focusables() {
       return Array.prototype.slice.call(
         modal.querySelectorAll('button, a[href], input, [tabindex]:not([tabindex="-1"])')
       ).filter(function (el) { return el.offsetParent !== null; });
     }
-    function seen() {
-      try {
-        if (sessionStorage.getItem(KEY) === '1') return true;
-        if (localStorage.getItem(KEY_DAY) === todayStr()) return true;
-        if (localStorage.getItem(KEY_NEVER) === '1') return true;
-      } catch (e) { /* file:// 下可能被封鎖，退化為照常提醒 */ }
-      return false;
-    }
-    function mark() {
-      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-    }
     function open() {
-      if (seen()) return;
       lastFocus = document.activeElement;
       modal.hidden = false;
+      bell.classList.add('is-on');
+      bell.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
       var card = modal.querySelector('.eta__card');
       if (card) card.focus();
     }
     function close() {
       modal.hidden = true;
+      bell.classList.remove('is-on');
+      bell.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
-    ok.addEventListener('click', function () { mark(); close(); });
-    if (today) {
-      today.addEventListener('click', function () {
-        try { localStorage.setItem(KEY_DAY, todayStr()); } catch (e) {}
-        close();
-      });
-    }
-    if (never) {
-      never.addEventListener('click', function () {
-        try { localStorage.setItem(KEY_NEVER, '1'); } catch (e) {}
-        close();
-      });
-    }
+    bell.addEventListener('click', function () {
+      if (modal.hidden) open(); else close();
+    });
+    if (ok) ok.addEventListener('click', close);
     modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
     document.addEventListener('keydown', function (e) {
       if (modal.hidden) return;
@@ -1828,7 +1806,6 @@ body[data-f="melbourne"] .rail__grp[data-city="home"]{display:none}
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-    setTimeout(open, 700);
   })();
 
   /* ---------------- 首屏图片轮播 ---------------- */
